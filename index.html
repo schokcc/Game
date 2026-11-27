@@ -33,7 +33,6 @@
     --card-face: #f8fafc;
     --card-text: #0f172a;
     --card-red: #e11d48;
-    --card-back: #1e293b;
     --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.32);
     --shadow-md: 0 8px 24px rgba(0, 0, 0, 0.45);
     --modal-backdrop: rgba(2, 6, 23, 0.82);
@@ -61,7 +60,6 @@
     --card-face: #ffffff;
     --card-text: #0f172a;
     --card-red: #dc2626;
-    --card-back: #334155;
     --shadow-sm: 0 2px 6px rgba(15, 23, 42, 0.08);
     --shadow-md: 0 10px 25px rgba(15, 23, 42, 0.12);
     --modal-backdrop: rgba(15, 23, 42, 0.58);
@@ -160,7 +158,7 @@
     flex-shrink: 0;
   }
 
-  /* Hub View (2x5 Categorized Grid) */
+  /* Hub View (2+2+1 Balanced Grid) */
   #hubView {
     display: flex;
     flex-direction: column;
@@ -170,7 +168,7 @@
   .hub-subtitle {
     font-size: 12px;
     color: var(--text-secondary);
-    margin-bottom: 10px;
+    margin-bottom: 8px;
     display: flex;
     justify-content: space-between;
     align-items: center;
@@ -216,6 +214,24 @@
 
   .hub-card:active { transform: scale(0.96); }
 
+  .hub-card.wide {
+    grid-column: span 2;
+    flex-direction: row;
+    align-items: center;
+    gap: 12px;
+    padding: 11px 14px;
+  }
+
+  .hub-card.wide .hub-card-top {
+    margin-bottom: 0;
+    flex-shrink: 0;
+  }
+
+  .hub-card.wide .hub-wide-body {
+    flex: 1;
+    min-width: 0;
+  }
+
   .hub-card-top {
     display: flex;
     justify-content: space-between;
@@ -242,6 +258,7 @@
     background: var(--bg-subtle);
     color: var(--text-secondary);
     border: 1px solid var(--border-color);
+    flex-shrink: 0;
   }
 
   .hub-card h2 {
@@ -333,6 +350,7 @@
 
   .btn-primary { background: var(--accent-cyan); color: #ffffff; }
   .btn-secondary { background: var(--bg-elevated); color: var(--text-primary); border: 1px solid var(--border-color); }
+  .btn-amber { background: var(--accent-amber); color: #ffffff; }
   .btn-danger { background: rgba(244, 63, 94, 0.15); color: var(--accent-rose); border: 1px solid rgba(244, 63, 94, 0.35); }
   .btn-sm { padding: 5px 9px; font-size: 11.5px; border-radius: 8px; }
 
@@ -366,7 +384,7 @@
     background: var(--bg-card);
     border: 1px dashed var(--border-strong);
     border-radius: 14px;
-    min-height: 108px;
+    min-height: 110px;
     padding: 10px;
     margin-bottom: 10px;
     display: flex;
@@ -377,7 +395,7 @@
   }
 
   .table-label {
-    font-size: 11px;
+    font-size: 11.5px;
     color: var(--text-secondary);
     font-weight: 700;
     margin-bottom: 6px;
@@ -418,12 +436,13 @@
     white-space: nowrap;
   }
 
-  /* Two-row ergonomic hand layout for 13 cards */
+  /* Two-row ergonomic hand layout for 13 cards with swipe support */
   .hand-rows {
     display: flex;
     flex-direction: column;
     gap: 6px;
     margin-bottom: 10px;
+    touch-action: pan-y;
   }
 
   .hand-row {
@@ -515,26 +534,26 @@
     grid-template-columns: repeat(7, 1fr);
     gap: 5px;
     flex: 1;
-    min-height: 290px;
+    min-height: 310px;
     align-items: start;
   }
 
   .sol-col {
     position: relative;
-    min-height: 260px;
+    min-height: 290px;
   }
 
   .sol-tab-card {
     position: absolute;
     left: 0;
     right: 0;
-    height: 58px;
+    height: 60px;
     border-radius: 7px;
     background: var(--card-face);
     color: var(--card-text);
     border: 1.5px solid rgba(0,0,0,0.22);
     padding: 3px 4px;
-    font-size: 13px;
+    font-size: 13.5px;
     font-weight: 900;
     box-shadow: 0 -1px 4px rgba(0,0,0,0.18);
     cursor: pointer;
@@ -550,7 +569,7 @@
   }
   .sol-tab-card.selected {
     outline: 2.5px solid var(--accent-cyan);
-    z-index: 20 !important;
+    z-index: 30 !important;
   }
 
   /* ==================== GAME: FISHING (MEMORY MATCH) ==================== */
@@ -788,16 +807,6 @@
   }
   .rule-list li strong { color: var(--text-primary); }
 
-  .rule-example {
-    background: var(--bg-subtle);
-    border: 1px solid var(--border-color);
-    border-radius: 11px;
-    padding: 10px 12px;
-    margin-bottom: 14px;
-    font-size: 12.5px;
-    line-height: 1.45;
-  }
-
   .victory-stats {
     display: grid;
     grid-template-columns: repeat(2, 1fr);
@@ -844,9 +853,9 @@
         <rect width="64" height="64" rx="16" fill="url(#miniBg)"/>
         <rect x="3" y="3" width="58" height="58" rx="13" fill="none" stroke="#38bdf8" stroke-width="2"/>
         <text x="20" y="26" font-family="sans-serif" font-weight="900" font-size="14" fill="#38bdf8" text-anchor="middle">24</text>
-        <text x="44" y="26" font-family="sans-serif" font-weight="900" font-size="14" fill="#f43f5e" text-anchor="middle">♠A</text>
+        <text x="44" y="26" font-family="sans-serif" font-weight="900" font-size="14" fill="#f43f5e" text-anchor="middle">♦2</text>
         <text x="20" y="49" font-family="sans-serif" font-weight="900" font-size="13" fill="#fbbf24" text-anchor="middle">6×6</text>
-        <text x="44" y="49" font-family="sans-serif" font-weight="900" font-size="14" fill="#34d399" text-anchor="middle">💣</text>
+        <text x="44" y="49" font-family="sans-serif" font-weight="900" font-size="14" fill="#34d399" text-anchor="middle">♠A</text>
       </svg>
       <h1>腦力霓虹館</h1>
     </div>
@@ -864,7 +873,7 @@
     </div>
   </header>
 
-  <!-- ==================== HUB VIEW (10 GAMES: 5 POKER + 5 PUZZLE) ==================== -->
+  <!-- ==================== HUB VIEW (2+2+1 SYMMETRICAL GRID) ==================== -->
   <main id="hubView">
     <div class="hub-subtitle">
       <span>10 款單機小遊戲 · 斷網照玩</span>
@@ -879,7 +888,7 @@
           <span class="hub-badge" id="badge-gbig2">贏咗 0</span>
         </div>
         <div>
-          <h2>鋤大D（含三條）</h2>
+          <h2>鋤大D</h2>
           <p>港式標準規則，支援單隻/一對/三條/五隻牌型</p>
         </div>
       </div>
@@ -917,15 +926,15 @@
         </div>
       </div>
 
-      <div class="hub-card" onclick="launchGame('g24')">
+      <div class="hub-card wide" onclick="launchGame('g24')">
         <div class="hub-card-top">
           <div class="hub-icon" style="background:rgba(56,189,248,0.16); color:var(--accent-cyan);">24</div>
-          <span class="hub-badge" id="badge-g24">連贏 0</span>
         </div>
-        <div>
+        <div class="hub-wide-body">
           <h2>撲克 24 點</h2>
-          <p>A當1、JQK當10，自動揀新數，含無解判定</p>
+          <p>A當1、JQK當10，合併後自動揀新數，含無解判定</p>
         </div>
+        <span class="hub-badge" id="badge-g24">連贏 0</span>
       </div>
     </div>
 
@@ -975,15 +984,15 @@
         </div>
       </div>
 
-      <div class="hub-card" onclick="launchGame('ggb')">
+      <div class="hub-card wide" onclick="launchGame('ggb')">
         <div class="hub-card-top">
           <div class="hub-icon" style="background:rgba(249,115,22,0.16); color:#f97316;">⭕</div>
-          <span class="hub-badge" id="badge-ggb">贏咗 0</span>
         </div>
-        <div>
+        <div class="hub-wide-body">
           <h2>吞噬井字棋</h2>
-          <p>大中小三種棋大食細，挑機高手 AI</p>
+          <p>大中小三種棋大食細，可搬動場上棋子，挑機高手 AI</p>
         </div>
+        <span class="hub-badge" id="badge-ggb">贏咗 0</span>
       </div>
     </div>
   </main>
@@ -1007,17 +1016,21 @@
     <div class="game-panel" id="panel-gbig2">
       <div class="status-strip">
         <span id="big2-status" style="color:var(--accent-cyan);">準備開局</span>
-        <button class="btn btn-secondary btn-sm" onclick="big2SortToggle()">理牌：點數/花色</button>
-        <button class="btn btn-secondary btn-sm" onclick="big2New()">開新局</button>
+        <div style="display:flex; gap:5px;">
+          <button class="btn btn-amber btn-sm" id="big2-reshuffle-btn" style="display:none;" onclick="big2New()">🔄 雙公無A2·重洗</button>
+          <button class="btn btn-secondary btn-sm" onclick="big2SortToggle()">理牌</button>
+          <button class="btn btn-secondary btn-sm" onclick="big2New()">開新局</button>
+        </div>
       </div>
       <div class="table-opponents" id="big2-opps"></div>
-      <div class="table-center">
+      <div class="table-center" onclick="if(b2Sel.size>0){b2Sel.clear();b2Render();}">
         <div class="table-label" id="big2-last-label">桌面暫無出牌（首局必須包含 ♦3）</div>
         <div class="played-cards-row" id="big2-table-cards"></div>
       </div>
       <div class="hand-rows" id="big2-hand"></div>
-      <div style="display:grid; grid-template-columns:1fr 1fr 1.3fr; gap:8px;">
-        <button class="btn btn-secondary" id="big2-pass-btn" onclick="big2Pass()">PASS 唔出</button>
+      <div style="display:grid; grid-template-columns:1fr 1fr 1fr 1.3fr; gap:6px;">
+        <button class="btn btn-secondary" onclick="b2Sel.clear();b2Render();">✕ 重選</button>
+        <button class="btn btn-secondary" id="big2-pass-btn" onclick="big2Pass()">PASS</button>
         <button class="btn btn-secondary" onclick="big2Hint()">💡 提示</button>
         <button class="btn btn-primary" onclick="big2PlaySelected()">出牌</button>
       </div>
@@ -1070,8 +1083,11 @@
             <option value="52">52 張（全副）</option>
           </select>
         </span>
-        <span>配對：<strong id="fish-pairs">0/8</strong> · 步數：<strong id="fish-moves">0</strong></span>
-        <button class="btn btn-secondary btn-sm" onclick="fishNew()">重開</button>
+        <span>配對：<strong id="fish-pairs">0/8</strong> · <strong id="fish-moves">0</strong>步</span>
+        <div style="display:flex; gap:4px;">
+          <button class="btn btn-secondary btn-sm" id="fish-peek-btn" onclick="fishPeek()">👁️ 偷瞄</button>
+          <button class="btn btn-secondary btn-sm" onclick="fishNew()">重開</button>
+        </div>
       </div>
       <div class="fish-grid g16" id="fish-grid"></div>
     </div>
@@ -1308,13 +1324,13 @@ function safeSet(k, v) {
   try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {}
 }
 
-let stats = safeGet('nba_stats_hk_v2', {
+let stats = safeGet('nba_stats_hk_v3', {
   gbig2Wins: 0, gheartsWins: 0, gsolWins: 0, gfishWins: 0,
   g24Streak: 0, g24Wins: 0, gmineWins: 0, gmmWins: 0,
   gsdkWins: 0, gpzWins: 0, gpzBest: null, ggbWins: 0
 });
 function saveStats() {
-  safeSet('nba_stats_hk_v2', stats);
+  safeSet('nba_stats_hk_v3', stats);
   updateHubBadges();
 }
 function confirmResetStats() {
@@ -1380,11 +1396,12 @@ function showToast(msg) {
 /* ==================== NAVIGATION & MODALS ==================== */
 const GAME_META = {
   gbig2: {
-    title: '鋤大D（含三條）',
+    title: '鋤大D',
     rules: `<ul class="rule-list">
       <li><strong>點數與花色大細：</strong>點數 <code>2 > A > K > Q > J > 10 > ... > 3</code>；花色 <code>♠ > ♥ > ♣ > ♦</code>。</li>
       <li><strong>合法牌型：</strong>支援 <strong>1 隻、2 隻（一對）、3 隻（三條）</strong>同埋 <strong>5 隻牌</strong>（<code>同花順 > 四條 > 夫佬 > 同花 > 蛇</code>）。</li>
-      <li><strong>開局規則：</strong>揸 <strong>♦3（階磚 3）</strong> 嘅玩家先出，第一手牌必須包含 ♦3。最快出晒手牌即贏！</li>
+      <li><strong>開局與重洗：</strong>揸 <strong>♦3（階磚 3）</strong> 嘅玩家先出，第一手牌必須包含 ♦3。若開局手牌符合「雙公無 A、2」（即無 A 無 2 且 J/Q/K 最多兩隻），頂部會出現重洗制可自選重派。</li>
+      <li><strong>單手掃選：</strong>除咗逐隻撳，亦可以用手指喺手牌上面橫向掃過連續選牌。</li>
     </ul>`
   },
   ghearts: {
@@ -1398,7 +1415,7 @@ const GAME_META = {
   gsol: {
     title: '紙牌接龍',
     rules: `<ul class="rule-list">
-      <li><strong>操作方式（純點擊）：</strong>點選一張牌（或一疊已翻開嘅牌）將佢高亮，再點選目標位置即可移動。</li>
+      <li><strong>操作方式：</strong>點選一張牌（或一疊已翻開嘅牌）高亮，再點選目標位置移動；<strong>再撳多一下已選中嘅單張牌</strong>會自動飛去右上花色區。</li>
       <li><strong>排列規則：</strong>下方 7 棟牌必須<strong>紅黑花色梅花間竹、由大到小（K 到 A）</strong>疊落去，空位只可以放 K；右上 4 個花色區由 <strong>A 到 K</strong> 同花色順序疊上。</li>
     </ul>`
   },
@@ -1406,7 +1423,7 @@ const GAME_META = {
     title: '撲克釣魚',
     rules: `<ul class="rule-list">
       <li><strong>玩法目標：</strong>每次翻開兩張牌，只要<strong>點數相同</strong>（例如 ♠7 配 ♥7）就算成功釣到一對並鎖定。</li>
-      <li><strong>三種規模：</strong>支援 16 張（8 對）、24 張（12 對）同 52 張全副撲克（26 對），用最少步數清場為勝。</li>
+      <li><strong>三種規模：</strong>支援 16 張（8 對）、24 張（12 對）同 52 張全副撲克（26 對），每局提供一次「👁️ 偷瞄」機會助你記憶。</li>
     </ul>`
   },
   g24: {
@@ -1522,9 +1539,9 @@ function showVictory(emoji, title, sub, statPairs, nextCallback) {
 function closeVictory() { document.getElementById('victoryModal').classList.remove('show'); }
 
 /* ==================== SHARED DECK HELPERS ==================== */
-const CARD_SUITS = ['♦', '♣', '♥', '♠']; // 0:♦, 1:♣, 2:♥, 3:♠ (Big 2 order)
-const BIG2_RANKS = ['3','4','5','6','7','8','9','10','J','Q','K','A','2']; // 0..12
-const STD_RANKS = ['A','2','3','4','5','6','7','8','9','10','J','Q','K']; // 0..12
+const CARD_SUITS = ['♦', '♣', '♥', '♠']; // 0:♦, 1:♣, 2:♥, 3:♠
+const BIG2_RANKS = ['3','4','5','6','7','8','9','10','J','Q','K','A','2']; // 0='3' .. 11='A', 12='2'
+const STD_RANKS = ['A','2','3','4','5','6','7','8','9','10','J','Q','K']; // 0='A' .. 12='K'
 
 function makeShuffledDeck() {
   const d = [];
@@ -1540,7 +1557,7 @@ function makeShuffledDeck() {
   return d;
 }
 
-/* ==================== 1. BIG TWO (鋤大D - 支援單隻/對子/三條/五隻) ==================== */
+/* ==================== 1. BIG TWO (鋤大D - 修正 ♦3 先出、雙公無A2重洗、同花與四條) ==================== */
 let b2Hands = [[], [], [], []], b2Turn = 0, b2LastPlay = null, b2LastPlayer = -1, b2Sel = new Set(), b2SortMode = 'rank', b2FirstTurn = true, b2Over = false;
 const SEAT_NAMES = ['你', '下家 (電腦B)', '對家 (電腦C)', '上家 (電腦D)'];
 
@@ -1558,6 +1575,16 @@ function big2SortToggle() {
   b2Render();
 }
 
+// Check "雙公無 A、2": no rank 11 (A), no rank 12 (2), and at most 2 face cards (rank 8=J, 9=Q, 10=K)
+function b2CanReshuffle(hand) {
+  let acesOrTwos = 0, faceCards = 0;
+  hand.forEach(c => {
+    if (c.rank === 11 || c.rank === 12) acesOrTwos++;
+    if (c.rank >= 8 && c.rank <= 10) faceCards++;
+  });
+  return acesOrTwos === 0 && faceCards <= 2;
+}
+
 function b2EvalCombo(cards) {
   const n = cards.length;
   if (![1, 2, 3, 5].includes(n)) return null;
@@ -1571,21 +1598,19 @@ function b2EvalCombo(cards) {
     if (s[0].rank !== s[1].rank || s[1].rank !== s[2].rank) return null;
     return { type: 'triple', len: 3, key: b2CardVal(s[0]), name: '三條' };
   }
-  // 5 cards
   const counts = {};
   s.forEach(c => counts[c.rank] = (counts[c.rank] || 0) + 1);
   const groups = Object.entries(counts).map(([rk, cnt]) => ({ rk: +rk, cnt })).sort((a, b) => b.cnt - a.cnt || b.rk - a.rk);
   const isFlush = s.every(c => c.suit === s[0].suit);
-  // Straight check (no 2 in standard straights except A-2-3-4-5 / 2-3-4-5-6; standard Big2: 3-4-5-6-7 up to 10-J-Q-K-A, plus A-2-3-4-5 / 2-3-4-5-6)
   const rks = s.map(c => c.rank).sort((a, b) => a - b);
   let isStraight = false, straightKey = b2CardVal(s[0]);
   if (new Set(rks).size === 5) {
     if (rks[4] - rks[0] === 4 && rks[4] < 12) {
       isStraight = true;
-    } else if (rks.join(',') === '0,1,2,11,12') { // A-2-3-4-5 (2 is highest card in combo)
+    } else if (rks.join(',') === '0,1,2,11,12') {
       isStraight = true;
       straightKey = b2CardVal(s.find(c => c.rank === 12));
-    } else if (rks.join(',') === '0,1,2,3,12') { // 2-3-4-5-6
+    } else if (rks.join(',') === '0,1,2,3,12') {
       isStraight = true;
       straightKey = b2CardVal(s.find(c => c.rank === 12));
     }
@@ -1593,7 +1618,8 @@ function b2EvalCombo(cards) {
   if (isStraight && isFlush) return { type: '5card', rank5: 5, len: 5, key: straightKey, name: '同花順' };
   if (groups[0].cnt === 4) return { type: '5card', rank5: 4, len: 5, key: groups[0].rk, name: '四條' };
   if (groups[0].cnt === 3 && groups[1].cnt === 2) return { type: '5card', rank5: 3, len: 5, key: groups[0].rk, name: '夫佬' };
-  if (isFlush) return { type: '5card', rank5: 2, len: 5, key: s[0].suit * 100 + s[0].rank, name: '同花' };
+  // Hong Kong Flush: compare highest card rank first, then suit
+  if (isFlush) return { type: '5card', rank5: 2, len: 5, key: b2CardVal(s[0]), name: '同花' };
   if (isStraight) return { type: '5card', rank5: 1, len: 5, key: straightKey, name: '蛇' };
   return null;
 }
@@ -1608,7 +1634,7 @@ function b2CanBeat(combo, target) {
 }
 
 function big2New() {
-  const deck = makeShuffledDeck();
+  const deck = makeShuffledDeck(); // rank 0 in BIG2_RANKS is '3', suit 0 is '♦' => ♦3!
   b2Hands = [deck.slice(0, 13), deck.slice(13, 26), deck.slice(26, 39), deck.slice(39, 52)];
   b2Hands.forEach(h => b2SortHand(h));
   b2LastPlay = null;
@@ -1616,11 +1642,17 @@ function big2New() {
   b2Sel.clear();
   b2FirstTurn = true;
   b2Over = false;
-  // Who holds ♦3 (suit 0, rank 0)
+
+  // Show reshuffle button if player qualifies for 雙公無 A, 2
+  const canReshuffle = b2CanReshuffle(b2Hands[0]);
+  document.getElementById('big2-reshuffle-btn').style.display = canReshuffle ? 'inline-flex' : 'none';
+  if (canReshuffle) showToast('手牌「雙公無 A、2」，可按右上角重洗！');
+
+  // ♦3 is strictly suit === 0 && rank === 0
   b2Turn = b2Hands.findIndex(h => h.some(c => c.suit === 0 && c.rank === 0));
   if (b2Turn === -1) b2Turn = 0;
   b2Render();
-  if (b2Turn !== 0) setTimeout(b2AiStep, 600);
+  if (b2Turn !== 0) setTimeout(b2AiStep, 650);
 }
 
 function b2FindValidPlays(hand, target, mustIncludeD3) {
@@ -1628,14 +1660,12 @@ function b2FindValidPlays(hand, target, mustIncludeD3) {
   const byRank = {};
   hand.forEach((c, idx) => { (byRank[c.rank] = byRank[c.rank] || []).push(idx); });
 
-  // Singles
   if (!target || target.len === 1) {
     hand.forEach((c, i) => {
       const ev = b2EvalCombo([c]);
       if (b2CanBeat(ev, target)) results.push({ indices: [i], ev });
     });
   }
-  // Pairs
   if (!target || target.len === 2) {
     Object.values(byRank).forEach(idxs => {
       if (idxs.length >= 2) {
@@ -1645,7 +1675,6 @@ function b2FindValidPlays(hand, target, mustIncludeD3) {
       }
     });
   }
-  // Triples
   if (!target || target.len === 3) {
     Object.values(byRank).forEach(idxs => {
       if (idxs.length >= 3) {
@@ -1655,8 +1684,28 @@ function b2FindValidPlays(hand, target, mustIncludeD3) {
       }
     });
   }
-  // 5-card combos (Straights, Flushes, Full Houses, Quads)
   if (!target || target.len === 5) {
+    // Straights
+    for (let start = 0; start <= 8; start++) {
+      const seq = [];
+      for (let r = start; r < start + 5; r++) {
+        if (byRank[r] && byRank[r].length) seq.push(byRank[r][byRank[r].length - 1]);
+      }
+      if (seq.length === 5) {
+        const ev = b2EvalCombo(seq.map(i => hand[i]));
+        if (b2CanBeat(ev, target)) results.push({ indices: seq, ev });
+      }
+    }
+    // Flushes
+    const bySuit = {};
+    hand.forEach((c, i) => { (bySuit[c.suit] = bySuit[c.suit] || []).push(i); });
+    Object.values(bySuit).forEach(idxs => {
+      if (idxs.length >= 5) {
+        const fl = idxs.slice(-5);
+        const ev = b2EvalCombo(fl.map(i => hand[i]));
+        if (b2CanBeat(ev, target)) results.push({ indices: fl, ev });
+      }
+    });
     // Full houses
     const triples = Object.values(byRank).filter(a => a.length >= 3);
     const pairs = Object.values(byRank).filter(a => a.length >= 2);
@@ -1669,27 +1718,16 @@ function b2FindValidPlays(hand, target, mustIncludeD3) {
         }
       });
     });
-    // Flushes
-    const bySuit = {};
-    hand.forEach((c, i) => { (bySuit[c.suit] = bySuit[c.suit] || []).push(i); });
-    Object.values(bySuit).forEach(idxs => {
-      if (idxs.length >= 5) {
-        const fl = idxs.slice(-5);
-        const ev = b2EvalCombo(fl.map(i => hand[i]));
-        if (b2CanBeat(ev, target)) results.push({ indices: fl, ev });
+    // Quads + 1 kicker
+    const quads = Object.values(byRank).filter(a => a.length === 4);
+    quads.forEach(q => {
+      const kicker = hand.findIndex((_, idx) => !q.includes(idx));
+      if (kicker !== -1) {
+        const combo = [...q, kicker];
+        const ev = b2EvalCombo(combo.map(i => hand[i]));
+        if (b2CanBeat(ev, target)) results.push({ indices: combo, ev });
       }
     });
-    // Straights
-    for (let start = 0; start <= 8; start++) {
-      const seq = [];
-      for (let r = start; r < start + 5; r++) {
-        if (byRank[r] && byRank[r].length) seq.push(byRank[r][byRank[r].length - 1]);
-      }
-      if (seq.length === 5) {
-        const ev = b2EvalCombo(seq.map(i => hand[i]));
-        if (b2CanBeat(ev, target)) results.push({ indices: seq, ev });
-      }
-    }
   }
 
   if (mustIncludeD3) {
@@ -1724,6 +1762,7 @@ function big2PlaySelected() {
   const target = (b2LastPlayer === 0 || b2LastPlayer === -1) ? null : b2LastPlay;
   if (!b2CanBeat(ev, target)) return showToast('你揀嘅牌細過上家，出唔到！');
 
+  document.getElementById('big2-reshuffle-btn').style.display = 'none';
   b2CommitPlay(0, idxs, cards, ev);
 }
 
@@ -1781,10 +1820,18 @@ function b2AiStep() {
     b2NextTurn();
     return;
   }
-  // Prefer 5-card/pairs when leading
   if (!target) valid.sort((a, b) => b.ev.len - a.ev.len || a.ev.key - b.ev.key);
   const pick = valid[0];
   b2CommitPlay(p, pick.indices, pick.indices.map(i => b2Hands[p][i]), pick.ev);
+}
+
+// Swipe-to-select support on Big 2 hand
+let b2SwipeMode = null, b2SwipedIdxs = new Set();
+function b2ToggleCard(idx) {
+  if (b2Sel.has(idx)) b2Sel.delete(idx);
+  else b2Sel.add(idx);
+  playTone(480, 0.03);
+  b2Render();
 }
 
 function b2Render() {
@@ -1812,7 +1859,7 @@ function b2Render() {
   const h = b2Hands[0];
   const row1 = h.slice(0, 6), row2 = h.slice(6);
   const renderCard = (c, idx) => `
-    <div class="hand-card ${c.red ? 'red' : ''} ${b2Sel.has(idx) ? 'selected' : ''}" onclick="if(b2Sel.has(${idx}))b2Sel.delete(${idx});else b2Sel.add(${idx});playTone(480,0.03);b2Render();">
+    <div class="hand-card ${c.red ? 'red' : ''} ${b2Sel.has(idx) ? 'selected' : ''}" data-b2idx="${idx}" onclick="b2ToggleCard(${idx})">
       <div class="rk">${BIG2_RANKS[c.rank]}</div><div class="st">${CARD_SUITS[c.suit]}</div>
     </div>`;
   document.getElementById('big2-hand').innerHTML = `
@@ -1821,7 +1868,32 @@ function b2Render() {
   `;
 }
 
-/* ==================== 2. HEARTS (傷心小棧) ==================== */
+const b2HandEl = document.getElementById('big2-hand');
+b2HandEl.addEventListener('touchstart', e => {
+  const cardEl = e.target.closest('[data-b2idx]');
+  if (!cardEl) return;
+  const idx = +cardEl.dataset.b2idx;
+  b2SwipeMode = b2Sel.has(idx) ? 'remove' : 'add';
+  b2SwipedIdxs = new Set([idx]);
+}, { passive: true });
+b2HandEl.addEventListener('touchmove', e => {
+  if (!b2SwipeMode) return;
+  const t = e.touches[0];
+  const el = document.elementFromPoint(t.clientX, t.clientY);
+  const cardEl = el && el.closest('[data-b2idx]');
+  if (cardEl) {
+    const idx = +cardEl.dataset.b2idx;
+    if (!b2SwipedIdxs.has(idx)) {
+      b2SwipedIdxs.add(idx);
+      if (b2SwipeMode === 'add') b2Sel.add(idx); else b2Sel.delete(idx);
+      playTone(500, 0.02);
+      b2Render();
+    }
+  }
+}, { passive: true });
+b2HandEl.addEventListener('touchend', () => { b2SwipeMode = null; b2SwipedIdxs.clear(); }, { passive: true });
+
+/* ==================== 2. HEARTS (傷心小棧 - 修正 AI 傳 ♠Q Bug) ==================== */
 let htTotalScores = [0, 0, 0, 0], htRoundScores = [0, 0, 0, 0], htRoundNum = 1;
 let htHands = [[], [], [], []], htTrick = [], htTurn = 0, htLeadSuit = -1, htBroken = false;
 let htPhase = 'pass', htPassSel = new Set();
@@ -1842,7 +1914,7 @@ function htStartRound() {
   htBroken = false;
   htPassSel.clear();
 
-  const passDir = (htRoundNum - 1) % 4; // 0:left, 1:right, 2:across, 3:keep
+  const passDir = (htRoundNum - 1) % 4;
   if (passDir === 3) {
     htPhase = 'play';
     htBeginPlay();
@@ -1859,16 +1931,17 @@ function htStartRound() {
 function htConfirmPass() {
   if (htPassSel.size !== 3) return showToast('要揀足 3 張牌先可以傳！');
   const passDir = (htRoundNum - 1) % 4;
-  const targets = [1, 3, 2]; // relative seat offset
+  const targets = [1, 3, 2];
   const offset = targets[passDir];
 
   const passedCards = [[], [], [], []];
-  // Player 0 selection
   const p0Idxs = [...htPassSel].sort((a, b) => b - a);
   p0Idxs.forEach(i => passedCards[0].push(htHands[0].splice(i, 1)[0]));
-  // AI selection (pass highest cards / ♠Q)
+
+  // AI passes ♠Q (suit 3, rank 11) and highest cards
+  const dangerScore = c => (c.suit === 3 && c.rank === 11) ? 99 : (c.rank === 0 ? 14 : c.rank);
   for (let p = 1; p < 4; p++) {
-    htHands[p].sort((a, b) => ((b.suit === 3 && b.rank === 10) ? 99 : b.rank) - ((a.suit === 3 && a.rank === 10) ? 99 : a.rank));
+    htHands[p].sort((a, b) => dangerScore(b) - dangerScore(a));
     passedCards[p] = htHands[p].splice(0, 3);
   }
   for (let p = 0; p < 4; p++) {
@@ -1884,8 +1957,7 @@ function htConfirmPass() {
 }
 
 function htBeginPlay() {
-  // Holder of ♣2 (suit 1, rank 0 in BIG2_RANKS which starts with '3'... wait: let's use STD_RANKS where 0='A', 1='2')
-  // In STD_RANKS: 0='A', 1='2', ..., 10='J', 11='Q', 12='K'
+  // Holder of ♣2 (suit 1, rank 1 in STD_RANKS)
   htTurn = htHands.findIndex(h => h.some(c => c.suit === 1 && c.rank === 1));
   if (htTurn === -1) htTurn = 0;
   htRender();
@@ -1894,14 +1966,13 @@ function htBeginPlay() {
 
 function htIsLegal(hand, card, isFirstTrickOfRound) {
   if (htTrick.length === 0) {
-    if (isFirstTrickOfRound) return card.suit === 1 && card.rank === 1; // ♣2
+    if (isFirstTrickOfRound) return card.suit === 1 && card.rank === 1;
     if (card.suit === 2 && !htBroken && hand.some(c => c.suit !== 2)) return false;
     return true;
   }
   const hasLead = hand.some(c => c.suit === htLeadSuit);
   if (hasLead) return card.suit === htLeadSuit;
   if (isFirstTrickOfRound) {
-    // Cannot dump hearts or ♠Q on first trick unless forced
     const nonPoint = hand.filter(c => c.suit !== 2 && !(c.suit === 3 && c.rank === 11));
     if (nonPoint.length > 0 && (card.suit === 2 || (card.suit === 3 && card.rank === 11))) return false;
   }
@@ -1950,10 +2021,8 @@ function htAiPlay() {
   const p = htTurn;
   const isFirstTrick = htHands[p].length === 13;
   const legal = htHands[p].map((c, i) => ({ c, i })).filter(x => htIsLegal(htHands[p], x.c, isFirstTrick));
-  // Rank order in STD_RANKS: A(0) is highest! Convert to power: rank===0 ? 13 : rank
   const pwr = c => c.rank === 0 ? 13 : c.rank;
   legal.sort((a, b) => pwr(a.c) - pwr(b.c));
-  // If void in lead suit, dump ♠Q or highest heart
   let pick = legal[0].i;
   if (htTrick.length > 0 && legal[0].c.suit !== htLeadSuit) {
     const sq = legal.find(x => x.c.suit === 3 && x.c.rank === 11);
@@ -1982,7 +2051,6 @@ function htResolveTrick() {
   htTurn = winEntry.player;
 
   if (htHands[0].length === 0) {
-    // Check Shoot the Moon (26 pts)
     const moonPlayer = htRoundScores.indexOf(26);
     if (moonPlayer !== -1) {
       showToast(`🌙 ${SEAT_NAMES[moonPlayer]} 豬羊變色！其餘三家各 +26 分！`);
@@ -2048,7 +2116,7 @@ function htRender() {
   `;
 }
 
-/* ==================== 3. KLONDIKE SOLITAIRE (接龍) ==================== */
+/* ==================== 3. KLONDIKE SOLITAIRE (接龍 - 支援再撳飛上基礎堆 + 全明牌自動過關) ==================== */
 let solStock = [], solWaste = [], solFound = [[], [], [], []], solTab = [[], [], [], [], [], [], []];
 let solSel = null, solMoves = 0;
 
@@ -2090,11 +2158,34 @@ function solDrawStock() {
   solRender();
 }
 
+function solTrySendToFoundation(card) {
+  const f = solFound[card.suit];
+  if ((f.length === 0 && card.rank === 0) || (f.length > 0 && card.rank === f[f.length - 1].rank + 1)) {
+    f.push(card);
+    return true;
+  }
+  return false;
+}
+
 function solClickWaste() {
   if (solWaste.length === 0) return;
-  if (solSel && solSel.zone === 'waste') solSel = null;
-  else solSel = { zone: 'waste' };
-  playTone(500, 0.04);
+  if (solSel && solSel.zone === 'waste') {
+    // Second tap on selected waste card: auto-fly to foundation if legal
+    const top = solWaste[solWaste.length - 1];
+    if (solTrySendToFoundation(top)) {
+      solWaste.pop();
+      solMoves++;
+      playTone(640, 0.05);
+      solSel = null;
+      solRender();
+      solCheckAutoFinish();
+      return;
+    }
+    solSel = null;
+  } else {
+    solSel = { zone: 'waste' };
+    playTone(500, 0.04);
+  }
   solRender();
 }
 
@@ -2112,7 +2203,10 @@ function solClickFound(fIdx) {
     pile.push(card);
     solMoves++;
     playTone(640, 0.05);
-    solCheckWin();
+    solSel = null;
+    solRender();
+    solCheckAutoFinish();
+    return;
   } else {
     showToast('只可以按同花色由 A 到 K 順序放上去！');
   }
@@ -2122,11 +2216,10 @@ function solClickFound(fIdx) {
 
 function solClickTab(colIdx, cardIdx) {
   const col = solTab[colIdx];
-  // Empty column click
   if (col.length === 0) {
     if (!solSel) return;
     const moving = solGetSelectedCards();
-    if (moving && moving[0].rank === 12) { // King
+    if (moving && moving[0].rank === 12) {
       solRemoveSelected();
       col.push(...moving);
       solMoves++;
@@ -2142,9 +2235,19 @@ function solClickTab(colIdx, cardIdx) {
   const targetCard = col[cardIdx];
   if (!targetCard.up) return;
 
-  // If something already selected, try moving onto bottom of this column
   if (solSel) {
+    // Second tap on the bottom-most card of a column -> auto-fly to foundation
     if (solSel.zone === 'tab' && solSel.col === colIdx && solSel.idx === cardIdx) {
+      if (cardIdx === col.length - 1 && solTrySendToFoundation(targetCard)) {
+        col.pop();
+        if (col.length > 0 && !col[col.length - 1].up) col[col.length - 1].up = true;
+        solMoves++;
+        playTone(640, 0.05);
+        solSel = null;
+        solRender();
+        solCheckAutoFinish();
+        return;
+      }
       solSel = null;
       solRender();
       return;
@@ -2158,10 +2261,10 @@ function solClickTab(colIdx, cardIdx) {
       playTone(580, 0.05);
       solSel = null;
       solRender();
+      solCheckAutoFinish();
       return;
     }
   }
-  // Otherwise select this face-up stack
   solSel = { zone: 'tab', col: colIdx, idx: cardIdx };
   playTone(500, 0.04);
   solRender();
@@ -2176,43 +2279,41 @@ function solGetSelectedCards() {
 
 function solRemoveSelected() {
   if (!solSel) return;
-  if (solSel.zone === 'waste') {
-    solWaste.pop();
-  } else if (solSel.zone === 'tab') {
+  if (solSel.zone === 'waste') solWaste.pop();
+  else if (solSel.zone === 'tab') {
     const col = solTab[solSel.col];
     col.splice(solSel.idx);
     if (col.length > 0 && !col[col.length - 1].up) col[col.length - 1].up = true;
   }
 }
 
-function solAutoCollect() {
-  let moved = false;
-  let loop = true;
+function solAutoCollect(silent = false) {
+  let moved = false, loop = true;
   while (loop) {
     loop = false;
-    if (solWaste.length > 0) {
-      const c = solWaste[solWaste.length - 1];
-      const f = solFound[c.suit];
-      if ((f.length === 0 && c.rank === 0) || (f.length > 0 && c.rank === f[f.length - 1].rank + 1)) {
-        f.push(solWaste.pop());
-        moved = true; loop = true; solMoves++;
-      }
+    if (solWaste.length > 0 && solTrySendToFoundation(solWaste[solWaste.length - 1])) {
+      solWaste.pop(); moved = true; loop = true; solMoves++;
     }
     for (let col of solTab) {
-      if (col.length > 0 && col[col.length - 1].up) {
-        const c = col[col.length - 1];
-        const f = solFound[c.suit];
-        if ((f.length === 0 && c.rank === 0) || (f.length > 0 && c.rank === f[f.length - 1].rank + 1)) {
-          f.push(col.pop());
-          if (col.length > 0) col[col.length - 1].up = true;
-          moved = true; loop = true; solMoves++;
-        }
+      if (col.length > 0 && col[col.length - 1].up && solTrySendToFoundation(col[col.length - 1])) {
+        col.pop();
+        if (col.length > 0) col[col.length - 1].up = true;
+        moved = true; loop = true; solMoves++;
       }
     }
   }
   solSel = null;
   if (moved) { playTone(680, 0.06); solRender(); solCheckWin(); }
-  else showToast('暫時無牌可以直接飛上去');
+  else if (!silent) showToast('暫時無牌可以直接飛上去');
+}
+
+function solCheckAutoFinish() {
+  solCheckWin();
+  // If stock & waste are empty and all tableau cards are face up, auto-complete the rest!
+  const allRevealed = solStock.length === 0 && solWaste.length === 0 && solTab.every(col => col.every(c => c.up));
+  if (allRevealed && !solFound.every(f => f.length === 13)) {
+    setTimeout(() => solAutoCollect(true), 220);
+  }
 }
 
 function solCheckWin() {
@@ -2228,9 +2329,7 @@ function solCheckWin() {
 function solRender() {
   document.getElementById('sol-moves').textContent = solMoves;
   let topHtml = '';
-  // Stock
   topHtml += `<div class="sol-slot" onclick="solDrawStock()">${solStock.length ? `<div class="sol-card back"></div>` : '↻'}</div>`;
-  // Waste
   if (solWaste.length) {
     const w = solWaste[solWaste.length - 1];
     const isSel = solSel && solSel.zone === 'waste';
@@ -2238,8 +2337,7 @@ function solRender() {
   } else {
     topHtml += `<div class="sol-slot"></div>`;
   }
-  topHtml += `<div></div>`; // Spacer
-  // 4 Foundations
+  topHtml += `<div></div>`;
   for (let f = 0; f < 4; f++) {
     const pile = solFound[f];
     if (pile.length) {
@@ -2251,13 +2349,13 @@ function solRender() {
   }
   document.getElementById('sol-top').innerHTML = topHtml;
 
-  // 7 Tableau columns
   document.getElementById('sol-tableau').innerHTML = solTab.map((col, cIdx) => {
-    if (col.length === 0) return `<div class="sol-col" onclick="solClickTab(${cIdx}, 0)"><div class="sol-slot" style="height:58px;">K</div></div>`;
+    if (col.length === 0) return `<div class="sol-col" onclick="solClickTab(${cIdx}, 0)"><div class="sol-slot" style="height:60px;">K</div></div>`;
     let offset = 0;
+    const stepUp = col.length > 9 ? 19 : 23;
     const cardsHtml = col.map((c, idx) => {
       const topPx = offset;
-      offset += c.up ? 21 : 10;
+      offset += c.up ? stepUp : 10;
       const isSel = solSel && solSel.zone === 'tab' && solSel.col === cIdx && idx >= solSel.idx;
       if (!c.up) return `<div class="sol-tab-card back" style="top:${topPx}px;z-index:${idx+1};"></div>`;
       return `<div class="sol-tab-card ${c.red?'red':''} ${isSel?'selected':''}" style="top:${topPx}px;z-index:${idx+1};" onclick="event.stopPropagation();solClickTab(${cIdx},${idx})">
@@ -2268,8 +2366,8 @@ function solRender() {
   }).join('');
 }
 
-/* ==================== 4. FISHING (撲克釣魚 16/24/52) ==================== */
-let fishCards = [], fishFlipped = [], fishMatchedCount = 0, fishMoves = 0, fishLock = false;
+/* ==================== 4. FISHING (撲克釣魚 16/24/52 + 偷瞄 2 秒) ==================== */
+let fishCards = [], fishFlipped = [], fishMatchedCount = 0, fishMoves = 0, fishLock = false, fishPeekUsed = false;
 
 function fishNew() {
   const total = parseInt(document.getElementById('fish-count').value, 10);
@@ -2294,7 +2392,27 @@ function fishNew() {
   fishMatchedCount = 0;
   fishMoves = 0;
   fishLock = false;
+  fishPeekUsed = false;
+  document.getElementById('fish-peek-btn').disabled = false;
   fishRender();
+}
+
+function fishPeek() {
+  if (fishLock || fishPeekUsed) return;
+  fishPeekUsed = true;
+  document.getElementById('fish-peek-btn').disabled = true;
+  fishLock = true;
+  fishFlipped = [];
+  const prevStates = fishCards.map(c => c.flipped);
+  fishCards.forEach(c => { if (!c.matched) c.flipped = true; });
+  playTone(600, 0.08);
+  fishRender();
+  showToast('👀 偷瞄 2 秒記住牌位！');
+  setTimeout(() => {
+    fishCards.forEach((c, i) => { if (!c.matched) c.flipped = false; });
+    fishLock = false;
+    fishRender();
+  }, 2000);
 }
 
 function fishClick(idx) {
@@ -2493,55 +2611,41 @@ function mineNew() {
   mineGrid = Array.from({ length: sz }, () => Array.from({ length: sz }, () => ({ mine: false, open: false, flag: false, count: 0 })));
   mineRender();
 }
-
 function mineToggleMode() {
   mineFlagMode = !mineFlagMode;
   const btn = document.getElementById('mine-mode-btn');
   btn.textContent = mineFlagMode ? '🚩 目前模式：插旗' : '⛏️ 目前模式：掘地';
   btn.style.background = mineFlagMode ? 'var(--accent-amber)' : 'var(--accent-cyan)';
 }
-
 function minePlaceMines(safeR, safeC) {
   let placed = 0;
   while (placed < mineTotal) {
     const r = Math.floor(Math.random() * mineSize);
     const c = Math.floor(Math.random() * mineSize);
     if (!mineGrid[r][c].mine && (Math.abs(r - safeR) > 1 || Math.abs(c - safeC) > 1)) {
-      mineGrid[r][c].mine = true;
-      placed++;
+      mineGrid[r][c].mine = true; placed++;
     }
   }
-  for (let r = 0; r < mineSize; r++) {
-    for (let c = 0; c < mineSize; c++) {
-      let cnt = 0;
-      for (let dr = -1; dr <= 1; dr++) for (let dc = -1; dc <= 1; dc++) {
-        const nr = r + dr, nc = c + dc;
-        if (nr >= 0 && nr < mineSize && nc >= 0 && nc < mineSize && mineGrid[nr][nc].mine) cnt++;
-      }
-      mineGrid[r][c].count = cnt;
+  for (let r = 0; r < mineSize; r++) for (let c = 0; c < mineSize; c++) {
+    let cnt = 0;
+    for (let dr = -1; dr <= 1; dr++) for (let dc = -1; dc <= 1; dc++) {
+      const nr = r + dr, nc = c + dc;
+      if (nr >= 0 && nr < mineSize && nc >= 0 && nc < mineSize && mineGrid[nr][nc].mine) cnt++;
     }
+    mineGrid[r][c].count = cnt;
   }
 }
-
 function mineToggleFlag(r, c) {
   if (mineOver || mineGrid[r][c].open) return;
   mineGrid[r][c].flag = !mineGrid[r][c].flag;
-  playTone(460, 0.04);
-  mineRender();
+  playTone(460, 0.04); mineRender();
 }
-
 function mineOpen(r, c) {
   if (mineOver) return;
   const cell = mineGrid[r][c];
   if (mineFlagMode && !cell.open) { mineToggleFlag(r, c); return; }
   if (cell.flag) return;
-
-  if (mineFirstClick) {
-    mineFirstClick = false;
-    minePlaceMines(r, c);
-  }
-
-  // Chording if clicking an already open numbered cell
+  if (mineFirstClick) { mineFirstClick = false; minePlaceMines(r, c); }
   if (cell.open && cell.count > 0) {
     let flags = 0;
     for (let dr = -1; dr <= 1; dr++) for (let dc = -1; dc <= 1; dc++) {
@@ -2551,78 +2655,53 @@ function mineOpen(r, c) {
     if (flags === cell.count) {
       for (let dr = -1; dr <= 1; dr++) for (let dc = -1; dc <= 1; dc++) {
         const nr = r + dr, nc = c + dc;
-        if (nr >= 0 && nr < mineSize && nc >= 0 && nc < mineSize && !mineGrid[nr][nc].open && !mineGrid[nr][nc].flag) {
-          mineRevealFlood(nr, nc);
-        }
+        if (nr >= 0 && nr < mineSize && nc >= 0 && nc < mineSize && !mineGrid[nr][nc].open && !mineGrid[nr][nc].flag) mineRevealFlood(nr, nc);
       }
-      mineRender();
-      mineCheckWin();
+      mineRender(); mineCheckWin();
     }
     return;
   }
-
-  mineRevealFlood(r, c);
-  mineRender();
-  mineCheckWin();
+  mineRevealFlood(r, c); mineRender(); mineCheckWin();
 }
-
 function mineRevealFlood(r, c) {
   if (r < 0 || r >= mineSize || c < 0 || c >= mineSize) return;
   const cell = mineGrid[r][c];
   if (cell.open || cell.flag) return;
   cell.open = true;
-
   if (cell.mine) {
-    mineOver = true;
-    cell.boom = true;
+    mineOver = true; cell.boom = true;
     mineGrid.forEach(row => row.forEach(x => { if (x.mine) x.open = true; }));
-    playTone(180, 0.25, 'sawtooth');
-    showToast('💥 踩中地雷啦！撳「重開」再挑戰');
-    return;
+    playTone(180, 0.25, 'sawtooth'); showToast('💥 踩中地雷啦！撳「重開」再挑戰'); return;
   }
   playTone(580, 0.03);
   if (cell.count === 0) {
-    for (let dr = -1; dr <= 1; dr++) for (let dc = -1; dc <= 1; dc++) {
-      if (dr !== 0 || dc !== 0) mineRevealFlood(r + dr, c + dc);
-    }
+    for (let dr = -1; dr <= 1; dr++) for (let dc = -1; dc <= 1; dc++) if (dr !== 0 || dc !== 0) mineRevealFlood(r + dr, c + dc);
   }
 }
-
 function mineCheckWin() {
   if (mineOver) return;
   let unopenSafe = 0;
   mineGrid.forEach(row => row.forEach(c => { if (!c.mine && !c.open) unopenSafe++; }));
   if (unopenSafe === 0) {
-    mineOver = true;
-    stats.gmineWins++;
-    saveStats();
-    showVictory('💣', '掃雷任務完成！', '成功避開所有地雷！', [
-      [`${mineTotal} 粒`, '成功拆彈'], [`${stats.gmineWins} 局`, '掃雷過關數']
-    ], mineNew);
+    mineOver = true; stats.gmineWins++; saveStats();
+    showVictory('💣', '掃雷任務完成！', '成功避開所有地雷！', [[`${mineTotal} 粒`, '成功拆彈'], [`${stats.gmineWins} 局`, '掃雷過關數']], mineNew);
   }
 }
-
 function mineRender() {
-  let flags = 0;
-  mineGrid.forEach(row => row.forEach(c => { if (c.flag) flags++; }));
+  let flags = 0; mineGrid.forEach(row => row.forEach(c => { if (c.flag) flags++; }));
   document.getElementById('mine-left').textContent = mineTotal - flags;
-
   const gridEl = document.getElementById('mine-grid');
   gridEl.style.gridTemplateColumns = `repeat(${mineSize}, 1fr)`;
   let html = '';
-  for (let r = 0; r < mineSize; r++) {
-    for (let c = 0; c < mineSize; c++) {
-      const cell = mineGrid[r][c];
-      let cls = 'mine-cell', txt = '';
-      if (cell.open) {
-        cls += cell.boom ? ' boom' : ' open';
-        if (cell.mine) txt = '💣';
-        else if (cell.count > 0) { txt = cell.count; cls += ` m-c${Math.min(cell.count, 5)}`; }
-      } else if (cell.flag) {
-        txt = '🚩';
-      }
-      html += `<div class="${cls}" onclick="mineOpen(${r},${c})" ontouchstart="minePressTimer=setTimeout(()=>mineToggleFlag(${r},${c}),320)" ontouchend="clearTimeout(minePressTimer)" ontouchmove="clearTimeout(minePressTimer)">${txt}</div>`;
-    }
+  for (let r = 0; r < mineSize; r++) for (let c = 0; c < mineSize; c++) {
+    const cell = mineGrid[r][c];
+    let cls = 'mine-cell', txt = '';
+    if (cell.open) {
+      cls += cell.boom ? ' boom' : ' open';
+      if (cell.mine) txt = '💣';
+      else if (cell.count > 0) { txt = cell.count; cls += ` m-c${Math.min(cell.count, 5)}`; }
+    } else if (cell.flag) txt = '🚩';
+    html += `<div class="${cls}" onclick="mineOpen(${r},${c})" ontouchstart="minePressTimer=setTimeout(()=>mineToggleFlag(${r},${c}),320)" ontouchend="clearTimeout(minePressTimer)" ontouchmove="clearTimeout(minePressTimer)">${txt}</div>`;
   }
   gridEl.innerHTML = html;
 }
