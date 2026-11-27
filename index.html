@@ -16,12 +16,12 @@
     --bg-elevated: #1e293b;
     --bg-subtle: rgba(255, 255, 255, 0.04);
     --border-color: rgba(148, 163, 184, 0.16);
-    --border-strong: rgba(148, 163, 184, 0.32);
+    --border-strong: rgba(148, 163, 184, 0.34);
     --text-primary: #f8fafc;
     --text-secondary: #94a3b8;
     --text-muted: #64748b;
     --accent-cyan: #38bdf8;
-    --accent-cyan-bg: rgba(56, 189, 248, 0.14);
+    --accent-cyan-bg: rgba(56, 189, 248, 0.15);
     --accent-purple: #a855f7;
     --accent-amber: #f59e0b;
     --accent-emerald: #10b981;
@@ -34,7 +34,7 @@
     --card-red: #e11d48;
     --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.3);
     --shadow-md: 0 8px 24px rgba(0, 0, 0, 0.45);
-    --modal-backdrop: rgba(2, 6, 23, 0.78);
+    --modal-backdrop: rgba(2, 6, 23, 0.8);
   }
 
   [data-theme="light"] {
@@ -61,7 +61,7 @@
     --card-red: #dc2626;
     --shadow-sm: 0 2px 6px rgba(15, 23, 42, 0.08);
     --shadow-md: 0 10px 25px rgba(15, 23, 42, 0.12);
-    --modal-backdrop: rgba(15, 23, 42, 0.55);
+    --modal-backdrop: rgba(15, 23, 42, 0.58);
   }
 
   * {
@@ -108,7 +108,7 @@
   .brand-title {
     display: flex;
     align-items: center;
-    gap: 10px;
+    gap: 9px;
   }
 
   .app-logo-mini {
@@ -187,8 +187,6 @@
     cursor: pointer;
     box-shadow: var(--shadow-sm);
     transition: transform 0.14s ease, border-color 0.2s ease, box-shadow 0.2s ease;
-    position: relative;
-    overflow: hidden;
   }
 
   .hub-card:active {
@@ -401,6 +399,7 @@
 
   .poker-card.merged.selected {
     border-color: var(--accent-cyan);
+    box-shadow: 0 0 0 3px var(--accent-cyan-bg), var(--shadow-md);
   }
 
   .card-corner {
@@ -472,22 +471,22 @@
     display: none;
   }
 
-  /* ==================== GAME 2: MASTERMIND ==================== */
+  /* ==================== GAME 2: MASTERMIND (PURE LOGIC MODE) ==================== */
   .mm-board {
     flex: 1;
     overflow-y: auto;
     display: flex;
     flex-direction: column;
-    gap: 6px;
+    gap: 7px;
     margin-bottom: 10px;
-    max-height: 310px;
+    max-height: 315px;
     padding-right: 2px;
   }
 
   .mm-row {
     display: grid;
-    grid-template-columns: 28px repeat(4, 1fr);
-    gap: 8px;
+    grid-template-columns: 26px repeat(4, 1fr) 92px;
+    gap: 6px;
     align-items: center;
   }
 
@@ -513,24 +512,53 @@
 
   .mm-cell.active-input {
     border-color: var(--accent-cyan);
+    background: var(--accent-cyan-bg);
   }
 
-  .mm-cell.green {
+  .mm-cell.submitted {
+    background: var(--bg-elevated);
+    border-color: var(--border-strong);
+  }
+
+  /* Shuffled / Unordered 2x2 Signal Pegs */
+  .mm-pegs {
+    height: 44px;
+    background: var(--bg-card);
+    border: 1.5px solid var(--border-color);
+    border-radius: 10px;
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    grid-template-rows: repeat(2, 1fr);
+    gap: 4px;
+    padding: 6px 14px;
+    align-items: center;
+    justify-items: center;
+  }
+
+  .mm-peg {
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background: var(--bg-subtle);
+    border: 1px solid var(--border-color);
+  }
+
+  .mm-peg.green {
     background: var(--status-green);
-    border-color: var(--status-green);
-    color: #ffffff;
+    border-color: #4ade80;
+    box-shadow: 0 0 6px rgba(22, 163, 74, 0.6);
   }
 
-  .mm-cell.yellow {
+  .mm-peg.yellow {
     background: var(--status-yellow);
-    border-color: var(--status-yellow);
-    color: #ffffff;
+    border-color: #facc15;
+    box-shadow: 0 0 6px rgba(217, 119, 6, 0.5);
   }
 
-  .mm-cell.red {
+  .mm-peg.red {
     background: var(--status-red);
-    border-color: var(--status-red);
-    color: #ffffff;
+    border-color: #f87171;
+    opacity: 0.75;
   }
 
   .mm-tools {
@@ -563,42 +591,38 @@
     justify-content: center;
   }
 
-  .mm-key.auto-red {
-    opacity: 0.35;
-  }
-
-  .mm-key.auto-yellow {
-    border-color: var(--status-yellow);
-    box-shadow: inset 0 0 0 1px var(--status-yellow);
-  }
-
-  .mm-key.auto-green {
-    border-color: var(--status-green);
-    box-shadow: inset 0 0 0 1px var(--status-green);
-  }
-
   .mm-key.note-elim {
-    opacity: 0.32;
+    opacity: 0.3;
     text-decoration: line-through;
+    border-color: var(--status-red);
   }
 
-  .mm-key.note-star {
-    border-color: var(--accent-cyan);
-    background: var(--accent-cyan-bg);
+  .mm-key.note-maybe {
+    border-color: var(--status-yellow);
+    background: rgba(217, 119, 6, 0.14);
   }
 
-  .mm-key.note-star::after {
-    content: "★";
+  .mm-key.note-maybe::after {
+    content: "?";
     position: absolute;
     top: 2px;
     right: 4px;
     font-size: 9px;
-    color: var(--accent-cyan);
+    color: var(--status-yellow);
   }
 
-  .mm-key.wide {
-    grid-column: span 2;
-    font-size: 14px;
+  .mm-key.note-lock {
+    border-color: var(--status-green);
+    background: rgba(22, 163, 74, 0.16);
+  }
+
+  .mm-key.note-lock::after {
+    content: "✓";
+    position: absolute;
+    top: 2px;
+    right: 4px;
+    font-size: 9px;
+    color: var(--status-green);
   }
 
   /* ==================== GAME 3: 6x6 SUDOKU ==================== */
@@ -933,23 +957,6 @@
     font-size: 13px;
   }
 
-  .demo-pills {
-    display: flex;
-    gap: 6px;
-    margin: 8px 0;
-  }
-
-  .demo-pill {
-    width: 34px;
-    height: 34px;
-    border-radius: 8px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-weight: 800;
-    color: #fff;
-  }
-
   .victory-stats {
     display: grid;
     grid-template-columns: repeat(2, 1fr);
@@ -1032,8 +1039,8 @@
   <!-- ==================== HUB VIEW (2x3 GRID) ==================== -->
   <main id="hubView">
     <div class="hub-subtitle">
-      <span>選擇一款益智挑戰（支援完全離線遊玩）</span>
-      <span id="totalWinsBadge">總通關：0</span>
+      <span>離線益智合集 · 點選開始挑戰</span>
+      <span id="totalWinsBadge" style="cursor:pointer;" onclick="confirmResetStats()" title="點擊可重置紀錄">總通關：0</span>
     </div>
     <div class="hub-grid">
       <div class="hub-card" onclick="launchGame('g24')">
@@ -1043,7 +1050,7 @@
         </div>
         <div>
           <h2>撲克 24 點</h2>
-          <p>A=1, JQK=10，兩兩合併湊出 24 或判定無解</p>
+          <p>A=1, JQK=10，合併自動連續選取，含無解判定</p>
         </div>
       </div>
 
@@ -1054,7 +1061,7 @@
         </div>
         <div>
           <h2>四位密碼破譯</h2>
-          <p>允許重複數字，依紅黃綠燈推理 4 位密碼</p>
+          <p>高難度不對位提示，只給紅黃綠燈數量自行推理</p>
         </div>
       </div>
 
@@ -1087,7 +1094,7 @@
         </div>
         <div>
           <h2>吞噬井字棋</h2>
-          <p>大中小三尺寸覆蓋吃子，挑戰 AI 策略</p>
+          <p>大中小三尺寸覆蓋吃子，挑戰大師 AI</p>
         </div>
       </div>
 
@@ -1122,7 +1129,7 @@
     <div class="game-panel" id="panel-g24">
       <div class="status-strip">
         <span>連勝：<strong id="g24-streak" style="color:var(--accent-cyan);">0</strong></span>
-        <span>規則：A=1 · JQK=10</span>
+        <span>A=1 · JQK=10</span>
         <button class="btn btn-secondary btn-sm" onclick="g24New()">換一題</button>
       </div>
       <div class="expr-preview" id="g24-preview">點選第一張牌開始計算</div>
@@ -1142,17 +1149,22 @@
       <div class="hint-box" id="g24-hint"></div>
     </div>
 
-    <!-- PANEL 2: MASTERMIND -->
+    <!-- PANEL 2: MASTERMIND (UNORDERED SIGNALS) -->
     <div class="game-panel" id="panel-gmm">
       <div class="status-strip">
-        <span>剩餘機會：<strong id="gmm-left" style="color:var(--accent-purple);">8</strong> 次</span>
-        <span>允許重複數字</span>
+        <span>剩餘：<strong id="gmm-left" style="color:var(--accent-purple);">8</strong> 次</span>
+        <span>
+          <select id="gmm-mode" onchange="gmmNew()" style="background:transparent;color:var(--text-primary);border:none;font-weight:700;">
+            <option value="pure" selected>純推理（不標位置）</option>
+            <option value="pos">位置顯示（入門）</option>
+          </select>
+        </span>
         <button class="btn btn-secondary btn-sm" onclick="gmmNew()">新密碼</button>
       </div>
       <div class="mm-board" id="gmm-board"></div>
       <div class="mm-tools">
-        <span id="gmm-note-label">點擊輸入數字（自動同步排除紅燈）</span>
-        <button class="btn btn-secondary btn-sm" id="gmm-note-toggle" onclick="gmmToggleNoteMode()">✏️ 筆記模式：關</button>
+        <span id="gmm-note-label">點擊輸入數字（右側僅顯示綠/黃/紅燈數量）</span>
+        <button class="btn btn-secondary btn-sm" id="gmm-note-toggle" onclick="gmmToggleNoteMode()">✏️ 筆記：關</button>
       </div>
       <div class="mm-keypad" id="gmm-keypad"></div>
     </div>
@@ -1191,7 +1203,7 @@
     <!-- PANEL 5: GOBBLET TIC-TAC-TOE -->
     <div class="game-panel" id="panel-ggb">
       <div class="status-strip">
-        <span>AI 難度：
+        <span>AI：
           <select id="ggb-ai" onchange="ggbNew()" style="background:transparent;color:var(--text-primary);border:none;font-weight:700;">
             <option value="easy">入門 AI</option>
             <option value="hard" selected>大師 AI</option>
@@ -1271,7 +1283,7 @@ function safeSet(k, v) {
   try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {}
 }
 
-let stats = safeGet('nba_stats_v2', {
+let stats = safeGet('nba_stats_v3', {
   g24Streak: 0, g24Wins: 0,
   gmmWins: 0,
   gsdkWins: 0,
@@ -1280,8 +1292,15 @@ let stats = safeGet('nba_stats_v2', {
   gltWins: 0
 });
 function saveStats() {
-  safeSet('nba_stats_v2', stats);
+  safeSet('nba_stats_v3', stats);
   updateHubBadges();
+}
+function confirmResetStats() {
+  if (confirm('確定要清空所有遊戲的戰績與連勝紀錄嗎？')) {
+    stats = { g24Streak: 0, g24Wins: 0, gmmWins: 0, gsdkWins: 0, gpzWins: 0, gpzBest: null, ggbWins: 0, gltWins: 0 };
+    saveStats();
+    showToast('已重置所有本機紀錄');
+  }
 }
 
 /* ==================== THEME & AUDIO ==================== */
@@ -1335,7 +1354,7 @@ function showToast(msg) {
   t.textContent = msg;
   t.classList.add('show');
   clearTimeout(t._timer);
-  t._timer = setTimeout(() => t.classList.remove('show'), 2200);
+  t._timer = setTimeout(() => t.classList.remove('show'), 2300);
 }
 
 /* ==================== NAVIGATION & MODALS ==================== */
@@ -1345,8 +1364,8 @@ const GAME_META = {
     rules: `
       <ul class="rule-list">
         <li><strong>點數規定：</strong>A = 1，2～10 按牌面計算，<strong>J、Q、K 均算作 10</strong>。</li>
-        <li><strong>合併操作：</strong>依序點選「第一張牌 → 運算符號 → 第二張牌」，兩張牌會自動合併成新數值，最終湊出 <strong>24</strong> 即過關（支援分數運算）。</li>
-        <li><strong>無解也是一種答案：</strong>隨機抽牌約有 20% 機率無解；若確認無解，直接按「🚫 判定無解」同樣算勝出！</li>
+        <li><strong>流暢連續合併：</strong>點選「第一張牌 → 運算符 → 第二張牌」合併後，<strong>系統會自動選取新產生的結果牌</strong>，讓你直接按運算符繼續計算，無需重複點擊！</li>
+        <li><strong>無解也是一種答案：</strong>隨機抽牌約有 20% 機率無解；若確認無解，直接按「🚫 判定無解」同樣算勝出。</li>
       </ul>
       <div class="rule-example">
         <strong>範例：</strong>抽到 <code>3, 3, 8, 8</code><br>
@@ -1357,19 +1376,16 @@ const GAME_META = {
     title: '四位密碼破譯',
     rules: `
       <ul class="rule-list">
-        <li><strong>密碼規則：</strong>系統隨機生成 4 位數字（0–9），<strong>允許重複數字</strong>（例如 <code>1128</code>），你有 8 次破譯機會。</li>
-        <li><strong>燈號意義：</strong><span style="color:var(--status-green);font-weight:700;">綠燈</span>＝數字與位置全對；<span style="color:var(--status-yellow);font-weight:700;">黃燈</span>＝密碼含此數字但位置錯；<span style="color:var(--status-red);font-weight:700;">紅燈</span>＝不存在。</li>
-        <li><strong>筆記模式：</strong>開啟「✏️ 筆記模式」後點擊鍵盤，可在「正常 → 手動排除 ✕ → 重點標記 ★」間切換。</li>
+        <li><strong>密碼規則：</strong>隨機生成 4 位數字（0–9），<strong>允許重複數字</strong>（例如 <code>1128</code>），共 8 次推理機會。</li>
+        <li><strong>不對位燈號（純推理模式）：</strong>右側 4 顆燈泡<strong>不會對應具體格子位置</strong>，僅按「綠 → 黃 → 紅」順序告知數量：<br>
+        🟢 <strong>綠燈</strong>：數字與位置皆正確的個數<br>
+        🟡 <strong>黃燈</strong>：數字存在但位置錯誤的個數<br>
+        🔴 <strong>紅燈</strong>：不存在於密碼中的個數</li>
+        <li><strong>手動推理筆記：</strong>開啟「✏️ 筆記」後點擊下方鍵盤，可將數字標記為「排除 ✕ / 疑似 ? / 鎖定 ✓」，助你交叉推演。</li>
       </ul>
       <div class="rule-example">
-        <strong>重複數字範例：</strong>假設正確密碼為 <code>1520</code>（只有一個 1），你猜 <code>1109</code>：
-        <div class="demo-pills">
-          <div class="demo-pill" style="background:var(--status-green);">1</div>
-          <div class="demo-pill" style="background:var(--status-red);">1</div>
-          <div class="demo-pill" style="background:var(--status-yellow);">0</div>
-          <div class="demo-pill" style="background:var(--status-red);">9</div>
-        </div>
-        第 1 個 <code>1</code> 位置正確亮綠燈；第 2 個 <code>1</code> 因密碼無多餘的 1 而亮紅燈。
+        <strong>推理範例：</strong>正確密碼為 <code>1520</code>，你輸入 <code>1109</code>：<br>
+        右側會亮出 <strong>1 顆綠燈（第1個1）、1 顆黃燈（0）、2 顆紅燈（多餘的1與9）</strong>，你需要透過多次嘗試交叉推敲出哪個數字在正確位置！
       </div>`
   },
   gsdk: {
@@ -1377,7 +1393,7 @@ const GAME_META = {
     rules: `
       <ul class="rule-list">
         <li><strong>基本規則：</strong>在 6×6 格子內填入 <strong>1 至 6</strong>，使<strong>每一橫行、每一直列、每個 2×3 粗線宮格</strong>內數字均不重複。</li>
-        <li><strong>智能高亮：</strong>點選任一數字格，盤面會自動標示同行/列/宮格與所有相同數字，方便快速推理。</li>
+        <li><strong>智能高亮：</strong>點選任一數字格，盤面會自動標示同行/列/宮格與所有相同數字。</li>
         <li><strong>草稿筆記：</strong>開啟「📝 草稿筆記」可在單格內記錄多個候選小數字。</li>
       </ul>`
   },
@@ -1395,7 +1411,7 @@ const GAME_META = {
       <ul class="rule-list">
         <li><strong>獲勝條件：</strong>率先將己方 3 枚棋子連成橫、直或斜線即勝。</li>
         <li><strong>大小覆蓋規則：</strong>雙方各有大(3)、中(2)、小(1) 各 2 枚棋子。<strong>大棋可直接蓋掉（吞噬）對方的中/小棋</strong>，中棋可蓋掉小棋；同尺寸不可互蓋。</li>
-        <li><strong>移動規則：</strong>除了從下方棋庫放新棋，也可點擊棋盤上己方最上層的棋子移動到新位置（注意：移開後下方被蓋住的棋子會重新顯現！）。</li>
+        <li><strong>移動規則：</strong>除了從下方棋庫放新棋，也可點擊棋盤上己方最上層的棋子移動到新位置（移開後下方被蓋住的棋子會重新顯現！）。</li>
       </ul>`
   },
   glt: {
@@ -1480,7 +1496,7 @@ function closeVictory() {
   document.getElementById('victoryModal').classList.remove('show');
 }
 
-/* ==================== GAME 1: 24 POINT ENGINE ==================== */
+/* ==================== GAME 1: 24 POINT ENGINE (AUTO-SELECT MERGED) ==================== */
 function gcd(a, b) { return b === 0 ? Math.abs(a) : gcd(b, a % b); }
 class Frac {
   constructor(n, d = 1) {
@@ -1593,8 +1609,10 @@ function g24SelectCard(idx) {
     if (!resF) { showToast('不能除以 0！'); return; }
 
     const next = [];
+    let newMergedIdx = 0;
     curr.forEach((c, i) => {
       if (i === g24SelIdx) {
+        newMergedIdx = next.length;
         next.push({
           id: Date.now(), f: resF, label: resF.str(), suit: '', red: false,
           merged: true, expr: `(${a.expr}${opSym}${b.expr})`
@@ -1604,7 +1622,9 @@ function g24SelectCard(idx) {
       }
     });
     g24History.push(next);
-    g24SelIdx = null;
+
+    // AUTO-SELECT THE NEWLY MERGED CARD!
+    g24SelIdx = next.length > 1 ? newMergedIdx : null;
     g24SelOp = null;
     playTone(660, 0.06);
     g24Render();
@@ -1669,7 +1689,7 @@ function g24Render() {
   if (g24SelIdx === null) {
     preview.textContent = '點選第一張牌開始計算';
   } else {
-    const opStr = g24SelOp ? { '+': '+', '-': '−', '*': '×', '/': '÷' }[g24SelOp] : '[請選運算符]';
+    const opStr = g24SelOp ? { '+': '+', '-': '−', '*': '×', '/': '÷' }[g24SelOp] : '[請直接點選運算符]';
     preview.textContent = `已選：${curr[g24SelIdx].f.str()}  ${opStr}  ${g24SelOp ? '[請選第二張牌]' : ''}`;
   }
 
@@ -1683,16 +1703,15 @@ function g24Render() {
   `).join('');
 }
 
-/* ==================== GAME 2: MASTERMIND ENGINE ==================== */
+/* ==================== GAME 2: MASTERMIND ENGINE (UNORDERED PEGS) ==================== */
 let gmmSecret = [], gmmGuesses = [], gmmCurrent = [], gmmMax = 8, gmmOver = false;
-let gmmAutoStatus = {}, gmmNoteStatus = {}, gmmNoteMode = false;
+let gmmNoteStatus = {}, gmmNoteMode = false;
 
 function gmmNew() {
   gmmSecret = Array.from({ length: 4 }, () => Math.floor(Math.random() * 10));
   gmmGuesses = [];
   gmmCurrent = [];
   gmmOver = false;
-  gmmAutoStatus = {};
   gmmNoteStatus = {};
   gmmRender();
 }
@@ -1700,18 +1719,19 @@ function gmmNew() {
 function gmmToggleNoteMode() {
   gmmNoteMode = !gmmNoteMode;
   const btn = document.getElementById('gmm-note-toggle');
-  btn.textContent = gmmNoteMode ? '✏️ 筆記模式：開' : '✏️ 筆記模式：關';
+  btn.textContent = gmmNoteMode ? '✏️ 筆記：開' : '✏️ 筆記：關';
   btn.style.borderColor = gmmNoteMode ? 'var(--accent-cyan)' : 'var(--border-color)';
   document.getElementById('gmm-note-label').textContent = gmmNoteMode
-    ? '點擊數字切換：正常 → 排除✕ → 標記★'
-    : '點擊輸入數字（自動同步排除紅燈）';
+    ? '點擊數字循環標記：正常 → 排除✕ → 疑似? → 鎖定✓'
+    : '點擊輸入數字（右側僅顯示綠/黃/紅燈數量）';
 }
 
 function gmmPressKey(d) {
   if (gmmOver) return;
   if (gmmNoteMode) {
     const cur = gmmNoteStatus[d] || 'none';
-    gmmNoteStatus[d] = cur === 'none' ? 'elim' : (cur === 'elim' ? 'star' : 'none');
+    const order = ['none', 'elim', 'maybe', 'lock'];
+    gmmNoteStatus[d] = order[(order.indexOf(cur) + 1) % order.length];
     playTone(480, 0.04);
     gmmRenderKeypad();
     return;
@@ -1739,7 +1759,7 @@ function gmmSubmit() {
   const secUsed = Array(4).fill(false);
   const gusUsed = Array(4).fill(false);
 
-  // Pass 1: Green
+  // Pass 1: Green (Exact position & digit)
   for (let i = 0; i < 4; i++) {
     if (guess[i] === gmmSecret[i]) {
       res[i] = 'green';
@@ -1747,7 +1767,7 @@ function gmmSubmit() {
       gusUsed[i] = true;
     }
   }
-  // Pass 2: Yellow
+  // Pass 2: Yellow (Right digit, wrong position)
   for (let i = 0; i < 4; i++) {
     if (gusUsed[i]) continue;
     for (let j = 0; j < 4; j++) {
@@ -1759,17 +1779,11 @@ function gmmSubmit() {
     }
   }
 
-  // Update auto keyboard status
-  for (let i = 0; i < 4; i++) {
-    const d = guess[i];
-    const st = res[i];
-    const prev = gmmAutoStatus[d];
-    if (st === 'green') gmmAutoStatus[d] = 'green';
-    else if (st === 'yellow' && prev !== 'green') gmmAutoStatus[d] = 'yellow';
-    else if (st === 'red' && !prev) gmmAutoStatus[d] = 'red';
-  }
+  // Sorted summary pegs (Green -> Yellow -> Red) so position is NOT revealed!
+  const orderWeight = { green: 0, yellow: 1, red: 2 };
+  const sortedPegs = [...res].sort((a, b) => orderWeight[a] - orderWeight[b]);
 
-  gmmGuesses.push({ digits: guess, colors: res });
+  gmmGuesses.push({ digits: guess, exactColors: res, pegs: sortedPegs });
   gmmCurrent = [];
   playTone(620, 0.06);
   gmmRender();
@@ -1793,21 +1807,28 @@ function gmmSubmit() {
 
 function gmmRenderBoard() {
   const board = document.getElementById('gmm-board');
+  const showPosColor = document.getElementById('gmm-mode').value === 'pos';
   let html = '';
   for (let r = 0; r < gmmMax; r++) {
     html += `<div class="mm-row"><div class="mm-idx">#${r + 1}</div>`;
     if (r < gmmGuesses.length) {
       const g = gmmGuesses[r];
       for (let c = 0; c < 4; c++) {
-        html += `<div class="mm-cell ${g.colors[c]}">${g.digits[c]}</div>`;
+        const posStyle = showPosColor
+          ? `background:var(--status-${g.exactColors[c]});border-color:var(--status-${g.exactColors[c]});color:#fff;`
+          : '';
+        html += `<div class="mm-cell submitted" style="${posStyle}">${g.digits[c]}</div>`;
       }
+      html += `<div class="mm-pegs">` + g.pegs.map(p => `<div class="mm-peg ${p}"></div>`).join('') + `</div>`;
     } else if (r === gmmGuesses.length && !gmmOver) {
       for (let c = 0; c < 4; c++) {
         const val = gmmCurrent[c] !== undefined ? gmmCurrent[c] : '';
         html += `<div class="mm-cell ${val !== '' ? 'active-input' : ''}">${val}</div>`;
       }
+      html += `<div class="mm-pegs"><div class="mm-peg"></div><div class="mm-peg"></div><div class="mm-peg"></div><div class="mm-peg"></div></div>`;
     } else {
       for (let c = 0; c < 4; c++) html += `<div class="mm-cell"></div>`;
+      html += `<div class="mm-pegs"><div class="mm-peg"></div><div class="mm-peg"></div><div class="mm-peg"></div><div class="mm-peg"></div></div>`;
     }
     html += `</div>`;
   }
@@ -1819,9 +1840,8 @@ function gmmRenderKeypad() {
   const kp = document.getElementById('gmm-keypad');
   let html = '';
   for (let d = 0; d <= 9; d++) {
-    const auto = gmmAutoStatus[d] ? `auto-${gmmAutoStatus[d]}` : '';
     const note = gmmNoteStatus[d] && gmmNoteStatus[d] !== 'none' ? `note-${gmmNoteStatus[d]}` : '';
-    html += `<button class="mm-key ${auto} ${note}" onclick="gmmPressKey(${d})">${d}</button>`;
+    html += `<button class="mm-key ${note}" onclick="gmmPressKey(${d})">${d}</button>`;
   }
   html += `<button class="mm-key" onclick="gmmBackspace()">⌫</button>`;
   html += `<button class="mm-key" style="background:var(--accent-cyan);color:#fff;border-color:var(--accent-cyan);" onclick="gmmSubmit()">確認</button>`;
@@ -1837,7 +1857,6 @@ function gmmRender() {
 let gsdkSol = [], gsdkBoard = [], gsdkGiven = [], gsdkNotes = [], gsdkSel = null, gsdkNoteMode = false, gsdkCheckConflict = true;
 
 function gsdkGenerate() {
-  // Base valid 6x6 solution (2x3 boxes)
   const base = [
     [1,2,3,4,5,6],
     [4,5,6,1,2,3],
@@ -1846,16 +1865,12 @@ function gsdkGenerate() {
     [3,1,2,6,4,5],
     [6,4,5,3,1,2]
   ];
-  // Shuffle digits 1..6
   const map = [1,2,3,4,5,6].sort(() => Math.random() - 0.5);
   let grid = base.map(r => r.map(v => map[v - 1]));
-  // Swap rows within bands
   const bands = [[0,1], [2,3], [4,5]];
   bands.forEach(([r1, r2]) => { if (Math.random() > 0.5) [grid[r1], grid[r2]] = [grid[r2], grid[r1]]; });
-  // Shuffle band order
   bands.sort(() => Math.random() - 0.5);
   grid = bands.flat().map(r => grid[r]);
-  // Swap cols within stacks (0..2 and 3..5)
   const s1 = [0,1,2].sort(() => Math.random() - 0.5);
   const s2 = [3,4,5].sort(() => Math.random() - 0.5);
   const colOrder = Math.random() > 0.5 ? [...s1, ...s2] : [...s2, ...s1];
@@ -1912,7 +1927,6 @@ function gsdkInput(num) {
   }
   gsdkRender();
 
-  // Check completion
   let full = true, valid = true;
   for (let i = 0; i < 6; i++) {
     for (let j = 0; j < 6; j++) {
@@ -2008,7 +2022,6 @@ function gpzNew() {
   document.getElementById('gpz-moves').textContent = '0';
   document.getElementById('gpz-time').textContent = '0s';
 
-  // Generate solvable permutation via valid random moves from solved state
   gpzTiles = [1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,0];
   let emptyIdx = 15, lastIdx = -1;
   for (let step = 0; step < 160; step++) {
@@ -2094,7 +2107,6 @@ function gpzRender() {
   }).join('');
 }
 
-// Touch swipe support for 15 Puzzle
 let touchStartX = 0, touchStartY = 0;
 const pzBoardEl = document.getElementById('gpz-board');
 pzBoardEl.addEventListener('touchstart', e => {
@@ -2110,12 +2122,11 @@ pzBoardEl.addEventListener('touchend', e => {
 }, { passive: true });
 
 /* ==================== GAME 5: GOBBLET TIC-TAC-TOE ==================== */
-// Each cell is a stack of { p: 1|2, s: 1|2|3 }
 let ggbCells = [], ggbReserves = {}, ggbTurn = 1, ggbSelDock = null, ggbSelCell = null, ggbOver = false;
 
 function ggbNew() {
   ggbCells = Array.from({ length: 9 }, () => []);
-  ggbReserves = { 1: [2, 2, 2], 2: [2, 2, 2] }; // index 0->size1, 1->size2, 2->size3
+  ggbReserves = { 1: [2, 2, 2], 2: [2, 2, 2] };
   ggbTurn = 1;
   ggbSelDock = null;
   ggbSelCell = null;
@@ -2157,7 +2168,6 @@ function ggbClickCell(idx) {
   if (ggbTurn !== 1 || ggbOver) return;
   const top = ggbTop(ggbCells[idx]);
 
-  // Case A: Placing from dock
   if (ggbSelDock !== null) {
     if (!top || ggbSelDock > top.s) {
       ggbCells[idx].push({ p: 1, s: ggbSelDock });
@@ -2171,7 +2181,6 @@ function ggbClickCell(idx) {
     return;
   }
 
-  // Case B: Moving an existing board piece
   if (ggbSelCell !== null) {
     if (ggbSelCell === idx) {
       ggbSelCell = null;
@@ -2191,7 +2200,6 @@ function ggbClickCell(idx) {
     return;
   }
 
-  // Case C: Select own piece on board to move
   if (top && top.p === 1) {
     ggbSelCell = idx;
     playTone(480, 0.04);
@@ -2209,12 +2217,11 @@ function ggbAfterMove() {
   ggbTurn = 2;
   document.getElementById('ggb-turn').textContent = 'AI 思考中...';
   document.getElementById('ggb-turn').style.color = 'var(--accent-rose)';
-  setTimeout(ggbAiMove, 260);
+  setTimeout(ggbAiMove, 240);
 }
 
 function ggbGetMoves(cells, reserves, player) {
   const moves = [];
-  // Dock placements (prioritize larger pieces and center)
   for (let s = 3; s >= 1; s--) {
     if (reserves[player][s - 1] > 0) {
       for (let i = 0; i < 9; i++) {
@@ -2223,7 +2230,6 @@ function ggbGetMoves(cells, reserves, player) {
       }
     }
   }
-  // Board moves
   for (let from = 0; from < 9; from++) {
     const tFrom = ggbTop(cells[from]);
     if (tFrom && tFrom.p === player) {
@@ -2304,7 +2310,6 @@ function ggbAiMove() {
 
   if (diff === 'hard') {
     let bestVal = -Infinity;
-    // Shuffle moves slightly for variety among equal scores
     moves.sort(() => Math.random() - 0.5);
     for (const m of moves) {
       const { nc, nr } = ggbApplySim(ggbCells, ggbReserves, 2, m);
@@ -2427,7 +2432,6 @@ function gltClick(r, c) {
   }
 }
 
-// Exact GF(2) Gaussian Elimination solver for 5x5 Lights Out
 function gltHint() {
   if (gltWon) return;
   const A = [];
