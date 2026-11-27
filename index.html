@@ -109,7 +109,8 @@
   .brand-title {
     display: flex;
     align-items: center;
-    gap: 9px;
+    gap: 8px;
+    min-width: 0;
   }
 
   .app-logo-mini {
@@ -121,9 +122,12 @@
   }
 
   .brand-title h1 {
-    font-size: 18px;
+    font-size: 17px;
     font-weight: 800;
     letter-spacing: -0.3px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
   }
 
   .icon-btn {
@@ -131,17 +135,18 @@
     border: 1px solid var(--border-color);
     color: var(--text-primary);
     height: 36px;
-    padding: 0 11px;
+    padding: 0 10px;
     border-radius: 10px;
-    font-size: 14px;
-    font-weight: 600;
+    font-size: 13px;
+    font-weight: 700;
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    gap: 5px;
+    gap: 4px;
     cursor: pointer;
     box-shadow: var(--shadow-sm);
     transition: transform 0.1s ease, background-color 0.2s;
+    flex-shrink: 0;
   }
 
   .icon-btn:active {
@@ -151,7 +156,8 @@
   .top-actions {
     display: flex;
     align-items: center;
-    gap: 6px;
+    gap: 5px;
+    flex-shrink: 0;
   }
 
   /* Hub View (2x3 Grid) */
@@ -1045,6 +1051,7 @@
 
     <div class="top-actions">
       <button class="icon-btn" id="helpBtn" style="display:none;" onclick="openRules()">❓ 玩法</button>
+      <button class="icon-btn" id="updateBtn" onclick="forceUpdateApp()" title="檢查並更新版本">🔄 更新</button>
       <button class="icon-btn" id="soundBtn" onclick="toggleSound()" aria-label="音效開關">🔊</button>
       <button class="icon-btn" id="themeBtn" onclick="toggleTheme()" aria-label="切換深淺主題">🌙</button>
     </div>
@@ -1301,7 +1308,6 @@
       c.closePath();
     }
 
-    // 1. Deep metallic cosmic gradient background
     const bgGrad = ctx.createLinearGradient(0, 0, size, size);
     bgGrad.addColorStop(0, '#070b14');
     bgGrad.addColorStop(0.5, '#131638');
@@ -1309,20 +1315,17 @@
     ctx.fillStyle = bgGrad;
     ctx.fillRect(0, 0, size, size);
 
-    // Subtle top ambient sheen
     const sheen = ctx.createRadialGradient(size * 0.3, size * 0.15, 20, size * 0.3, size * 0.15, size * 0.7);
     sheen.addColorStop(0, 'rgba(56, 189, 248, 0.22)');
     sheen.addColorStop(1, 'rgba(56, 189, 248, 0)');
     ctx.fillStyle = sheen;
     ctx.fillRect(0, 0, size, size);
 
-    // Outer neon frame
     roundRect(ctx, 22, 22, size - 44, size - 44, 88);
     ctx.strokeStyle = 'rgba(56, 189, 248, 0.45)';
     ctx.lineWidth = 6;
     ctx.stroke();
 
-    // Helper for 4 glossy tiles
     function drawTile(x, y, w, h, glowColor) {
       ctx.save();
       ctx.shadowColor = glowColor;
@@ -1342,9 +1345,8 @@
 
     const gap = 32;
     const pad = 62;
-    const box = (size - pad * 2 - gap) / 2; // 178
+    const box = (size - pad * 2 - gap) / 2;
 
-    // Top-Left: "24"
     drawTile(pad, pad, box, box, '#38bdf8');
     ctx.fillStyle = '#38bdf8';
     ctx.font = '900 88px -apple-system, BlinkMacSystemFont, sans-serif';
@@ -1352,7 +1354,6 @@
     ctx.textBaseline = 'middle';
     ctx.fillText('24', pad + box / 2, pad + box / 2 + 4);
 
-    // Top-Right: Mastermind 2x2 Signal Pegs
     const rx = pad + box + gap;
     drawTile(rx, pad, box, box, '#c084fc');
     const pegColors = ['#22c55e', '#eab308', '#ef4444', '#475569'];
@@ -1364,14 +1365,12 @@
       ctx.fill();
     });
 
-    // Bottom-Left: "6×6"
     const by = pad + box + gap;
     drawTile(pad, by, box, box, '#fbbf24');
     ctx.fillStyle = '#fbbf24';
     ctx.font = '900 72px -apple-system, BlinkMacSystemFont, sans-serif';
     ctx.fillText('6×6', pad + box / 2, by + box / 2 + 4);
 
-    // Bottom-Right: Gobblet / Lights Out Concentric Core
     drawTile(rx, by, box, box, '#34d399');
     ctx.beginPath();
     ctx.arc(rx + box / 2, by + box / 2, 46, 0, Math.PI * 2);
@@ -1568,6 +1567,7 @@ function goHome() {
   document.getElementById('hubHeaderLeft').style.display = 'flex';
   document.getElementById('gameHeaderLeft').style.display = 'none';
   document.getElementById('helpBtn').style.display = 'none';
+  document.getElementById('updateBtn').style.display = 'inline-flex';
   updateHubBadges();
   playTone(380, 0.05);
 }
@@ -1579,6 +1579,7 @@ function launchGame(id) {
   document.getElementById('hubHeaderLeft').style.display = 'none';
   document.getElementById('gameHeaderLeft').style.display = 'flex';
   document.getElementById('helpBtn').style.display = 'inline-flex';
+  document.getElementById('updateBtn').style.display = 'none';
   document.getElementById('currentGameTitle').textContent = GAME_META[id].title;
 
   document.querySelectorAll('.qs-pill').forEach(p => {
@@ -2620,14 +2621,13 @@ gpzNew();
 ggbNew();
 gltNew();
 
-// 1. 註冊 Service Worker
+/* ==================== SERVICE WORKER & FORCE UPDATE ==================== */
 if ('serviceWorker' in navigator) {
   window.addEventListener('load', () => {
     navigator.serviceWorker.register('./sw.js').catch(() => {});
   });
 }
 
-// 2. 綁定喺「🔄 檢查更新」按鈕嘅強制刷新函式
 async function forceUpdateApp() {
   if (!navigator.onLine) {
     showToast('目前無網絡，正使用本機離線版本');
