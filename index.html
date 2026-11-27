@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="腦力霓虹館">
 <meta name="theme-color" content="#0b1120" id="metaThemeColor">
 <title>腦力霓虹館 Neon Brain Arcade</title>
@@ -82,8 +82,8 @@
     flex-direction: column;
     overflow-x: hidden;
     transition: background-color 0.22s ease, color 0.22s ease;
-    padding-top: env(safe-area-inset-top);
-    padding-bottom: env(safe-area-inset-bottom);
+    padding-top: max(14px, env(safe-area-inset-top));
+    padding-bottom: max(20px, env(safe-area-inset-bottom));
   }
 
   .app-container {
@@ -93,7 +93,7 @@
     flex: 1;
     display: flex;
     flex-direction: column;
-    padding: 10px 14px 18px;
+    padding: 8px 16px 24px;
   }
 
   /* Header */
@@ -102,8 +102,9 @@
     align-items: center;
     justify-content: space-between;
     gap: 6px;
-    margin-bottom: 10px;
-    min-height: 38px;
+    margin-top: 4px;
+    margin-bottom: 14px;
+    min-height: 40px;
   }
 
   .brand-title {
@@ -994,7 +995,7 @@
           <div class="hub-icon" style="background:rgba(244,63,94,0.16); color:var(--accent-rose);">♦2</div>
           <h2>鋤大D</h2>
         </div>
-        <p>港式標準規則，支援單隻、對子、三條及五隻牌型</p>
+        <p>♦3 先出，鬥快清晒手牌</p>
       </div>
 
       <div class="hub-card" data-cat="poker" onclick="launchGame('ghearts')">
@@ -1002,7 +1003,7 @@
           <div class="hub-icon" style="background:rgba(236,72,153,0.16); color:#ec4899;">♥Q</div>
           <h2>傷心小棧</h2>
         </div>
-        <p>避開紅心同♠Q豬王，支援傳牌及豬羊變色</p>
+        <p>避開紅心同豬王，守住低分</p>
       </div>
 
       <div class="hub-card" data-cat="poker" onclick="launchGame('gsol')">
@@ -1010,7 +1011,7 @@
           <div class="hub-icon" style="background:rgba(16,185,129,0.16); color:var(--accent-emerald);">♠K</div>
           <h2>紙牌接龍</h2>
         </div>
-        <p>經典單人接龍，支援翻 1 張 / 翻 3 張同自動收牌</p>
+        <p>紅黑間竹疊牌，由 A 排到 K</p>
       </div>
 
       <div class="hub-card" data-cat="poker" onclick="launchGame('gfish')">
@@ -1018,7 +1019,7 @@
           <div class="hub-icon" style="background:rgba(168,85,247,0.16); color:var(--accent-purple);">🎣</div>
           <h2>撲克釣魚</h2>
         </div>
-        <p>記憶翻牌配對，支援 16 / 24 / 52 張全副撲克</p>
+        <p>翻牌記位，配對相同點數</p>
       </div>
 
       <div class="hub-card" data-cat="poker" onclick="launchGame('g24')">
@@ -1026,7 +1027,7 @@
           <div class="hub-icon" style="background:rgba(56,189,248,0.16); color:var(--accent-cyan);">24</div>
           <h2>撲克 24 點</h2>
         </div>
-        <p>A當1、JQK當10，自動揀新數，含無解判定</p>
+        <p>加減乘除計出 24，無解都算</p>
       </div>
 
       <div class="hub-card" data-cat="logic" onclick="launchGame('gmine')">
@@ -1034,7 +1035,7 @@
           <div class="hub-icon" style="background:rgba(239,68,68,0.16); color:#ef4444;">💣</div>
           <h2>經典踩地雷</h2>
         </div>
-        <p>首擊必安全，支援短按開格、長按插旗</p>
+        <p>靠數字線索排雷，掘晒安全格</p>
       </div>
 
       <div class="hub-card" data-cat="logic" onclick="launchGame('gmm')">
@@ -1042,7 +1043,7 @@
           <div class="hub-icon" style="background:rgba(139,92,246,0.16); color:#8b5cf6;">🔐</div>
           <h2>四位密碼破譯</h2>
         </div>
-        <p>純推理不對位提示，只畀紅黃綠燈數量推演</p>
+        <p>按燈號數量推理 4 位密碼</p>
       </div>
 
       <div class="hub-card" data-cat="logic" onclick="launchGame('gsdk')">
@@ -1050,7 +1051,7 @@
           <div class="hub-icon" style="background:rgba(245,158,11,0.16); color:var(--accent-amber);">6×6</div>
           <h2>迷你 6×6 數獨</h2>
         </div>
-        <p>單手快玩版數獨，備有草稿筆記同撞數提醒</p>
+        <p>行、列、宮格填 1–6 唔重複</p>
       </div>
 
       <div class="hub-card" data-cat="logic" onclick="launchGame('gpz')">
@@ -1058,7 +1059,7 @@
           <div class="hub-icon" style="background:rgba(20,184,166,0.16); color:#14b8a6;">15</div>
           <h2>數字華容道</h2>
         </div>
-        <p>手勢滑動或直接點擊方塊，依序排好 1 至 15</p>
+        <p>推郁方塊，1 至 15 排返整齊</p>
       </div>
 
       <div class="hub-card" data-cat="logic" onclick="launchGame('ggb')">
@@ -1066,7 +1067,7 @@
           <div class="hub-icon" style="background:rgba(249,115,22,0.16); color:#f97316;">⭕</div>
           <h2>吞噬井字棋</h2>
         </div>
-        <p>大中小三尺寸大食細，挑戰高手電腦 AI</p>
+        <p>大棋蓋細棋，率先連成一線</p>
       </div>
     </div>
   </main>
