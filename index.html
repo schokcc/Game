@@ -158,120 +158,227 @@
     flex-shrink: 0;
   }
 
-  /* Hub View (2+2+1 Balanced Grid) */
+  /* Hub View (Uniform 2x5 Grid + Category Filter) */
   #hubView {
     display: flex;
     flex-direction: column;
     flex: 1;
   }
 
-  .hub-subtitle {
-    font-size: 12px;
-    color: var(--text-secondary);
-    margin-bottom: 8px;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-  }
-
-  .hub-section-label {
-    font-size: 11px;
-    font-weight: 800;
-    letter-spacing: 0.6px;
-    color: var(--text-muted);
-    margin: 6px 0 7px;
-    display: flex;
-    align-items: center;
+  .filter-tabs {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
     gap: 6px;
+    background: var(--bg-card);
+    padding: 4px;
+    border-radius: 12px;
+    border: 1px solid var(--border-color);
+    margin-bottom: 12px;
   }
 
-  .hub-section-label::after {
-    content: "";
-    flex: 1;
-    height: 1px;
-    background: var(--border-color);
+  .filter-tab {
+    border: none;
+    background: transparent;
+    color: var(--text-secondary);
+    font-size: 12.5px;
+    font-weight: 700;
+    padding: 7px 6px;
+    border-radius: 9px;
+    cursor: pointer;
+    transition: all 0.15s ease;
+  }
+
+  .filter-tab.active {
+    background: var(--accent-cyan);
+    color: #ffffff;
+    box-shadow: 0 2px 8px rgba(56, 189, 248, 0.3);
   }
 
   .hub-grid {
     display: grid;
     grid-template-columns: repeat(2, 1fr);
-    gap: 9px;
-    margin-bottom: 8px;
+    gap: 10px;
+    align-content: start;
   }
 
   .hub-card {
     background: var(--bg-card);
     border: 1px solid var(--border-color);
-    border-radius: 15px;
-    padding: 12px;
+    border-radius: 16px;
+    padding: 13px 12px;
     display: flex;
     flex-direction: column;
     justify-content: space-between;
+    min-height: 104px;
     cursor: pointer;
     box-shadow: var(--shadow-sm);
-    transition: transform 0.12s ease;
+    transition: transform 0.12s ease, border-color 0.2s;
   }
 
   .hub-card:active { transform: scale(0.96); }
+  .hub-card.hidden { display: none; }
 
-  .hub-card.wide {
-    grid-column: span 2;
-    flex-direction: row;
-    align-items: center;
-    gap: 12px;
-    padding: 11px 14px;
-  }
-
-  .hub-card.wide .hub-card-top {
-    margin-bottom: 0;
-    flex-shrink: 0;
-  }
-
-  .hub-card.wide .hub-wide-body {
-    flex: 1;
-    min-width: 0;
-  }
-
-  .hub-card-top {
+  .hub-card-head {
     display: flex;
-    justify-content: space-between;
     align-items: center;
-    margin-bottom: 7px;
+    gap: 10px;
+    margin-bottom: 8px;
   }
 
   .hub-icon {
-    width: 36px;
-    height: 36px;
+    width: 38px;
+    height: 38px;
     border-radius: 10px;
     display: flex;
     align-items: center;
     justify-content: center;
     font-size: 18px;
     font-weight: 900;
-  }
-
-  .hub-badge {
-    font-size: 10px;
-    font-weight: 700;
-    padding: 2px 7px;
-    border-radius: 20px;
-    background: var(--bg-subtle);
-    color: var(--text-secondary);
-    border: 1px solid var(--border-color);
     flex-shrink: 0;
   }
 
   .hub-card h2 {
-    font-size: 14px;
+    font-size: 15px;
     font-weight: 800;
-    margin-bottom: 2px;
+    line-height: 1.2;
   }
 
   .hub-card p {
-    font-size: 11px;
+    font-size: 11.5px;
     color: var(--text-secondary);
-    line-height: 1.32;
+    line-height: 1.36;
   }
+
+  /* ==================== STATS & ACHIEVEMENTS VIEW ==================== */
+  #statsView {
+    display: none;
+    flex-direction: column;
+    flex: 1;
+    gap: 12px;
+  }
+
+  .stats-summary-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 9px;
+  }
+
+  .sum-box {
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: 14px;
+    padding: 12px;
+    box-shadow: var(--shadow-sm);
+  }
+
+  .sum-val {
+    font-size: 22px;
+    font-weight: 900;
+    color: var(--accent-cyan);
+    line-height: 1.15;
+  }
+
+  .sum-lbl {
+    font-size: 11.5px;
+    color: var(--text-secondary);
+    font-weight: 600;
+    margin-top: 3px;
+  }
+
+  .sec-heading {
+    font-size: 13px;
+    font-weight: 800;
+    color: var(--text-primary);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 2px;
+  }
+
+  .ach-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 8px;
+  }
+
+  .ach-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: 13px;
+    padding: 10px;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    opacity: 0.48;
+    transition: all 0.2s;
+  }
+
+  .ach-card.unlocked {
+    opacity: 1;
+    border-color: var(--accent-amber);
+    box-shadow: 0 0 12px rgba(245, 158, 11, 0.16);
+  }
+
+  .ach-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .ach-icon { font-size: 20px; }
+  .ach-status {
+    font-size: 10px;
+    font-weight: 800;
+    padding: 2px 6px;
+    border-radius: 99px;
+    background: var(--bg-subtle);
+    color: var(--text-muted);
+  }
+  .ach-card.unlocked .ach-status {
+    background: rgba(245, 158, 11, 0.18);
+    color: var(--accent-amber);
+  }
+
+  .ach-title { font-size: 13px; font-weight: 800; }
+  .ach-desc { font-size: 11px; color: var(--text-secondary); line-height: 1.3; }
+
+  .game-stat-list {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .gs-row-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: 14px;
+    padding: 11px 13px;
+  }
+
+  .gs-row-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 8px;
+    font-size: 14px;
+    font-weight: 800;
+  }
+
+  .gs-metrics {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 6px;
+    text-align: center;
+  }
+
+  .gs-m-item {
+    background: var(--bg-subtle);
+    border-radius: 8px;
+    padding: 6px 4px;
+  }
+
+  .gs-m-val { font-size: 13.5px; font-weight: 900; color: var(--text-primary); }
+  .gs-m-lbl { font-size: 10px; color: var(--text-secondary); margin-top: 1px; }
 
   /* Game View & Quick Switcher */
   #gameView {
@@ -436,7 +543,6 @@
     white-space: nowrap;
   }
 
-  /* Two-row ergonomic hand layout for 13 cards with swipe support */
   .hand-rows {
     display: flex;
     flex-direction: column;
@@ -860,142 +966,127 @@
       <h1>腦力霓虹館</h1>
     </div>
 
-    <div class="brand-title" id="gameHeaderLeft" style="display:none;">
+    <div class="brand-title" id="subHeaderLeft" style="display:none;">
       <button class="icon-btn" onclick="goHome()">← 大廳</button>
-      <h1 id="currentGameTitle">鋤大D</h1>
+      <h1 id="currentSubTitle">鋤大D</h1>
     </div>
 
     <div class="top-actions">
       <button class="icon-btn" id="helpBtn" style="display:none;" onclick="openRules()">❓ 玩法</button>
-      <button class="icon-btn" id="updateBtn" onclick="forceUpdateApp()" title="檢查並更新版本">🔄 更新</button>
+      <button class="icon-btn" id="statsBtn" onclick="openStatsView()">🏆 戰績</button>
+      <button class="icon-btn" id="updateBtn" onclick="forceUpdateApp()" title="檢查並更新版本">🔄</button>
       <button class="icon-btn" id="soundBtn" onclick="toggleSound()" aria-label="音效開關">🔊</button>
       <button class="icon-btn" id="themeBtn" onclick="toggleTheme()" aria-label="切換深淺主題">🌙</button>
     </div>
   </header>
 
-  <!-- ==================== HUB VIEW (2+2+1 SYMMETRICAL GRID) ==================== -->
+  <!-- ==================== HUB VIEW (UNIFORM 2x5 GRID) ==================== -->
   <main id="hubView">
-    <div class="hub-subtitle">
-      <span>10 款單機小遊戲 · 斷網照玩</span>
-      <span id="totalWinsBadge" style="cursor:pointer;" onclick="confirmResetStats()" title="撳呢度可以清零紀錄">總過關：0</span>
+    <div class="filter-tabs">
+      <button class="filter-tab active" data-cat="all" onclick="filterHub('all')">全部 (10)</button>
+      <button class="filter-tab" data-cat="poker" onclick="filterHub('poker')">🃏 撲克牌桌 (5)</button>
+      <button class="filter-tab" data-cat="logic" onclick="filterHub('logic')">🧠 邏輯益智 (5)</button>
     </div>
 
-    <div class="hub-section-label">🃏 經典撲克牌桌（5 款）</div>
-    <div class="hub-grid">
-      <div class="hub-card" onclick="launchGame('gbig2')">
-        <div class="hub-card-top">
+    <div class="hub-grid" id="hubGrid">
+      <div class="hub-card" data-cat="poker" onclick="launchGame('gbig2')">
+        <div class="hub-card-head">
           <div class="hub-icon" style="background:rgba(244,63,94,0.16); color:var(--accent-rose);">♦2</div>
-          <span class="hub-badge" id="badge-gbig2">贏咗 0</span>
-        </div>
-        <div>
           <h2>鋤大D</h2>
-          <p>港式標準規則，支援單隻/一對/三條/五隻牌型</p>
         </div>
+        <p>港式標準規則，支援單隻、對子、三條及五隻牌型</p>
       </div>
 
-      <div class="hub-card" onclick="launchGame('ghearts')">
-        <div class="hub-card-top">
+      <div class="hub-card" data-cat="poker" onclick="launchGame('ghearts')">
+        <div class="hub-card-head">
           <div class="hub-icon" style="background:rgba(236,72,153,0.16); color:#ec4899;">♥Q</div>
-          <span class="hub-badge" id="badge-ghearts">勝局 0</span>
-        </div>
-        <div>
           <h2>傷心小棧</h2>
-          <p>避開紅心同♠Q豬王，儲夠 100 分分勝負</p>
         </div>
+        <p>避開紅心同♠Q豬王，支援傳牌及豬羊變色</p>
       </div>
 
-      <div class="hub-card" onclick="launchGame('gsol')">
-        <div class="hub-card-top">
+      <div class="hub-card" data-cat="poker" onclick="launchGame('gsol')">
+        <div class="hub-card-head">
           <div class="hub-icon" style="background:rgba(16,185,129,0.16); color:var(--accent-emerald);">♠K</div>
-          <span class="hub-badge" id="badge-gsol">過關 0</span>
-        </div>
-        <div>
           <h2>紙牌接龍</h2>
-          <p>經典單人接龍，支援翻 1 張 / 翻 3 張模式</p>
         </div>
+        <p>經典單人接龍，支援翻 1 張 / 翻 3 張同自動收牌</p>
       </div>
 
-      <div class="hub-card" onclick="launchGame('gfish')">
-        <div class="hub-card-top">
+      <div class="hub-card" data-cat="poker" onclick="launchGame('gfish')">
+        <div class="hub-card-head">
           <div class="hub-icon" style="background:rgba(168,85,247,0.16); color:var(--accent-purple);">🎣</div>
-          <span class="hub-badge" id="badge-gfish">過關 0</span>
-        </div>
-        <div>
           <h2>撲克釣魚</h2>
-          <p>記憶翻牌配對，支援 16 / 24 / 52 張全副牌</p>
         </div>
+        <p>記憶翻牌配對，支援 16 / 24 / 52 張全副撲克</p>
       </div>
 
-      <div class="hub-card wide" onclick="launchGame('g24')">
-        <div class="hub-card-top">
+      <div class="hub-card" data-cat="poker" onclick="launchGame('g24')">
+        <div class="hub-card-head">
           <div class="hub-icon" style="background:rgba(56,189,248,0.16); color:var(--accent-cyan);">24</div>
-        </div>
-        <div class="hub-wide-body">
           <h2>撲克 24 點</h2>
-          <p>A當1、JQK當10，合併後自動揀新數，含無解判定</p>
         </div>
-        <span class="hub-badge" id="badge-g24">連贏 0</span>
+        <p>A當1、JQK當10，自動揀新數，含無解判定</p>
       </div>
-    </div>
 
-    <div class="hub-section-label">🧠 燒腦邏輯益智（5 款）</div>
-    <div class="hub-grid">
-      <div class="hub-card" onclick="launchGame('gmine')">
-        <div class="hub-card-top">
+      <div class="hub-card" data-cat="logic" onclick="launchGame('gmine')">
+        <div class="hub-card-head">
           <div class="hub-icon" style="background:rgba(239,68,68,0.16); color:#ef4444;">💣</div>
-          <span class="hub-badge" id="badge-gmine">過關 0</span>
-        </div>
-        <div>
           <h2>經典踩地雷</h2>
-          <p>第一下必安全，支援短按開格、長按插旗</p>
         </div>
+        <p>首擊必安全，支援短按開格、長按插旗</p>
       </div>
 
-      <div class="hub-card" onclick="launchGame('gmm')">
-        <div class="hub-card-top">
+      <div class="hub-card" data-cat="logic" onclick="launchGame('gmm')">
+        <div class="hub-card-head">
           <div class="hub-icon" style="background:rgba(139,92,246,0.16); color:#8b5cf6;">🔐</div>
-          <span class="hub-badge" id="badge-gmm">過關 0</span>
-        </div>
-        <div>
           <h2>四位密碼破譯</h2>
-          <p>高難度唔講邊格中，淨係畀紅黃綠燈數量</p>
         </div>
+        <p>純推理不對位提示，只畀紅黃綠燈數量推演</p>
       </div>
 
-      <div class="hub-card" onclick="launchGame('gsdk')">
-        <div class="hub-card-top">
+      <div class="hub-card" data-cat="logic" onclick="launchGame('gsdk')">
+        <div class="hub-card-head">
           <div class="hub-icon" style="background:rgba(245,158,11,0.16); color:var(--accent-amber);">6×6</div>
-          <span class="hub-badge" id="badge-gsdk">過關 0</span>
-        </div>
-        <div>
           <h2>迷你 6×6 數獨</h2>
-          <p>單手快玩版數獨，有草稿筆記同撞數提醒</p>
         </div>
+        <p>單手快玩版數獨，備有草稿筆記同撞數提醒</p>
       </div>
 
-      <div class="hub-card" onclick="launchGame('gpz')">
-        <div class="hub-card-top">
+      <div class="hub-card" data-cat="logic" onclick="launchGame('gpz')">
+        <div class="hub-card-head">
           <div class="hub-icon" style="background:rgba(20,184,166,0.16); color:#14b8a6;">15</div>
-          <span class="hub-badge" id="badge-gpz">最快 --</span>
-        </div>
-        <div>
           <h2>數字華容道</h2>
-          <p>撥動或者直接撳方塊，由 1 排到 15</p>
         </div>
+        <p>手勢滑動或直接點擊方塊，依序排好 1 至 15</p>
       </div>
 
-      <div class="hub-card wide" onclick="launchGame('ggb')">
-        <div class="hub-card-top">
+      <div class="hub-card" data-cat="logic" onclick="launchGame('ggb')">
+        <div class="hub-card-head">
           <div class="hub-icon" style="background:rgba(249,115,22,0.16); color:#f97316;">⭕</div>
-        </div>
-        <div class="hub-wide-body">
           <h2>吞噬井字棋</h2>
-          <p>大中小三種棋大食細，可搬動場上棋子，挑機高手 AI</p>
         </div>
-        <span class="hub-badge" id="badge-ggb">贏咗 0</span>
+        <p>大中小三尺寸大食細，挑戰高手電腦 AI</p>
       </div>
     </div>
   </main>
+
+  <!-- ==================== STATS & ACHIEVEMENTS VIEW ==================== -->
+  <section id="statsView">
+    <div class="stats-summary-grid" id="statsOverallGrid"></div>
+
+    <div class="sec-heading">
+      <span>🎖️ 成就徽章牆</span>
+      <span id="achCountLabel" style="font-size:12px; color:var(--accent-amber);">0 / 12 已解鎖</span>
+    </div>
+    <div class="ach-grid" id="achGrid"></div>
+
+    <div class="sec-heading" style="margin-top:4px;">
+      <span>📊 各遊戲深度統計</span>
+      <button class="btn btn-danger btn-sm" onclick="confirmResetStats()">清零所有紀錄</button>
+    </div>
+    <div class="game-stat-list" id="gameStatList"></div>
+  </section>
 
   <!-- ==================== GAME VIEW ==================== -->
   <section id="gameView">
@@ -1313,7 +1404,7 @@
   } catch (e) {}
 })();
 
-/* ==================== SAFE STORAGE & STATE ==================== */
+/* ==================== SAFE STORAGE & DEEP STATS ENGINE ==================== */
 const memStore = {};
 function safeGet(k, def) {
   try { const v = localStorage.getItem(k); return v !== null ? JSON.parse(v) : def; }
@@ -1324,21 +1415,143 @@ function safeSet(k, v) {
   try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {}
 }
 
-let stats = safeGet('nba_stats_hk_v3', {
-  gbig2Wins: 0, gheartsWins: 0, gsolWins: 0, gfishWins: 0,
-  g24Streak: 0, g24Wins: 0, gmineWins: 0, gmmWins: 0,
-  gsdkWins: 0, gpzWins: 0, gpzBest: null, ggbWins: 0
-});
-function saveStats() {
-  safeSet('nba_stats_hk_v3', stats);
-  updateHubBadges();
+function createDefaultStats() {
+  return {
+    gbig2:   { played: 0, wins: 0, streak: 0, maxStreak: 0 },
+    ghearts: { played: 0, wins: 0, streak: 0, maxStreak: 0, totalScore: 0, bestScore: null, moonShots: 0 },
+    gsol:    { played: 0, wins: 0, totalMoves: 0, bestMoves: null, draw3Wins: 0 },
+    gfish:   { played: 0, wins: 0, totalMoves: 0, bestMoves: null, win52: false },
+    g24:     { played: 0, wins: 0, streak: 0, maxStreak: 0, noSolWins: 0 },
+    gmine:   { played: 0, wins: 0, streak: 0, maxStreak: 0, medWins: 0 },
+    gmm:     { played: 0, wins: 0, totalSteps: 0, bestSteps: null },
+    gsdk:    { played: 0, wins: 0, hardWins: 0 },
+    gpz:     { played: 0, wins: 0, totalMoves: 0, bestMoves: null, bestSec: null },
+    ggb:     { played: 0, wins: 0, streak: 0, maxStreak: 0 }
+  };
 }
-function confirmResetStats() {
-  if (confirm('確定要清零晒所有 10 款遊戲嘅過關同連贏紀錄？')) {
-    stats = { gbig2Wins: 0, gheartsWins: 0, gsolWins: 0, gfishWins: 0, g24Streak: 0, g24Wins: 0, gmineWins: 0, gmmWins: 0, gsdkWins: 0, gpzWins: 0, gpzBest: null, ggbWins: 0 };
-    saveStats();
-    showToast('已經清零晒所有紀錄');
+
+let stats = safeGet('nba_stats_hk_v4', createDefaultStats());
+// Ensure all keys exist if upgrading
+const defS = createDefaultStats();
+Object.keys(defS).forEach(k => { stats[k] = { ...defS[k], ...(stats[k] || {}) }; });
+
+function saveStats() {
+  safeSet('nba_stats_hk_v4', stats);
+}
+
+function recordResult(gameId, won, extra = {}) {
+  const s = stats[gameId];
+  s.played++;
+  if (won) {
+    s.wins++;
+    if ('streak' in s) {
+      s.streak++;
+      if (s.streak > s.maxStreak) s.maxStreak = s.streak;
+    }
+    if (extra.moves !== undefined) {
+      s.totalMoves = (s.totalMoves || 0) + extra.moves;
+      if (!s.bestMoves || extra.moves < s.bestMoves) s.bestMoves = extra.moves;
+    }
+    if (extra.steps !== undefined) {
+      s.totalSteps = (s.totalSteps || 0) + extra.steps;
+      if (!s.bestSteps || extra.steps < s.bestSteps) s.bestSteps = extra.steps;
+    }
+    if (extra.sec !== undefined) {
+      if (!s.bestSec || extra.sec < s.bestSec) s.bestSec = extra.sec;
+    }
+    if (extra.noSol) s.noSolWins++;
+    if (extra.draw3) s.draw3Wins++;
+    if (extra.win52) s.win52 = true;
+    if (extra.medMine) s.medWins++;
+    if (extra.hardSdk) s.hardWins++;
+  } else {
+    if ('streak' in s) s.streak = 0;
   }
+  if (extra.heartScore !== undefined) {
+    s.totalScore += extra.heartScore;
+    if (s.bestScore === null || extra.heartScore < s.bestScore) s.bestScore = extra.heartScore;
+  }
+  if (extra.moon) s.moonShots++;
+  saveStats();
+}
+
+function confirmResetStats() {
+  if (confirm('確定要清零晒所有 10 款遊戲嘅統計數據同成就徽章？')) {
+    stats = createDefaultStats();
+    saveStats();
+    renderStatsView();
+    showToast('已經清零晒所有戰績同成就');
+  }
+}
+
+/* ==================== ACHIEVEMENTS & STATS RENDERER ==================== */
+const ACHIEVEMENTS = [
+  { id: 'first_win', icon: '🌱', title: '初試啼聲', desc: '贏出任意 1 局遊戲', check: s => Object.values(s).some(g => g.wins >= 1) },
+  { id: 'all_rounder', icon: '👑', title: '全能玩家', desc: '10 款遊戲全部至少贏過 1 次', check: s => Object.values(s).every(g => g.wins >= 1) },
+  { id: 'veteran_50', icon: '🔥', title: '身經百戰', desc: '全館累計遊玩滿 50 局', check: s => Object.values(s).reduce((a, g) => a + g.played, 0) >= 50 },
+  { id: 'big2_master', icon: '♦️', title: '鋤大D 雀聖', desc: '鋤大D 累計贏出 5 局', check: s => s.gbig2.wins >= 5 },
+  { id: 'hearts_clean', icon: '🌙', title: '傷心小棧高手', desc: '贏出傷心小棧或成功豬羊變色', check: s => s.ghearts.wins >= 1 || s.ghearts.moonShots >= 1 },
+  { id: 'sol_draw3', icon: '♠️', title: '接龍大師', desc: '完成「翻 3 張」模式紙牌接龍', check: s => s.gsol.draw3Wins >= 1 },
+  { id: 'fish_52', icon: '🐋', title: '超強記憶王', desc: '完成 52 張全副撲克釣魚', check: s => s.gfish.win52 },
+  { id: 'g24_streak5', icon: '⚡', title: '24 點神算子', desc: '撲克 24 點達成 5 連勝', check: s => s.g24.maxStreak >= 5 },
+  { id: 'g24_nosol3', icon: '🦅', title: '火眼金睛', desc: '成功識破 3 鋪「無解」24 點', check: s => s.g24.noSolWins >= 3 },
+  { id: 'mine_med', icon: '💣', title: '拆彈專家', desc: '完成中級 10×10 踩地雷', check: s => s.gmine.medWins >= 1 },
+  { id: 'mm_4steps', icon: '🔐', title: '密碼破譯者', desc: '4 步或以內估中四位密碼', check: s => s.gmm.bestSteps !== null && s.gmm.bestSteps <= 4 },
+  { id: 'pz_fast', icon: '🚀', title: '神速華容道', desc: '70 步內還原數字華容道', check: s => s.gpz.bestMoves !== null && s.gpz.bestMoves <= 70 }
+];
+
+function renderStatsView() {
+  let totalPlayed = 0, totalWins = 0;
+  Object.values(stats).forEach(g => { totalPlayed += g.played; totalWins += g.wins; });
+  const winRate = totalPlayed > 0 ? Math.round((totalWins / totalPlayed) * 100) : 0;
+  const unlockedCount = ACHIEVEMENTS.filter(a => a.check(stats)).length;
+
+  document.getElementById('statsOverallGrid').innerHTML = `
+    <div class="sum-box"><div class="sum-val">${totalPlayed}</div><div class="sum-lbl">總遊玩局數</div></div>
+    <div class="sum-box"><div class="sum-val" style="color:var(--accent-emerald);">${totalWins}</div><div class="sum-lbl">總勝場 / 過關</div></div>
+    <div class="sum-box"><div class="sum-val" style="color:var(--accent-purple);">${winRate}%</div><div class="sum-lbl">全館綜合勝率</div></div>
+    <div class="sum-box"><div class="sum-val" style="color:var(--accent-amber);">${unlockedCount} / ${ACHIEVEMENTS.length}</div><div class="sum-lbl">已解鎖成就</div></div>
+  `;
+
+  document.getElementById('achCountLabel').textContent = `${unlockedCount} / ${ACHIEVEMENTS.length} 已解鎖`;
+  document.getElementById('achGrid').innerHTML = ACHIEVEMENTS.map(a => {
+    const ok = a.check(stats);
+    return `
+      <div class="ach-card ${ok ? 'unlocked' : ''}">
+        <div class="ach-top">
+          <span class="ach-icon">${a.icon}</span>
+          <span class="ach-status">${ok ? '已解鎖' : '未解鎖'}</span>
+        </div>
+        <div class="ach-title">${a.title}</div>
+        <div class="ach-desc">${a.desc}</div>
+      </div>
+    `;
+  }).join('');
+
+  const pct = g => g.played > 0 ? Math.round((g.wins / g.played) * 100) + '%' : '--';
+  const avg = (sum, cnt, unit = '') => cnt > 0 ? (sum / cnt).toFixed(1) + unit : '--';
+
+  const rows = [
+    { name: '♦️ 鋤大D', m: [[stats.gbig2.played, '局數'], [stats.gbig2.wins, '勝場'], [pct(stats.gbig2), '勝率'], [stats.gbig2.maxStreak, '最長連勝']] },
+    { name: '♥️ 傷心小棧', m: [[stats.ghearts.played, '場數'], [stats.ghearts.wins, '冠軍數'], [avg(stats.ghearts.totalScore, stats.ghearts.played, '分'), '平均分'], [stats.ghearts.bestScore !== null ? stats.ghearts.bestScore + '分' : '--', '最低分紀錄']] },
+    { name: '♠️ 紙牌接龍', m: [[stats.gsol.played, '開局數'], [stats.gsol.wins, '過關數'], [avg(stats.gsol.totalMoves, stats.gsol.wins, '步'), '平均步數'], [stats.gsol.bestMoves !== null ? stats.gsol.bestMoves + '步' : '--', '最少步數']] },
+    { name: '🎣 撲克釣魚', m: [[stats.gfish.played, '開局數'], [stats.gfish.wins, '過關數'], [avg(stats.gfish.totalMoves, stats.gfish.wins, '步'), '平均步數'], [stats.gfish.bestMoves !== null ? stats.gfish.bestMoves + '步' : '--', '最少步數']] },
+    { name: '🃏 撲克 24 點', m: [[stats.g24.played, '題數'], [stats.g24.wins, '答中'], [pct(stats.g24), '答中率'], [stats.g24.maxStreak, '最長連勝']] },
+    { name: '💣 經典踩地雷', m: [[stats.gmine.played, '局數'], [stats.gmine.wins, '拆彈成功'], [pct(stats.gmine), '勝率'], [stats.gmine.maxStreak, '最長連勝']] },
+    { name: '🔐 四位密碼破譯', m: [[stats.gmm.played, '局數'], [stats.gmm.wins, '破譯成功'], [avg(stats.gmm.totalSteps, stats.gmm.wins, '步'), '平均步數'], [stats.gmm.bestSteps !== null ? stats.gmm.bestSteps + '步' : '--', '最快破譯']] },
+    { name: '🔢 迷你 6×6 數獨', m: [[stats.gsdk.played, '開局數'], [stats.gsdk.wins, '完成數'], [stats.gsdk.hardWins, '燒腦版勝'], [pct(stats.gsdk), '完成率']] },
+    { name: '🧩 數字華容道', m: [[stats.gpz.wins, '還原次數'], [avg(stats.gpz.totalMoves, stats.gpz.wins, '步'), '平均步數'], [stats.gpz.bestMoves !== null ? stats.gpz.bestMoves + '步' : '--', '最少步數'], [stats.gpz.bestSec !== null ? stats.gpz.bestSec + 's' : '--', '最快時間']] },
+    { name: '⭕ 吞噬井字棋', m: [[stats.ggb.played, '對戰局數'], [stats.ggb.wins, '勝場'], [pct(stats.ggb), '勝率'], [stats.ggb.maxStreak, '最長連勝']] }
+  ];
+
+  document.getElementById('gameStatList').innerHTML = rows.map(r => `
+    <div class="gs-row-card">
+      <div class="gs-row-head"><span>${r.name}</span></div>
+      <div class="gs-metrics">
+        ${r.m.map(x => `<div class="gs-m-item"><div class="gs-m-val">${x[0]}</div><div class="gs-m-lbl">${x[1]}</div></div>`).join('')}
+      </div>
+    </div>
+  `).join('');
 }
 
 /* ==================== THEME & AUDIO ==================== */
@@ -1470,42 +1683,53 @@ const GAME_META = {
 
 let activeGame = null;
 
-function updateHubBadges() {
-  const total = stats.gbig2Wins + stats.gheartsWins + stats.gsolWins + stats.gfishWins + stats.g24Wins + stats.gmineWins + stats.gmmWins + stats.gsdkWins + stats.gpzWins + stats.ggbWins;
-  document.getElementById('totalWinsBadge').textContent = `總過關：${total}`;
-  document.getElementById('badge-gbig2').textContent = `贏咗 ${stats.gbig2Wins}`;
-  document.getElementById('badge-ghearts').textContent = `勝局 ${stats.gheartsWins}`;
-  document.getElementById('badge-gsol').textContent = `過關 ${stats.gsolWins}`;
-  document.getElementById('badge-gfish').textContent = `過關 ${stats.gfishWins}`;
-  document.getElementById('badge-g24').textContent = `連贏 ${stats.g24Streak}`;
-  document.getElementById('badge-gmine').textContent = `過關 ${stats.gmineWins}`;
-  document.getElementById('badge-gmm').textContent = `過關 ${stats.gmmWins}`;
-  document.getElementById('badge-gsdk').textContent = `過關 ${stats.gsdkWins}`;
-  document.getElementById('badge-gpz').textContent = stats.gpzBest ? `最快 ${stats.gpzBest}步` : '最快 --';
-  document.getElementById('badge-ggb').textContent = `贏咗 ${stats.ggbWins}`;
+function filterHub(cat) {
+  document.querySelectorAll('.filter-tab').forEach(t => t.classList.toggle('active', t.dataset.cat === cat));
+  document.querySelectorAll('.hub-card').forEach(c => {
+    c.classList.toggle('hidden', cat !== 'all' && c.dataset.cat !== cat);
+  });
+  playTone(460, 0.04);
 }
 
 function goHome() {
   activeGame = null;
   document.getElementById('hubView').style.display = 'flex';
+  document.getElementById('statsView').style.display = 'none';
   document.getElementById('gameView').style.display = 'none';
   document.getElementById('hubHeaderLeft').style.display = 'flex';
-  document.getElementById('gameHeaderLeft').style.display = 'none';
+  document.getElementById('subHeaderLeft').style.display = 'none';
   document.getElementById('helpBtn').style.display = 'none';
+  document.getElementById('statsBtn').style.display = 'inline-flex';
   document.getElementById('updateBtn').style.display = 'inline-flex';
-  updateHubBadges();
   playTone(380, 0.05);
+}
+
+function openStatsView() {
+  activeGame = null;
+  renderStatsView();
+  document.getElementById('hubView').style.display = 'none';
+  document.getElementById('gameView').style.display = 'none';
+  document.getElementById('statsView').style.display = 'flex';
+  document.getElementById('hubHeaderLeft').style.display = 'none';
+  document.getElementById('subHeaderLeft').style.display = 'flex';
+  document.getElementById('currentSubTitle').textContent = '🏆 成就與統計';
+  document.getElementById('helpBtn').style.display = 'none';
+  document.getElementById('statsBtn').style.display = 'none';
+  document.getElementById('updateBtn').style.display = 'none';
+  playTone(520, 0.05);
 }
 
 function launchGame(id) {
   activeGame = id;
   document.getElementById('hubView').style.display = 'none';
+  document.getElementById('statsView').style.display = 'none';
   document.getElementById('gameView').style.display = 'flex';
   document.getElementById('hubHeaderLeft').style.display = 'none';
-  document.getElementById('gameHeaderLeft').style.display = 'flex';
+  document.getElementById('subHeaderLeft').style.display = 'flex';
+  document.getElementById('currentSubTitle').textContent = GAME_META[id].title;
   document.getElementById('helpBtn').style.display = 'inline-flex';
+  document.getElementById('statsBtn').style.display = 'inline-flex';
   document.getElementById('updateBtn').style.display = 'none';
-  document.getElementById('currentGameTitle').textContent = GAME_META[id].title;
 
   document.querySelectorAll('.qs-pill').forEach(p => {
     p.classList.toggle('active', p.dataset.game === id);
@@ -1539,16 +1763,14 @@ function showVictory(emoji, title, sub, statPairs, nextCallback) {
 function closeVictory() { document.getElementById('victoryModal').classList.remove('show'); }
 
 /* ==================== SHARED DECK HELPERS ==================== */
-const CARD_SUITS = ['♦', '♣', '♥', '♠']; // 0:♦, 1:♣, 2:♥, 3:♠
-const BIG2_RANKS = ['3','4','5','6','7','8','9','10','J','Q','K','A','2']; // 0='3' .. 11='A', 12='2'
-const STD_RANKS = ['A','2','3','4','5','6','7','8','9','10','J','Q','K']; // 0='A' .. 12='K'
+const CARD_SUITS = ['♦', '♣', '♥', '♠'];
+const BIG2_RANKS = ['3','4','5','6','7','8','9','10','J','Q','K','A','2'];
+const STD_RANKS = ['A','2','3','4','5','6','7','8','9','10','J','Q','K'];
 
 function makeShuffledDeck() {
   const d = [];
   for (let s = 0; s < 4; s++) {
-    for (let r = 0; r < 13; r++) {
-      d.push({ suit: s, rank: r, red: (s === 0 || s === 2) });
-    }
+    for (let r = 0; r < 13; r++) d.push({ suit: s, rank: r, red: (s === 0 || s === 2) });
   }
   for (let i = d.length - 1; i > 0; i--) {
     const j = Math.floor(Math.random() * (i + 1));
@@ -1557,25 +1779,18 @@ function makeShuffledDeck() {
   return d;
 }
 
-/* ==================== 1. BIG TWO (鋤大D - 修正 ♦3 先出、雙公無A2重洗、同花與四條) ==================== */
+/* ==================== 1. BIG TWO (鋤大D) ==================== */
 let b2Hands = [[], [], [], []], b2Turn = 0, b2LastPlay = null, b2LastPlayer = -1, b2Sel = new Set(), b2SortMode = 'rank', b2FirstTurn = true, b2Over = false;
 const SEAT_NAMES = ['你', '下家 (電腦B)', '對家 (電腦C)', '上家 (電腦D)'];
 
 function b2CardVal(c) { return c.rank * 4 + c.suit; }
 function b2SortHand(h) {
-  h.sort((a, b) => b2SortMode === 'rank'
-    ? (b.rank - a.rank || b.suit - a.suit)
-    : (b.suit - a.suit || b.rank - a.rank));
+  h.sort((a, b) => b2SortMode === 'rank' ? (b.rank - a.rank || b.suit - a.suit) : (b.suit - a.suit || b.rank - a.rank));
 }
 function big2SortToggle() {
   b2SortMode = b2SortMode === 'rank' ? 'suit' : 'rank';
-  b2SortHand(b2Hands[0]);
-  b2Sel.clear();
-  playTone(460, 0.04);
-  b2Render();
+  b2SortHand(b2Hands[0]); b2Sel.clear(); playTone(460, 0.04); b2Render();
 }
-
-// Check "雙公無 A、2": no rank 11 (A), no rank 12 (2), and at most 2 face cards (rank 8=J, 9=Q, 10=K)
 function b2CanReshuffle(hand) {
   let acesOrTwos = 0, faceCards = 0;
   hand.forEach(c => {
@@ -1584,20 +1799,14 @@ function b2CanReshuffle(hand) {
   });
   return acesOrTwos === 0 && faceCards <= 2;
 }
-
 function b2EvalCombo(cards) {
   const n = cards.length;
   if (![1, 2, 3, 5].includes(n)) return null;
   const s = [...cards].sort((a, b) => b2CardVal(a) - b2CardVal(b));
   if (n === 1) return { type: 'single', len: 1, key: b2CardVal(s[0]), name: '單隻' };
-  if (n === 2) {
-    if (s[0].rank !== s[1].rank) return null;
-    return { type: 'pair', len: 2, key: b2CardVal(s[0]), name: '一對' };
-  }
-  if (n === 3) {
-    if (s[0].rank !== s[1].rank || s[1].rank !== s[2].rank) return null;
-    return { type: 'triple', len: 3, key: b2CardVal(s[0]), name: '三條' };
-  }
+  if (n === 2) return s[0].rank === s[1].rank ? { type: 'pair', len: 2, key: b2CardVal(s[0]), name: '一對' } : null;
+  if (n === 3) return (s[0].rank === s[1].rank && s[1].rank === s[2].rank) ? { type: 'triple', len: 3, key: b2CardVal(s[0]), name: '三條' } : null;
+
   const counts = {};
   s.forEach(c => counts[c.rank] = (counts[c.rank] || 0) + 1);
   const groups = Object.entries(counts).map(([rk, cnt]) => ({ rk: +rk, cnt })).sort((a, b) => b.cnt - a.cnt || b.rk - a.rk);
@@ -1605,25 +1814,18 @@ function b2EvalCombo(cards) {
   const rks = s.map(c => c.rank).sort((a, b) => a - b);
   let isStraight = false, straightKey = b2CardVal(s[0]);
   if (new Set(rks).size === 5) {
-    if (rks[4] - rks[0] === 4 && rks[4] < 12) {
-      isStraight = true;
-    } else if (rks.join(',') === '0,1,2,11,12') {
-      isStraight = true;
-      straightKey = b2CardVal(s.find(c => c.rank === 12));
-    } else if (rks.join(',') === '0,1,2,3,12') {
-      isStraight = true;
-      straightKey = b2CardVal(s.find(c => c.rank === 12));
+    if (rks[4] - rks[0] === 4 && rks[4] < 12) isStraight = true;
+    else if (rks.join(',') === '0,1,2,11,12' || rks.join(',') === '0,1,2,3,12') {
+      isStraight = true; straightKey = b2CardVal(s.find(c => c.rank === 12));
     }
   }
   if (isStraight && isFlush) return { type: '5card', rank5: 5, len: 5, key: straightKey, name: '同花順' };
   if (groups[0].cnt === 4) return { type: '5card', rank5: 4, len: 5, key: groups[0].rk, name: '四條' };
   if (groups[0].cnt === 3 && groups[1].cnt === 2) return { type: '5card', rank5: 3, len: 5, key: groups[0].rk, name: '夫佬' };
-  // Hong Kong Flush: compare highest card rank first, then suit
   if (isFlush) return { type: '5card', rank5: 2, len: 5, key: b2CardVal(s[0]), name: '同花' };
   if (isStraight) return { type: '5card', rank5: 1, len: 5, key: straightKey, name: '蛇' };
   return null;
 }
-
 function b2CanBeat(combo, target) {
   if (!combo) return false;
   if (!target) return true;
@@ -1632,169 +1834,77 @@ function b2CanBeat(combo, target) {
   if (combo.rank5 !== target.rank5) return combo.rank5 > target.rank5;
   return combo.key > target.key;
 }
-
 function big2New() {
-  const deck = makeShuffledDeck(); // rank 0 in BIG2_RANKS is '3', suit 0 is '♦' => ♦3!
+  const deck = makeShuffledDeck();
   b2Hands = [deck.slice(0, 13), deck.slice(13, 26), deck.slice(26, 39), deck.slice(39, 52)];
   b2Hands.forEach(h => b2SortHand(h));
-  b2LastPlay = null;
-  b2LastPlayer = -1;
-  b2Sel.clear();
-  b2FirstTurn = true;
-  b2Over = false;
-
-  // Show reshuffle button if player qualifies for 雙公無 A, 2
+  b2LastPlay = null; b2LastPlayer = -1; b2Sel.clear(); b2FirstTurn = true; b2Over = false;
   const canReshuffle = b2CanReshuffle(b2Hands[0]);
   document.getElementById('big2-reshuffle-btn').style.display = canReshuffle ? 'inline-flex' : 'none';
   if (canReshuffle) showToast('手牌「雙公無 A、2」，可按右上角重洗！');
-
-  // ♦3 is strictly suit === 0 && rank === 0
   b2Turn = b2Hands.findIndex(h => h.some(c => c.suit === 0 && c.rank === 0));
   if (b2Turn === -1) b2Turn = 0;
   b2Render();
   if (b2Turn !== 0) setTimeout(b2AiStep, 650);
 }
-
 function b2FindValidPlays(hand, target, mustIncludeD3) {
-  const results = [];
-  const byRank = {};
+  const results = [], byRank = {};
   hand.forEach((c, idx) => { (byRank[c.rank] = byRank[c.rank] || []).push(idx); });
-
-  if (!target || target.len === 1) {
-    hand.forEach((c, i) => {
-      const ev = b2EvalCombo([c]);
-      if (b2CanBeat(ev, target)) results.push({ indices: [i], ev });
-    });
-  }
-  if (!target || target.len === 2) {
-    Object.values(byRank).forEach(idxs => {
-      if (idxs.length >= 2) {
-        const pair = [idxs[idxs.length - 1], idxs[idxs.length - 2]];
-        const ev = b2EvalCombo(pair.map(i => hand[i]));
-        if (b2CanBeat(ev, target)) results.push({ indices: pair, ev });
-      }
-    });
-  }
-  if (!target || target.len === 3) {
-    Object.values(byRank).forEach(idxs => {
-      if (idxs.length >= 3) {
-        const tri = idxs.slice(-3);
-        const ev = b2EvalCombo(tri.map(i => hand[i]));
-        if (b2CanBeat(ev, target)) results.push({ indices: tri, ev });
-      }
-    });
-  }
+  if (!target || target.len === 1) hand.forEach((c, i) => { const ev = b2EvalCombo([c]); if (b2CanBeat(ev, target)) results.push({ indices: [i], ev }); });
+  if (!target || target.len === 2) Object.values(byRank).forEach(idxs => { if (idxs.length >= 2) { const pair = [idxs[idxs.length - 1], idxs[idxs.length - 2]]; const ev = b2EvalCombo(pair.map(i => hand[i])); if (b2CanBeat(ev, target)) results.push({ indices: pair, ev }); } });
+  if (!target || target.len === 3) Object.values(byRank).forEach(idxs => { if (idxs.length >= 3) { const tri = idxs.slice(-3); const ev = b2EvalCombo(tri.map(i => hand[i])); if (b2CanBeat(ev, target)) results.push({ indices: tri, ev }); } });
   if (!target || target.len === 5) {
-    // Straights
     for (let start = 0; start <= 8; start++) {
       const seq = [];
-      for (let r = start; r < start + 5; r++) {
-        if (byRank[r] && byRank[r].length) seq.push(byRank[r][byRank[r].length - 1]);
-      }
-      if (seq.length === 5) {
-        const ev = b2EvalCombo(seq.map(i => hand[i]));
-        if (b2CanBeat(ev, target)) results.push({ indices: seq, ev });
-      }
+      for (let r = start; r < start + 5; r++) if (byRank[r] && byRank[r].length) seq.push(byRank[r][byRank[r].length - 1]);
+      if (seq.length === 5) { const ev = b2EvalCombo(seq.map(i => hand[i])); if (b2CanBeat(ev, target)) results.push({ indices: seq, ev }); }
     }
-    // Flushes
-    const bySuit = {};
-    hand.forEach((c, i) => { (bySuit[c.suit] = bySuit[c.suit] || []).push(i); });
-    Object.values(bySuit).forEach(idxs => {
-      if (idxs.length >= 5) {
-        const fl = idxs.slice(-5);
-        const ev = b2EvalCombo(fl.map(i => hand[i]));
-        if (b2CanBeat(ev, target)) results.push({ indices: fl, ev });
-      }
-    });
-    // Full houses
-    const triples = Object.values(byRank).filter(a => a.length >= 3);
-    const pairs = Object.values(byRank).filter(a => a.length >= 2);
-    triples.forEach(t => {
-      pairs.forEach(p => {
-        if (hand[t[0]].rank !== hand[p[0]].rank) {
-          const combo = [...t.slice(-3), ...p.slice(-2)];
-          const ev = b2EvalCombo(combo.map(i => hand[i]));
-          if (b2CanBeat(ev, target)) results.push({ indices: combo, ev });
-        }
-      });
-    });
-    // Quads + 1 kicker
-    const quads = Object.values(byRank).filter(a => a.length === 4);
-    quads.forEach(q => {
-      const kicker = hand.findIndex((_, idx) => !q.includes(idx));
-      if (kicker !== -1) {
-        const combo = [...q, kicker];
-        const ev = b2EvalCombo(combo.map(i => hand[i]));
-        if (b2CanBeat(ev, target)) results.push({ indices: combo, ev });
-      }
-    });
+    const bySuit = {}; hand.forEach((c, i) => { (bySuit[c.suit] = bySuit[c.suit] || []).push(i); });
+    Object.values(bySuit).forEach(idxs => { if (idxs.length >= 5) { const fl = idxs.slice(-5); const ev = b2EvalCombo(fl.map(i => hand[i])); if (b2CanBeat(ev, target)) results.push({ indices: fl, ev }); } });
+    const triples = Object.values(byRank).filter(a => a.length >= 3), pairs = Object.values(byRank).filter(a => a.length >= 2);
+    triples.forEach(t => pairs.forEach(p => { if (hand[t[0]].rank !== hand[p[0]].rank) { const combo = [...t.slice(-3), ...p.slice(-2)]; const ev = b2EvalCombo(combo.map(i => hand[i])); if (b2CanBeat(ev, target)) results.push({ indices: combo, ev }); } }));
+    Object.values(byRank).filter(a => a.length === 4).forEach(q => { const k = hand.findIndex((_, idx) => !q.includes(idx)); if (k !== -1) { const combo = [...q, k]; const ev = b2EvalCombo(combo.map(i => hand[i])); if (b2CanBeat(ev, target)) results.push({ indices: combo, ev }); } });
   }
-
-  if (mustIncludeD3) {
-    return results.filter(r => r.indices.some(i => hand[i].suit === 0 && hand[i].rank === 0));
-  }
-  return results;
+  return mustIncludeD3 ? results.filter(r => r.indices.some(i => hand[i].suit === 0 && hand[i].rank === 0)) : results;
 }
-
 function big2Hint() {
   if (b2Turn !== 0 || b2Over) return;
   const target = (b2LastPlayer === 0 || b2LastPlayer === -1) ? null : b2LastPlay;
   const valid = b2FindValidPlays(b2Hands[0], target, b2FirstTurn);
-  if (valid.length === 0) {
-    showToast('無牌大得過，請撳 PASS');
-    return;
-  }
-  b2Sel = new Set(valid[0].indices);
-  playTone(540, 0.05);
-  b2Render();
+  if (!valid.length) return showToast('無牌大得過，請撳 PASS');
+  b2Sel = new Set(valid[0].indices); playTone(540, 0.05); b2Render();
 }
-
 function big2PlaySelected() {
   if (b2Turn !== 0 || b2Over) return;
   const idxs = [...b2Sel];
-  if (idxs.length === 0) return showToast('請先揀要出嘅牌');
+  if (!idxs.length) return showToast('請先揀要出嘅牌');
   const cards = idxs.map(i => b2Hands[0][i]);
-  if (b2FirstTurn && !cards.some(c => c.suit === 0 && c.rank === 0)) {
-    return showToast('首局第一手牌必須包含 ♦3！');
-  }
+  if (b2FirstTurn && !cards.some(c => c.suit === 0 && c.rank === 0)) return showToast('首局第一手牌必須包含 ♦3！');
   const ev = b2EvalCombo(cards);
   if (!ev) return showToast('唔係合法牌型（支援1/2/3/5隻）');
   const target = (b2LastPlayer === 0 || b2LastPlayer === -1) ? null : b2LastPlay;
   if (!b2CanBeat(ev, target)) return showToast('你揀嘅牌細過上家，出唔到！');
-
   document.getElementById('big2-reshuffle-btn').style.display = 'none';
   b2CommitPlay(0, idxs, cards, ev);
 }
-
 function big2Pass() {
   if (b2Turn !== 0 || b2Over) return;
-  if (b2FirstTurn || b2LastPlayer === 0 || b2LastPlayer === -1) {
-    return showToast('到你話事領出，唔可以 PASS！');
-  }
-  b2Sel.clear();
-  playTone(340, 0.05);
-  showToast('你選擇 PASS');
-  b2NextTurn();
+  if (b2FirstTurn || b2LastPlayer === 0 || b2LastPlayer === -1) return showToast('到你話事領出，唔可以 PASS！');
+  b2Sel.clear(); playTone(340, 0.05); showToast('你選擇 PASS'); b2NextTurn();
 }
-
 function b2CommitPlay(player, idxs, cards, ev) {
   const removeSet = new Set(idxs);
   b2Hands[player] = b2Hands[player].filter((_, i) => !removeSet.has(i));
-  b2LastPlay = { ...ev, cards };
-  b2LastPlayer = player;
-  b2FirstTurn = false;
+  b2LastPlay = { ...ev, cards }; b2LastPlayer = player; b2FirstTurn = false;
   if (player === 0) b2Sel.clear();
-  playTone(620, 0.06);
-  b2Render();
+  playTone(620, 0.06); b2Render();
 
   if (b2Hands[player].length === 0) {
     b2Over = true;
-    if (player === 0) {
-      stats.gbig2Wins++;
-      saveStats();
-      showVictory('♦️', '鋤大D 贏咗！', '清晒手牌，漂亮勝出！', [
-        [`${stats.gbig2Wins} 局`, '鋤大D勝場'], [`剩 ${b2Hands[1].length + b2Hands[2].length + b2Hands[3].length} 張`, '三家剩餘總牌']
-      ], big2New);
+    const youWon = player === 0;
+    recordResult('gbig2', youWon);
+    if (youWon) {
+      showVictory('♦️', '鋤大D 贏咗！', '清晒手牌，漂亮勝出！', [[`${stats.gbig2.wins} 局`, '鋤大D勝場'], [`${stats.gbig2.streak} 連勝`, '目前連勝']], big2New);
     } else {
       showToast(`${SEAT_NAMES[player]} 出晒牌贏咗！撳「開新局」再戰`);
       playTone(220, 0.25, 'sawtooth');
@@ -1803,122 +1913,53 @@ function b2CommitPlay(player, idxs, cards, ev) {
   }
   b2NextTurn();
 }
-
 function b2NextTurn() {
-  b2Turn = (b2Turn + 1) % 4;
-  b2Render();
+  b2Turn = (b2Turn + 1) % 4; b2Render();
   if (b2Turn !== 0) setTimeout(b2AiStep, 550);
 }
-
 function b2AiStep() {
   if (b2Over || b2Turn === 0) return;
-  const p = b2Turn;
-  const target = (b2LastPlayer === p || b2LastPlayer === -1) ? null : b2LastPlay;
+  const p = b2Turn, target = (b2LastPlayer === p || b2LastPlayer === -1) ? null : b2LastPlay;
   const valid = b2FindValidPlays(b2Hands[p], target, b2FirstTurn);
-  if (valid.length === 0) {
-    document.getElementById('big2-status').textContent = `${SEAT_NAMES[p]}：PASS`;
-    b2NextTurn();
-    return;
-  }
+  if (!valid.length) { document.getElementById('big2-status').textContent = `${SEAT_NAMES[p]}：PASS`; b2NextTurn(); return; }
   if (!target) valid.sort((a, b) => b.ev.len - a.ev.len || a.ev.key - b.ev.key);
   const pick = valid[0];
   b2CommitPlay(p, pick.indices, pick.indices.map(i => b2Hands[p][i]), pick.ev);
 }
-
-// Swipe-to-select support on Big 2 hand
 let b2SwipeMode = null, b2SwipedIdxs = new Set();
-function b2ToggleCard(idx) {
-  if (b2Sel.has(idx)) b2Sel.delete(idx);
-  else b2Sel.add(idx);
-  playTone(480, 0.03);
-  b2Render();
-}
-
+function b2ToggleCard(idx) { if (b2Sel.has(idx)) b2Sel.delete(idx); else b2Sel.add(idx); playTone(480, 0.03); b2Render(); }
 function b2Render() {
-  document.getElementById('big2-status').textContent = b2Over
-    ? '本局結束'
-    : (b2Turn === 0 ? (b2FirstTurn ? '你揸♦3先出' : (b2LastPlayer === 0 ? '三家PASS，你話事' : '到你出牌')) : `${SEAT_NAMES[b2Turn]} 思考中...`);
-
-  document.getElementById('big2-opps').innerHTML = [1, 2, 3].map(p => `
-    <div class="opp-box ${b2Turn === p ? 'active-turn' : ''}">
-      <div class="opp-name">${SEAT_NAMES[p]}</div>
-      <div class="opp-info">剩 ${b2Hands[p].length} 張</div>
-    </div>
-  `).join('');
-
+  document.getElementById('big2-status').textContent = b2Over ? '本局結束' : (b2Turn === 0 ? (b2FirstTurn ? '你揸♦3先出' : (b2LastPlayer === 0 ? '三家PASS，你話事' : '到你出牌')) : `${SEAT_NAMES[b2Turn]} 思考中...`);
+  document.getElementById('big2-opps').innerHTML = [1, 2, 3].map(p => `<div class="opp-box ${b2Turn === p ? 'active-turn' : ''}"><div class="opp-name">${SEAT_NAMES[p]}</div><div class="opp-info">剩 ${b2Hands[p].length} 張</div></div>`).join('');
   if (b2LastPlay) {
     document.getElementById('big2-last-label').textContent = `${SEAT_NAMES[b2LastPlayer]} 出咗【${b2LastPlay.name}】`;
-    document.getElementById('big2-table-cards').innerHTML = b2LastPlay.cards.map(c => `
-      <div class="mini-poker ${c.red ? 'red' : ''}"><div class="rk">${BIG2_RANKS[c.rank]}</div><div class="st">${CARD_SUITS[c.suit]}</div></div>
-    `).join('');
+    document.getElementById('big2-table-cards').innerHTML = b2LastPlay.cards.map(c => `<div class="mini-poker ${c.red ? 'red' : ''}"><div class="rk">${BIG2_RANKS[c.rank]}</div><div class="st">${CARD_SUITS[c.suit]}</div></div>`).join('');
   } else {
     document.getElementById('big2-last-label').textContent = '桌面暫無出牌（首局必須包含 ♦3）';
     document.getElementById('big2-table-cards').innerHTML = '';
   }
-
-  const h = b2Hands[0];
-  const row1 = h.slice(0, 6), row2 = h.slice(6);
-  const renderCard = (c, idx) => `
-    <div class="hand-card ${c.red ? 'red' : ''} ${b2Sel.has(idx) ? 'selected' : ''}" data-b2idx="${idx}" onclick="b2ToggleCard(${idx})">
-      <div class="rk">${BIG2_RANKS[c.rank]}</div><div class="st">${CARD_SUITS[c.suit]}</div>
-    </div>`;
-  document.getElementById('big2-hand').innerHTML = `
-    <div class="hand-row">${row1.map((c, i) => renderCard(c, i)).join('')}</div>
-    <div class="hand-row">${row2.map((c, i) => renderCard(c, i + 6)).join('')}</div>
-  `;
+  const h = b2Hands[0], row1 = h.slice(0, 6), row2 = h.slice(6);
+  const renderCard = (c, idx) => `<div class="hand-card ${c.red ? 'red' : ''} ${b2Sel.has(idx) ? 'selected' : ''}" data-b2idx="${idx}" onclick="b2ToggleCard(${idx})"><div class="rk">${BIG2_RANKS[c.rank]}</div><div class="st">${CARD_SUITS[c.suit]}</div></div>`;
+  document.getElementById('big2-hand').innerHTML = `<div class="hand-row">${row1.map((c, i) => renderCard(c, i)).join('')}</div><div class="hand-row">${row2.map((c, i) => renderCard(c, i + 6)).join('')}</div>`;
 }
-
 const b2HandEl = document.getElementById('big2-hand');
-b2HandEl.addEventListener('touchstart', e => {
-  const cardEl = e.target.closest('[data-b2idx]');
-  if (!cardEl) return;
-  const idx = +cardEl.dataset.b2idx;
-  b2SwipeMode = b2Sel.has(idx) ? 'remove' : 'add';
-  b2SwipedIdxs = new Set([idx]);
-}, { passive: true });
-b2HandEl.addEventListener('touchmove', e => {
-  if (!b2SwipeMode) return;
-  const t = e.touches[0];
-  const el = document.elementFromPoint(t.clientX, t.clientY);
-  const cardEl = el && el.closest('[data-b2idx]');
-  if (cardEl) {
-    const idx = +cardEl.dataset.b2idx;
-    if (!b2SwipedIdxs.has(idx)) {
-      b2SwipedIdxs.add(idx);
-      if (b2SwipeMode === 'add') b2Sel.add(idx); else b2Sel.delete(idx);
-      playTone(500, 0.02);
-      b2Render();
-    }
-  }
-}, { passive: true });
+b2HandEl.addEventListener('touchstart', e => { const c = e.target.closest('[data-b2idx]'); if (!c) return; const idx = +c.dataset.b2idx; b2SwipeMode = b2Sel.has(idx) ? 'remove' : 'add'; b2SwipedIdxs = new Set([idx]); }, { passive: true });
+b2HandEl.addEventListener('touchmove', e => { if (!b2SwipeMode) return; const t = e.touches[0], el = document.elementFromPoint(t.clientX, t.clientY), c = el && el.closest('[data-b2idx]'); if (c) { const idx = +c.dataset.b2idx; if (!b2SwipedIdxs.has(idx)) { b2SwipedIdxs.add(idx); if (b2SwipeMode === 'add') b2Sel.add(idx); else b2Sel.delete(idx); playTone(500, 0.02); b2Render(); } } }, { passive: true });
 b2HandEl.addEventListener('touchend', () => { b2SwipeMode = null; b2SwipedIdxs.clear(); }, { passive: true });
 
-/* ==================== 2. HEARTS (傷心小棧 - 修正 AI 傳 ♠Q Bug) ==================== */
+/* ==================== 2. HEARTS (傷心小棧) ==================== */
 let htTotalScores = [0, 0, 0, 0], htRoundScores = [0, 0, 0, 0], htRoundNum = 1;
-let htHands = [[], [], [], []], htTrick = [], htTurn = 0, htLeadSuit = -1, htBroken = false;
-let htPhase = 'pass', htPassSel = new Set();
+let htHands = [[], [], [], []], htTrick = [], htTurn = 0, htLeadSuit = -1, htBroken = false, htPhase = 'pass', htPassSel = new Set();
 
-function htNewMatch() {
-  htTotalScores = [0, 0, 0, 0];
-  htRoundNum = 1;
-  htStartRound();
-}
-
+function htNewMatch() { htTotalScores = [0, 0, 0, 0]; htRoundNum = 1; htStartRound(); }
 function htStartRound() {
   const deck = makeShuffledDeck();
   htHands = [deck.slice(0, 13), deck.slice(13, 26), deck.slice(26, 39), deck.slice(39, 52)];
   htHands.forEach(h => h.sort((a, b) => a.suit - b.suit || a.rank - b.rank));
-  htRoundScores = [0, 0, 0, 0];
-  htTrick = [];
-  htLeadSuit = -1;
-  htBroken = false;
-  htPassSel.clear();
-
+  htRoundScores = [0, 0, 0, 0]; htTrick = []; htLeadSuit = -1; htBroken = false; htPassSel.clear();
   const passDir = (htRoundNum - 1) % 4;
-  if (passDir === 3) {
-    htPhase = 'play';
-    htBeginPlay();
-  } else {
+  if (passDir === 3) { htPhase = 'play'; htBeginPlay(); }
+  else {
     htPhase = 'pass';
     const dirNames = ['傳畀下家', '傳畀上家', '傳畀對家'];
     document.getElementById('ht-pass-bar').style.display = 'block';
@@ -1927,128 +1968,75 @@ function htStartRound() {
     htRender();
   }
 }
-
 function htConfirmPass() {
   if (htPassSel.size !== 3) return showToast('要揀足 3 張牌先可以傳！');
-  const passDir = (htRoundNum - 1) % 4;
-  const targets = [1, 3, 2];
-  const offset = targets[passDir];
-
-  const passedCards = [[], [], [], []];
-  const p0Idxs = [...htPassSel].sort((a, b) => b - a);
-  p0Idxs.forEach(i => passedCards[0].push(htHands[0].splice(i, 1)[0]));
-
-  // AI passes ♠Q (suit 3, rank 11) and highest cards
+  const passDir = (htRoundNum - 1) % 4, offset = [1, 3, 2][passDir], passedCards = [[], [], [], []];
+  [...htPassSel].sort((a, b) => b - a).forEach(i => passedCards[0].push(htHands[0].splice(i, 1)[0]));
   const dangerScore = c => (c.suit === 3 && c.rank === 11) ? 99 : (c.rank === 0 ? 14 : c.rank);
-  for (let p = 1; p < 4; p++) {
-    htHands[p].sort((a, b) => dangerScore(b) - dangerScore(a));
-    passedCards[p] = htHands[p].splice(0, 3);
-  }
-  for (let p = 0; p < 4; p++) {
-    const dest = (p + offset) % 4;
-    htHands[dest].push(...passedCards[p]);
-    htHands[dest].sort((a, b) => a.suit - b.suit || a.rank - b.rank);
-  }
-  htPassSel.clear();
-  document.getElementById('ht-pass-bar').style.display = 'none';
-  htPhase = 'play';
-  playTone(560, 0.06);
-  htBeginPlay();
+  for (let p = 1; p < 4; p++) { htHands[p].sort((a, b) => dangerScore(b) - dangerScore(a)); passedCards[p] = htHands[p].splice(0, 3); }
+  for (let p = 0; p < 4; p++) { const dest = (p + offset) % 4; htHands[dest].push(...passedCards[p]); htHands[dest].sort((a, b) => a.suit - b.suit || a.rank - b.rank); }
+  htPassSel.clear(); document.getElementById('ht-pass-bar').style.display = 'none'; htPhase = 'play'; playTone(560, 0.06); htBeginPlay();
 }
-
 function htBeginPlay() {
-  // Holder of ♣2 (suit 1, rank 1 in STD_RANKS)
   htTurn = htHands.findIndex(h => h.some(c => c.suit === 1 && c.rank === 1));
   if (htTurn === -1) htTurn = 0;
   htRender();
   if (htTurn !== 0) setTimeout(htAiPlay, 550);
 }
-
-function htIsLegal(hand, card, isFirstTrickOfRound) {
+function htIsLegal(hand, card, isFirst) {
   if (htTrick.length === 0) {
-    if (isFirstTrickOfRound) return card.suit === 1 && card.rank === 1;
+    if (isFirst) return card.suit === 1 && card.rank === 1;
     if (card.suit === 2 && !htBroken && hand.some(c => c.suit !== 2)) return false;
     return true;
   }
-  const hasLead = hand.some(c => c.suit === htLeadSuit);
-  if (hasLead) return card.suit === htLeadSuit;
-  if (isFirstTrickOfRound) {
+  if (hand.some(c => c.suit === htLeadSuit)) return card.suit === htLeadSuit;
+  if (isFirst) {
     const nonPoint = hand.filter(c => c.suit !== 2 && !(c.suit === 3 && c.rank === 11));
     if (nonPoint.length > 0 && (card.suit === 2 || (card.suit === 3 && card.rank === 11))) return false;
   }
   return true;
 }
-
 function htClickHand(idx) {
   if (htPhase === 'pass') {
-    if (htPassSel.has(idx)) htPassSel.delete(idx);
-    else if (htPassSel.size < 3) htPassSel.add(idx);
-    const passDir = (htRoundNum - 1) % 4;
+    if (htPassSel.has(idx)) htPassSel.delete(idx); else if (htPassSel.size < 3) htPassSel.add(idx);
     const dirNames = ['傳畀下家', '傳畀上家', '傳畀對家'];
-    document.getElementById('ht-pass-btn').textContent = `揀 3 張牌${dirNames[passDir]}（${htPassSel.size}/3）`;
-    playTone(480, 0.03);
-    htRender();
-    return;
+    document.getElementById('ht-pass-btn').textContent = `揀 3 張牌${dirNames[(htRoundNum - 1) % 4]}（${htPassSel.size}/3）`;
+    playTone(480, 0.03); htRender(); return;
   }
   if (htTurn !== 0 || htTrick.length >= 4) return;
-  const isFirstTrick = htHands[0].length === 13;
-  const card = htHands[0][idx];
-  if (!htIsLegal(htHands[0], card, isFirstTrick)) {
-    return showToast(isFirstTrick && htTrick.length === 0 ? '首圈必須出 ♣2！' : '必須跟出同花色（或紅心未破冰）！');
-  }
+  const isFirst = htHands[0].length === 13, card = htHands[0][idx];
+  if (!htIsLegal(htHands[0], card, isFirst)) return showToast(isFirst && htTrick.length === 0 ? '首圈必須出 ♣2！' : '必須跟出同花色（或紅心未破冰）！');
   htPlayCard(0, idx);
 }
-
 function htPlayCard(p, idx) {
   const card = htHands[p].splice(idx, 1)[0];
   if (htTrick.length === 0) htLeadSuit = card.suit;
   if (card.suit === 2) htBroken = true;
-  htTrick.push({ player: p, card });
-  playTone(540, 0.05);
-  htRender();
-
-  if (htTrick.length === 4) {
-    setTimeout(htResolveTrick, 850);
-  } else {
-    htTurn = (htTurn + 1) % 4;
-    htRender();
-    if (htTurn !== 0) setTimeout(htAiPlay, 480);
-  }
+  htTrick.push({ player: p, card }); playTone(540, 0.05); htRender();
+  if (htTrick.length === 4) setTimeout(htResolveTrick, 850);
+  else { htTurn = (htTurn + 1) % 4; htRender(); if (htTurn !== 0) setTimeout(htAiPlay, 480); }
 }
-
 function htAiPlay() {
   if (htTurn === 0 || htTrick.length >= 4) return;
-  const p = htTurn;
-  const isFirstTrick = htHands[p].length === 13;
-  const legal = htHands[p].map((c, i) => ({ c, i })).filter(x => htIsLegal(htHands[p], x.c, isFirstTrick));
+  const p = htTurn, isFirst = htHands[p].length === 13;
+  const legal = htHands[p].map((c, i) => ({ c, i })).filter(x => htIsLegal(htHands[p], x.c, isFirst));
   const pwr = c => c.rank === 0 ? 13 : c.rank;
   legal.sort((a, b) => pwr(a.c) - pwr(b.c));
   let pick = legal[0].i;
   if (htTrick.length > 0 && legal[0].c.suit !== htLeadSuit) {
-    const sq = legal.find(x => x.c.suit === 3 && x.c.rank === 11);
-    const hearts = legal.filter(x => x.c.suit === 2);
-    if (sq) pick = sq.i;
-    else if (hearts.length) pick = hearts[hearts.length - 1].i;
-    else pick = legal[legal.length - 1].i;
+    const sq = legal.find(x => x.c.suit === 3 && x.c.rank === 11), hearts = legal.filter(x => x.c.suit === 2);
+    if (sq) pick = sq.i; else if (hearts.length) pick = hearts[hearts.length - 1].i; else pick = legal[legal.length - 1].i;
   }
   htPlayCard(p, pick);
 }
-
 function htResolveTrick() {
   const pwr = c => c.rank === 0 ? 13 : c.rank;
   let winEntry = htTrick[0];
-  htTrick.forEach(t => {
-    if (t.card.suit === htLeadSuit && pwr(t.card) > pwr(winEntry.card)) winEntry = t;
-  });
+  htTrick.forEach(t => { if (t.card.suit === htLeadSuit && pwr(t.card) > pwr(winEntry.card)) winEntry = t; });
   let pts = 0;
-  htTrick.forEach(t => {
-    if (t.card.suit === 2) pts += 1;
-    if (t.card.suit === 3 && t.card.rank === 11) pts += 13;
-  });
+  htTrick.forEach(t => { if (t.card.suit === 2) pts += 1; if (t.card.suit === 3 && t.card.rank === 11) pts += 13; });
   htRoundScores[winEntry.player] += pts;
-  htTrick = [];
-  htLeadSuit = -1;
-  htTurn = winEntry.player;
+  htTrick = []; htLeadSuit = -1; htTurn = winEntry.player;
 
   if (htHands[0].length === 0) {
     const moonPlayer = htRoundScores.indexOf(26);
@@ -2059,246 +2047,130 @@ function htResolveTrick() {
       for (let i = 0; i < 4; i++) htTotalScores[i] += htRoundScores[i];
     }
     htRender();
-
     if (Math.max(...htTotalScores) >= 100) {
-      const minScore = Math.min(...htTotalScores);
-      const youWon = htTotalScores[0] === minScore;
-      if (youWon) { stats.gheartsWins++; saveStats(); }
-      showVictory(youWon ? '♥️' : '💔', youWon ? '傷心小棧總冠軍！' : '今場分數過百啦！', `最終分數：你 ${htTotalScores[0]} 分（最低分勝）`, [
-        [`${htTotalScores[0]} 分`, '你嘅總分'], [`${minScore} 分`, '全場最低分']
-      ], htNewMatch);
+      const minScore = Math.min(...htTotalScores), youWon = htTotalScores[0] === minScore;
+      recordResult('ghearts', youWon, { heartScore: htTotalScores[0], moon: moonPlayer === 0 });
+      showVictory(youWon ? '♥️' : '💔', youWon ? '傷心小棧總冠軍！' : '今場分數過百啦！', `最終分數：你 ${htTotalScores[0]} 分（最低分勝）`, [[`${htTotalScores[0]} 分`, '你嘅總分'], [`${minScore} 分`, '全場最低分']], htNewMatch);
     } else {
+      if (moonPlayer === 0) { stats.ghearts.moonShots++; saveStats(); }
       showToast(`第 ${htRoundNum} 局完！本局你得 ${htRoundScores[0]} 分，進入下一局`);
-      htRoundNum++;
-      setTimeout(htStartRound, 1200);
+      htRoundNum++; setTimeout(htStartRound, 1200);
     }
     return;
   }
-
   htRender();
   if (htTurn !== 0) setTimeout(htAiPlay, 500);
 }
-
 function htRender() {
   document.getElementById('ht-status').textContent = `第 ${htRoundNum} 局 · 你總分 ${htTotalScores[0]}`;
   document.getElementById('ht-broken').textContent = htBroken ? '💔 紅心已破冰' : '🤍 紅心未破冰';
-  document.getElementById('ht-opps').innerHTML = [1, 2, 3].map(p => `
-    <div class="opp-box ${htPhase === 'play' && htTurn === p ? 'active-turn' : ''}">
-      <div class="opp-name">${SEAT_NAMES[p]}</div>
-      <div class="opp-info">本局 +${htRoundScores[p]} · 總 ${htTotalScores[p]}</div>
-    </div>
-  `).join('');
-
-  if (htPhase === 'play') {
-    document.getElementById('ht-table-label').textContent = htTurn === 0 ? `輪到你出牌（本局你暫得 ${htRoundScores[0]} 分）` : `${SEAT_NAMES[htTurn]} 出牌中...`;
-  }
-  document.getElementById('ht-table-cards').innerHTML = htTrick.map(t => `
-    <div class="mini-poker ${t.card.red ? 'red' : ''}">
-      <div class="rk">${STD_RANKS[t.card.rank]}</div><div class="st">${CARD_SUITS[t.card.suit]}</div>
-      <div class="seat-tag">${SEAT_NAMES[t.player].slice(0,2)}</div>
-    </div>
-  `).join('');
-
-  const h = htHands[0];
-  const isFirstTrick = h.length === 13;
-  const row1 = h.slice(0, 6), row2 = h.slice(6);
+  document.getElementById('ht-opps').innerHTML = [1, 2, 3].map(p => `<div class="opp-box ${htPhase === 'play' && htTurn === p ? 'active-turn' : ''}"><div class="opp-name">${SEAT_NAMES[p]}</div><div class="opp-info">本局 +${htRoundScores[p]} · 總 ${htTotalScores[p]}</div></div>`).join('');
+  if (htPhase === 'play') document.getElementById('ht-table-label').textContent = htTurn === 0 ? `輪到你出牌（本局你暫得 ${htRoundScores[0]} 分）` : `${SEAT_NAMES[htTurn]} 出牌中...`;
+  document.getElementById('ht-table-cards').innerHTML = htTrick.map(t => `<div class="mini-poker ${t.card.red ? 'red' : ''}"><div class="rk">${STD_RANKS[t.card.rank]}</div><div class="st">${CARD_SUITS[t.card.suit]}</div><div class="seat-tag">${SEAT_NAMES[t.player].slice(0,2)}</div></div>`).join('');
+  const h = htHands[0], isFirst = h.length === 13, row1 = h.slice(0, 6), row2 = h.slice(6);
   const renderCard = (c, idx) => {
-    const sel = htPhase === 'pass' && htPassSel.has(idx);
-    const legal = htPhase === 'pass' || (htTurn === 0 && htIsLegal(h, c, isFirstTrick));
-    return `
-      <div class="hand-card ${c.red ? 'red' : ''} ${sel ? 'selected' : ''} ${!legal && htTurn === 0 ? 'disabled' : ''}" onclick="htClickHand(${idx})">
-        <div class="rk">${STD_RANKS[c.rank]}</div><div class="st">${CARD_SUITS[c.suit]}</div>
-      </div>`;
+    const sel = htPhase === 'pass' && htPassSel.has(idx), legal = htPhase === 'pass' || (htTurn === 0 && htIsLegal(h, c, isFirst));
+    return `<div class="hand-card ${c.red ? 'red' : ''} ${sel ? 'selected' : ''} ${!legal && htTurn === 0 ? 'disabled' : ''}" onclick="htClickHand(${idx})"><div class="rk">${STD_RANKS[c.rank]}</div><div class="st">${CARD_SUITS[c.suit]}</div></div>`;
   };
-  document.getElementById('ht-hand').innerHTML = `
-    <div class="hand-row">${row1.map((c, i) => renderCard(c, i)).join('')}</div>
-    <div class="hand-row">${row2.map((c, i) => renderCard(c, i + 6)).join('')}</div>
-  `;
+  document.getElementById('ht-hand').innerHTML = `<div class="hand-row">${row1.map((c, i) => renderCard(c, i)).join('')}</div><div class="hand-row">${row2.map((c, i) => renderCard(c, i + 6)).join('')}</div>`;
 }
 
-/* ==================== 3. KLONDIKE SOLITAIRE (接龍 - 支援再撳飛上基礎堆 + 全明牌自動過關) ==================== */
-let solStock = [], solWaste = [], solFound = [[], [], [], []], solTab = [[], [], [], [], [], [], []];
-let solSel = null, solMoves = 0;
+/* ==================== 3. KLONDIKE SOLITAIRE (接龍) ==================== */
+let solStock = [], solWaste = [], solFound = [[], [], [], []], solTab = [[], [], [], [], [], [], []], solSel = null, solMoves = 0, solCounted = false;
 
 function solNew() {
   const deck = makeShuffledDeck();
-  solFound = [[], [], [], []];
-  solTab = [[], [], [], [], [], [], []];
-  solWaste = [];
-  solSel = null;
-  solMoves = 0;
+  solFound = [[], [], [], []]; solTab = [[], [], [], [], [], [], []]; solWaste = []; solSel = null; solMoves = 0; solCounted = false;
   let ptr = 0;
-  for (let c = 0; c < 7; c++) {
-    for (let r = 0; r <= c; r++) {
-      const card = deck[ptr++];
-      card.up = (r === c);
-      solTab[c].push(card);
-    }
-  }
+  for (let c = 0; c < 7; c++) for (let r = 0; r <= c; r++) { const card = deck[ptr++]; card.up = (r === c); solTab[c].push(card); }
   solStock = deck.slice(ptr).map(c => ({ ...c, up: false }));
   solRender();
 }
-
+function solMarkStarted() { if (!solCounted) { solCounted = true; stats.gsol.played++; saveStats(); } }
 function solDrawStock() {
-  solSel = null;
+  solMarkStarted(); solSel = null;
   const count = parseInt(document.getElementById('sol-draw-mode').value, 10);
   if (solStock.length === 0) {
     if (solWaste.length === 0) return;
-    solStock = solWaste.reverse().map(c => ({ ...c, up: false }));
-    solWaste = [];
+    solStock = solWaste.reverse().map(c => ({ ...c, up: false })); solWaste = [];
   } else {
-    for (let i = 0; i < count && solStock.length > 0; i++) {
-      const c = solStock.pop();
-      c.up = true;
-      solWaste.push(c);
-    }
+    for (let i = 0; i < count && solStock.length > 0; i++) { const c = solStock.pop(); c.up = true; solWaste.push(c); }
   }
-  solMoves++;
-  playTone(440, 0.04);
-  solRender();
+  solMoves++; playTone(440, 0.04); solRender();
 }
-
 function solTrySendToFoundation(card) {
   const f = solFound[card.suit];
-  if ((f.length === 0 && card.rank === 0) || (f.length > 0 && card.rank === f[f.length - 1].rank + 1)) {
-    f.push(card);
-    return true;
-  }
+  if ((f.length === 0 && card.rank === 0) || (f.length > 0 && card.rank === f[f.length - 1].rank + 1)) { f.push(card); return true; }
   return false;
 }
-
 function solClickWaste() {
-  if (solWaste.length === 0) return;
+  if (!solWaste.length) return;
+  solMarkStarted();
   if (solSel && solSel.zone === 'waste') {
-    // Second tap on selected waste card: auto-fly to foundation if legal
-    const top = solWaste[solWaste.length - 1];
-    if (solTrySendToFoundation(top)) {
-      solWaste.pop();
-      solMoves++;
-      playTone(640, 0.05);
-      solSel = null;
-      solRender();
-      solCheckAutoFinish();
-      return;
+    if (solTrySendToFoundation(solWaste[solWaste.length - 1])) {
+      solWaste.pop(); solMoves++; playTone(640, 0.05); solSel = null; solRender(); solCheckAutoFinish(); return;
     }
     solSel = null;
-  } else {
-    solSel = { zone: 'waste' };
-    playTone(500, 0.04);
-  }
+  } else { solSel = { zone: 'waste' }; playTone(500, 0.04); }
   solRender();
 }
-
 function solClickFound(fIdx) {
   if (!solSel) return;
   const moving = solGetSelectedCards();
   if (!moving || moving.length !== 1) { solSel = null; solRender(); return; }
-  const card = moving[0];
-  const pile = solFound[fIdx];
-  const canPlace = pile.length === 0
-    ? (card.rank === 0 && card.suit === fIdx)
-    : (card.suit === fIdx && card.rank === pile[pile.length - 1].rank + 1);
+  const card = moving[0], pile = solFound[fIdx];
+  const canPlace = pile.length === 0 ? (card.rank === 0 && card.suit === fIdx) : (card.suit === fIdx && card.rank === pile[pile.length - 1].rank + 1);
   if (canPlace) {
-    solRemoveSelected();
-    pile.push(card);
-    solMoves++;
-    playTone(640, 0.05);
-    solSel = null;
-    solRender();
-    solCheckAutoFinish();
-    return;
-  } else {
-    showToast('只可以按同花色由 A 到 K 順序放上去！');
-  }
-  solSel = null;
-  solRender();
+    solRemoveSelected(); pile.push(card); solMoves++; playTone(640, 0.05); solSel = null; solRender(); solCheckAutoFinish(); return;
+  } else showToast('只可以按同花色由 A 到 K 順序放上去！');
+  solSel = null; solRender();
 }
-
 function solClickTab(colIdx, cardIdx) {
+  solMarkStarted();
   const col = solTab[colIdx];
   if (col.length === 0) {
     if (!solSel) return;
     const moving = solGetSelectedCards();
-    if (moving && moving[0].rank === 12) {
-      solRemoveSelected();
-      col.push(...moving);
-      solMoves++;
-      playTone(580, 0.05);
-    } else {
-      showToast('空位只可以放 K！');
-    }
-    solSel = null;
-    solRender();
-    return;
+    if (moving && moving[0].rank === 12) { solRemoveSelected(); col.push(...moving); solMoves++; playTone(580, 0.05); }
+    else showToast('空位只可以放 K！');
+    solSel = null; solRender(); return;
   }
-
   const targetCard = col[cardIdx];
   if (!targetCard.up) return;
-
   if (solSel) {
-    // Second tap on the bottom-most card of a column -> auto-fly to foundation
     if (solSel.zone === 'tab' && solSel.col === colIdx && solSel.idx === cardIdx) {
       if (cardIdx === col.length - 1 && solTrySendToFoundation(targetCard)) {
-        col.pop();
-        if (col.length > 0 && !col[col.length - 1].up) col[col.length - 1].up = true;
-        solMoves++;
-        playTone(640, 0.05);
-        solSel = null;
-        solRender();
-        solCheckAutoFinish();
-        return;
+        col.pop(); if (col.length > 0 && !col[col.length - 1].up) col[col.length - 1].up = true;
+        solMoves++; playTone(640, 0.05); solSel = null; solRender(); solCheckAutoFinish(); return;
       }
-      solSel = null;
-      solRender();
-      return;
+      solSel = null; solRender(); return;
     }
-    const moving = solGetSelectedCards();
-    const destTop = col[col.length - 1];
+    const moving = solGetSelectedCards(), destTop = col[col.length - 1];
     if (moving && destTop.red !== moving[0].red && destTop.rank === moving[0].rank + 1) {
-      solRemoveSelected();
-      col.push(...moving);
-      solMoves++;
-      playTone(580, 0.05);
-      solSel = null;
-      solRender();
-      solCheckAutoFinish();
-      return;
+      solRemoveSelected(); col.push(...moving); solMoves++; playTone(580, 0.05); solSel = null; solRender(); solCheckAutoFinish(); return;
     }
   }
-  solSel = { zone: 'tab', col: colIdx, idx: cardIdx };
-  playTone(500, 0.04);
-  solRender();
+  solSel = { zone: 'tab', col: colIdx, idx: cardIdx }; playTone(500, 0.04); solRender();
 }
-
 function solGetSelectedCards() {
   if (!solSel) return null;
   if (solSel.zone === 'waste') return solWaste.length ? [solWaste[solWaste.length - 1]] : null;
   if (solSel.zone === 'tab') return solTab[solSel.col].slice(solSel.idx);
   return null;
 }
-
 function solRemoveSelected() {
   if (!solSel) return;
   if (solSel.zone === 'waste') solWaste.pop();
-  else if (solSel.zone === 'tab') {
-    const col = solTab[solSel.col];
-    col.splice(solSel.idx);
-    if (col.length > 0 && !col[col.length - 1].up) col[col.length - 1].up = true;
-  }
+  else if (solSel.zone === 'tab') { const col = solTab[solSel.col]; col.splice(solSel.idx); if (col.length > 0 && !col[col.length - 1].up) col[col.length - 1].up = true; }
 }
-
 function solAutoCollect(silent = false) {
   let moved = false, loop = true;
   while (loop) {
     loop = false;
-    if (solWaste.length > 0 && solTrySendToFoundation(solWaste[solWaste.length - 1])) {
-      solWaste.pop(); moved = true; loop = true; solMoves++;
-    }
+    if (solWaste.length > 0 && solTrySendToFoundation(solWaste[solWaste.length - 1])) { solWaste.pop(); moved = true; loop = true; solMoves++; }
     for (let col of solTab) {
       if (col.length > 0 && col[col.length - 1].up && solTrySendToFoundation(col[col.length - 1])) {
-        col.pop();
-        if (col.length > 0) col[col.length - 1].up = true;
-        moved = true; loop = true; solMoves++;
+        col.pop(); if (col.length > 0) col[col.length - 1].up = true; moved = true; loop = true; solMoves++;
       }
     }
   }
@@ -2306,155 +2178,100 @@ function solAutoCollect(silent = false) {
   if (moved) { playTone(680, 0.06); solRender(); solCheckWin(); }
   else if (!silent) showToast('暫時無牌可以直接飛上去');
 }
-
 function solCheckAutoFinish() {
   solCheckWin();
-  // If stock & waste are empty and all tableau cards are face up, auto-complete the rest!
   const allRevealed = solStock.length === 0 && solWaste.length === 0 && solTab.every(col => col.every(c => c.up));
-  if (allRevealed && !solFound.every(f => f.length === 13)) {
-    setTimeout(() => solAutoCollect(true), 220);
-  }
+  if (allRevealed && !solFound.every(f => f.length === 13)) setTimeout(() => solAutoCollect(true), 220);
 }
-
 function solCheckWin() {
   if (solFound.every(f => f.length === 13)) {
-    stats.gsolWins++;
-    saveStats();
-    showVictory('♠️', '紙牌接龍大功告成！', '四個花色全部由 A 疊到 K！', [
-      [`${solMoves} 步`, '本局步數'], [`${stats.gsolWins} 局`, '接龍過關數']
-    ], solNew);
+    if (!solCounted) { solCounted = true; stats.gsol.played++; }
+    const isDraw3 = document.getElementById('sol-draw-mode').value === '3';
+    // Adjust played counter since recordResult increments played
+    stats.gsol.played--;
+    recordResult('gsol', true, { moves: solMoves, draw3: isDraw3 });
+    showVictory('♠️', '紙牌接龍大功告成！', '四個花色全部由 A 疊到 K！', [[`${solMoves} 步`, '本局步數'], [`${stats.gsol.wins} 局`, '接龍過關數']], solNew);
   }
 }
-
 function solRender() {
   document.getElementById('sol-moves').textContent = solMoves;
-  let topHtml = '';
-  topHtml += `<div class="sol-slot" onclick="solDrawStock()">${solStock.length ? `<div class="sol-card back"></div>` : '↻'}</div>`;
+  let topHtml = `<div class="sol-slot" onclick="solDrawStock()">${solStock.length ? `<div class="sol-card back"></div>` : '↻'}</div>`;
   if (solWaste.length) {
-    const w = solWaste[solWaste.length - 1];
-    const isSel = solSel && solSel.zone === 'waste';
+    const w = solWaste[solWaste.length - 1], isSel = solSel && solSel.zone === 'waste';
     topHtml += `<div class="sol-slot" onclick="solClickWaste()"><div class="sol-card ${w.red?'red':''} ${isSel?'selected':''}"><div>${STD_RANKS[w.rank]}</div><div>${CARD_SUITS[w.suit]}</div></div></div>`;
-  } else {
-    topHtml += `<div class="sol-slot"></div>`;
-  }
+  } else topHtml += `<div class="sol-slot"></div>`;
   topHtml += `<div></div>`;
   for (let f = 0; f < 4; f++) {
     const pile = solFound[f];
-    if (pile.length) {
-      const c = pile[pile.length - 1];
-      topHtml += `<div class="sol-slot" onclick="solClickFound(${f})"><div class="sol-card ${c.red?'red':''}"><div>${STD_RANKS[c.rank]}</div><div>${CARD_SUITS[c.suit]}</div></div></div>`;
-    } else {
-      topHtml += `<div class="sol-slot" onclick="solClickFound(${f})" style="color:${(f===0||f===2)?'var(--card-red)':'var(--text-muted)'}">${CARD_SUITS[f]}</div>`;
-    }
+    if (pile.length) { const c = pile[pile.length - 1]; topHtml += `<div class="sol-slot" onclick="solClickFound(${f})"><div class="sol-card ${c.red?'red':''}"><div>${STD_RANKS[c.rank]}</div><div>${CARD_SUITS[c.suit]}</div></div></div>`; }
+    else topHtml += `<div class="sol-slot" onclick="solClickFound(${f})" style="color:${(f===0||f===2)?'var(--card-red)':'var(--text-muted)'}">${CARD_SUITS[f]}</div>`;
   }
   document.getElementById('sol-top').innerHTML = topHtml;
-
   document.getElementById('sol-tableau').innerHTML = solTab.map((col, cIdx) => {
     if (col.length === 0) return `<div class="sol-col" onclick="solClickTab(${cIdx}, 0)"><div class="sol-slot" style="height:60px;">K</div></div>`;
-    let offset = 0;
-    const stepUp = col.length > 9 ? 19 : 23;
-    const cardsHtml = col.map((c, idx) => {
-      const topPx = offset;
-      offset += c.up ? stepUp : 10;
+    let offset = 0; const stepUp = col.length > 9 ? 19 : 23;
+    return `<div class="sol-col">${col.map((c, idx) => {
+      const topPx = offset; offset += c.up ? stepUp : 10;
       const isSel = solSel && solSel.zone === 'tab' && solSel.col === cIdx && idx >= solSel.idx;
       if (!c.up) return `<div class="sol-tab-card back" style="top:${topPx}px;z-index:${idx+1};"></div>`;
-      return `<div class="sol-tab-card ${c.red?'red':''} ${isSel?'selected':''}" style="top:${topPx}px;z-index:${idx+1};" onclick="event.stopPropagation();solClickTab(${cIdx},${idx})">
-        <div>${STD_RANKS[c.rank]}${CARD_SUITS[c.suit]}</div>
-      </div>`;
-    }).join('');
-    return `<div class="sol-col">${cardsHtml}</div>`;
+      return `<div class="sol-tab-card ${c.red?'red':''} ${isSel?'selected':''}" style="top:${topPx}px;z-index:${idx+1};" onclick="event.stopPropagation();solClickTab(${cIdx},${idx})"><div>${STD_RANKS[c.rank]}${CARD_SUITS[c.suit]}</div></div>`;
+    }).join('')}</div>`;
   }).join('');
 }
 
-/* ==================== 4. FISHING (撲克釣魚 16/24/52 + 偷瞄 2 秒) ==================== */
-let fishCards = [], fishFlipped = [], fishMatchedCount = 0, fishMoves = 0, fishLock = false, fishPeekUsed = false;
+/* ==================== 4. FISHING (撲克釣魚) ==================== */
+let fishCards = [], fishFlipped = [], fishMatchedCount = 0, fishMoves = 0, fishLock = false, fishPeekUsed = false, fishCounted = false;
 
 function fishNew() {
   const total = parseInt(document.getElementById('fish-count').value, 10);
   const grid = document.getElementById('fish-grid');
   grid.className = `fish-grid g${total}`;
-
   let pool = [];
-  if (total === 52) {
-    pool = makeShuffledDeck();
-  } else {
+  if (total === 52) pool = makeShuffledDeck();
+  else {
     const pairsNeeded = total / 2;
     const ranks = [0,1,2,3,4,5,6,7,8,9,10,11,12].sort(() => Math.random() - 0.5).slice(0, pairsNeeded);
     ranks.forEach(r => {
       const suits = [0,1,2,3].sort(() => Math.random() - 0.5);
-      pool.push({ suit: suits[0], rank: r, red: (suits[0]===0||suits[0]===2) });
-      pool.push({ suit: suits[1], rank: r, red: (suits[1]===0||suits[1]===2) });
+      pool.push({ suit: suits[0], rank: r, red: (suits[0]===0||suits[0]===2) }, { suit: suits[1], rank: r, red: (suits[1]===0||suits[1]===2) });
     });
     pool.sort(() => Math.random() - 0.5);
   }
   fishCards = pool.map(c => ({ ...c, flipped: false, matched: false }));
-  fishFlipped = [];
-  fishMatchedCount = 0;
-  fishMoves = 0;
-  fishLock = false;
-  fishPeekUsed = false;
+  fishFlipped = []; fishMatchedCount = 0; fishMoves = 0; fishLock = false; fishPeekUsed = false; fishCounted = false;
   document.getElementById('fish-peek-btn').disabled = false;
   fishRender();
 }
-
 function fishPeek() {
   if (fishLock || fishPeekUsed) return;
-  fishPeekUsed = true;
-  document.getElementById('fish-peek-btn').disabled = true;
-  fishLock = true;
-  fishFlipped = [];
-  const prevStates = fishCards.map(c => c.flipped);
+  fishPeekUsed = true; document.getElementById('fish-peek-btn').disabled = true; fishLock = true; fishFlipped = [];
   fishCards.forEach(c => { if (!c.matched) c.flipped = true; });
-  playTone(600, 0.08);
-  fishRender();
-  showToast('👀 偷瞄 2 秒記住牌位！');
-  setTimeout(() => {
-    fishCards.forEach((c, i) => { if (!c.matched) c.flipped = false; });
-    fishLock = false;
-    fishRender();
-  }, 2000);
+  playTone(600, 0.08); fishRender(); showToast('👀 偷瞄 2 秒記住牌位！');
+  setTimeout(() => { fishCards.forEach(c => { if (!c.matched) c.flipped = false; }); fishLock = false; fishRender(); }, 2000);
 }
-
 function fishClick(idx) {
   if (fishLock) return;
   const c = fishCards[idx];
   if (c.flipped || c.matched) return;
-  c.flipped = true;
-  fishFlipped.push(idx);
-  playTone(520, 0.04);
-  fishRender();
-
+  if (!fishCounted) { fishCounted = true; stats.gfish.played++; saveStats(); }
+  c.flipped = true; fishFlipped.push(idx); playTone(520, 0.04); fishRender();
   if (fishFlipped.length === 2) {
     fishMoves++;
     const [i1, i2] = fishFlipped;
     if (fishCards[i1].rank === fishCards[i2].rank) {
-      fishCards[i1].matched = true;
-      fishCards[i2].matched = true;
-      fishFlipped = [];
-      fishMatchedCount++;
-      playTone(680, 0.07);
-      fishRender();
+      fishCards[i1].matched = true; fishCards[i2].matched = true; fishFlipped = []; fishMatchedCount++; playTone(680, 0.07); fishRender();
       const totalPairs = fishCards.length / 2;
       if (fishMatchedCount === totalPairs) {
-        stats.gfishWins++;
-        saveStats();
-        showVictory('🎣', '全部撲克釣晒上嚟！', `成功配對 ${totalPairs} 對撲克牌！`, [
-          [`${fishMoves} 步`, '總翻牌次數'], [`${stats.gfishWins} 局`, '釣魚過關數']
-        ], fishNew);
+        stats.gfish.played--;
+        recordResult('gfish', true, { moves: fishMoves, win52: fishCards.length === 52 });
+        showVictory('🎣', '全部撲克釣晒上嚟！', `成功配對 ${totalPairs} 對撲克牌！`, [[`${fishMoves} 步`, '總翻牌次數'], [`${stats.gfish.wins} 局`, '釣魚過關數']], fishNew);
       }
     } else {
       fishLock = true;
-      setTimeout(() => {
-        fishCards[i1].flipped = false;
-        fishCards[i2].flipped = false;
-        fishFlipped = [];
-        fishLock = false;
-        fishRender();
-      }, 680);
+      setTimeout(() => { fishCards[i1].flipped = false; fishCards[i2].flipped = false; fishFlipped = []; fishLock = false; fishRender(); }, 680);
     }
   }
 }
-
 function fishRender() {
   const totalPairs = fishCards.length / 2;
   document.getElementById('fish-pairs').textContent = `${fishMatchedCount}/${totalPairs}`;
@@ -2481,29 +2298,17 @@ function solve24(nums) {
   const items = nums.map(v => ({ f: new Frac(v), expr: `${v}` }));
   function dfs(arr) {
     if (arr.length === 1) return arr[0].f.eq(24) ? arr[0].expr : null;
-    for (let i = 0; i < arr.length; i++) {
-      for (let j = 0; j < arr.length; j++) {
-        if (i === j) continue;
-        const rest = arr.filter((_, idx) => idx !== i && idx !== j);
-        const a = arr[i], b = arr[j];
-        const ops = [
-          { f: a.f.add(b.f), e: `(${a.expr} + ${b.expr})` },
-          { f: a.f.sub(b.f), e: `(${a.expr} − ${b.expr})` },
-          { f: a.f.mul(b.f), e: `(${a.expr} × ${b.expr})` },
-          { f: a.f.div(b.f), e: `(${a.expr} ÷ ${b.expr})` }
-        ];
-        for (const op of ops) { if (op.f) { const res = dfs([...rest, { f: op.f, expr: op.e }]); if (res) return res; } }
-      }
+    for (let i = 0; i < arr.length; i++) for (let j = 0; j < arr.length; j++) {
+      if (i === j) continue;
+      const rest = arr.filter((_, idx) => idx !== i && idx !== j), a = arr[i], b = arr[j];
+      const ops = [{ f: a.f.add(b.f), e: `(${a.expr} + ${b.expr})` }, { f: a.f.sub(b.f), e: `(${a.expr} − ${b.expr})` }, { f: a.f.mul(b.f), e: `(${a.expr} × ${b.expr})` }, { f: a.f.div(b.f), e: `(${a.expr} ÷ ${b.expr})` }];
+      for (const op of ops) if (op.f) { const res = dfs([...rest, { f: op.f, expr: op.e }]); if (res) return res; }
     }
     return null;
   }
   return dfs(items);
 }
-const RANKS24 = [
-  { label: 'A', val: 1 }, { label: '2', val: 2 }, { label: '3', val: 3 }, { label: '4', val: 4 },
-  { label: '5', val: 5 }, { label: '6', val: 6 }, { label: '7', val: 7 }, { label: '8', val: 8 },
-  { label: '9', val: 9 }, { label: '10', val: 10 }, { label: 'J', val: 10 }, { label: 'Q', val: 10 }, { label: 'K', val: 10 }
-];
+const RANKS24 = [{ label: 'A', val: 1 }, { label: '2', val: 2 }, { label: '3', val: 3 }, { label: '4', val: 4 }, { label: '5', val: 5 }, { label: '6', val: 6 }, { label: '7', val: 7 }, { label: '8', val: 8 }, { label: '9', val: 9 }, { label: '10', val: 10 }, { label: 'J', val: 10 }, { label: 'Q', val: 10 }, { label: 'K', val: 10 }];
 let g24Initial = [], g24History = [], g24SelIdx = null, g24SelOp = null, g24Solution = null;
 
 function g24New() {
@@ -2516,8 +2321,7 @@ function g24New() {
   g24Reset(true);
 }
 function g24Reset(silent = false) {
-  g24History = [g24Initial.map(c => ({ ...c }))];
-  g24SelIdx = null; g24SelOp = null;
+  g24History = [g24Initial.map(c => ({ ...c }))]; g24SelIdx = null; g24SelOp = null;
   document.getElementById('g24-hint').style.display = 'none';
   if (!silent) playTone(400, 0.05);
   g24Render();
@@ -2542,63 +2346,43 @@ function g24SelectCard(idx) {
     if (!resF) return showToast('唔可以除以 0 喎！');
     const next = []; let newMergedIdx = 0;
     curr.forEach((c, i) => {
-      if (i === g24SelIdx) {
-        newMergedIdx = next.length;
-        next.push({ id: Date.now(), f: resF, label: resF.str(), suit: '', red: false, merged: true, expr: `(${a.expr}${opSym}${b.expr})` });
-      } else if (i !== idx) next.push(c);
+      if (i === g24SelIdx) { newMergedIdx = next.length; next.push({ id: Date.now(), f: resF, label: resF.str(), suit: '', red: false, merged: true, expr: `(${a.expr}${opSym}${b.expr})` }); }
+      else if (i !== idx) next.push(c);
     });
-    g24History.push(next);
-    g24SelIdx = next.length > 1 ? newMergedIdx : null;
-    g24SelOp = null;
-    playTone(660, 0.06);
-    g24Render();
+    g24History.push(next); g24SelIdx = next.length > 1 ? newMergedIdx : null; g24SelOp = null; playTone(660, 0.06); g24Render();
     if (next.length === 1) {
       if (next[0].f.eq(24)) {
-        stats.g24Streak++; stats.g24Wins++; saveStats();
-        showVictory('🃏', '搞掂！成功計出 24！', `算式：${next[0].expr}`, [[`${stats.g24Streak} 局`, '目前連贏'], [`${stats.g24Wins} 局`, '總過關數']], g24New);
+        recordResult('g24', true);
+        showVictory('🃏', '搞掂！成功計出 24！', `算式：${next[0].expr}`, [[`${stats.g24.streak} 局`, '目前連贏'], [`${stats.g24.wins} 局`, '總過關數']], g24New);
       } else showToast(`計出嚟係 ${next[0].f.str()}，唔係 24，撳「返轉頭一步」再試！`);
     }
     return;
   }
   g24Render();
 }
-function g24SelectOp(op) {
-  if (g24SelIdx === null) return showToast('請先撳第一張牌');
-  g24SelOp = g24SelOp === op ? null : op;
-  playTone(580, 0.04); g24Render();
-}
+function g24SelectOp(op) { if (g24SelIdx === null) return showToast('請先撳第一張牌'); g24SelOp = g24SelOp === op ? null : op; playTone(580, 0.04); g24Render(); }
 function g24Hint() {
-  const box = document.getElementById('g24-hint');
-  box.style.display = 'block';
+  const box = document.getElementById('g24-hint'); box.style.display = 'block';
   box.textContent = !g24Solution ? '💡 貼士：呢副牌點計都唔似湊到 24，會唔會係無解呢？' : `💡 參考計法：${g24Solution.slice(1, -1)} = 24`;
 }
 function g24DeclareNoSol() {
   if (!g24Solution) {
-    stats.g24Streak++; stats.g24Wins++; saveStats();
-    showVictory('🎯', '好眼力！呢鋪真係無解！', '呢 4 張牌點組合都計唔到 24 點', [[`${stats.g24Streak} 局`, '目前連贏'], [`${stats.g24Wins} 局`, '總過關數']], g24New);
+    recordResult('g24', true, { noSol: true });
+    showVictory('🎯', '好眼力！呢鋪真係無解！', '呢 4 張牌點組合都計唔到 24 點', [[`${stats.g24.streak} 局`, '目前連贏'], [`${stats.g24.wins} 局`, '總過關數']], g24New);
   } else {
-    stats.g24Streak = 0; saveStats(); document.getElementById('g24-streak').textContent = '0';
+    recordResult('g24', false);
+    document.getElementById('g24-streak').textContent = '0';
     showToast(`睇漏眼啦！其實有解：${g24Solution.slice(1, -1)} = 24`);
     playTone(200, 0.2, 'sawtooth');
   }
 }
 function g24Render() {
-  document.getElementById('g24-streak').textContent = stats.g24Streak;
-  const curr = g24History[g24History.length - 1];
-  const preview = document.getElementById('g24-preview');
+  document.getElementById('g24-streak').textContent = stats.g24.streak;
+  const curr = g24History[g24History.length - 1], preview = document.getElementById('g24-preview');
   if (g24SelIdx === null) preview.textContent = '撳第一張牌開始計';
-  else {
-    const opStr = g24SelOp ? { '+': '+', '-': '−', '*': '×', '/': '÷' }[g24SelOp] : '[直接撳加減乘除]';
-    preview.textContent = `已揀：${curr[g24SelIdx].f.str()}  ${opStr}  ${g24SelOp ? '[請揀第二張牌]' : ''}`;
-  }
+  else preview.textContent = `已揀：${curr[g24SelIdx].f.str()}  ${g24SelOp ? { '+': '+', '-': '−', '*': '×', '/': '÷' }[g24SelOp] : '[直接撳加減乘除]'}  ${g24SelOp ? '[請揀第二張牌]' : ''}`;
   document.querySelectorAll('.op-btn').forEach(b => b.classList.toggle('active', b.dataset.op === g24SelOp));
-  document.getElementById('g24-cards').innerHTML = curr.map((c, idx) => `
-    <div class="poker-card ${c.red ? 'red' : ''} ${c.merged ? 'merged' : ''} ${g24SelIdx === idx ? 'selected' : ''}" onclick="g24SelectCard(${idx})">
-      ${!c.merged ? `<div class="card-corner">${c.label}<br>${c.suit}</div>` : ''}
-      <div class="card-main-val">${c.f.str()}</div>
-      <div class="card-sub-val">${c.merged ? c.expr : `點數 ${c.f.n}`}</div>
-    </div>
-  `).join('');
+  document.getElementById('g24-cards').innerHTML = curr.map((c, idx) => `<div class="poker-card ${c.red ? 'red' : ''} ${c.merged ? 'merged' : ''} ${g24SelIdx === idx ? 'selected' : ''}" onclick="g24SelectCard(${idx})">${!c.merged ? `<div class="card-corner">${c.label}<br>${c.suit}</div>` : ''}<div class="card-main-val">${c.f.str()}</div><div class="card-sub-val">${c.merged ? c.expr : `點數 ${c.f.n}`}</div></div>`).join('');
 }
 
 /* ==================== 6. MINESWEEPER (踩地雷) ==================== */
@@ -2606,8 +2390,7 @@ let mineSize = 8, mineTotal = 10, mineGrid = [], mineFirstClick = true, mineOver
 
 function mineNew() {
   const [sz, cnt] = document.getElementById('mine-diff').value.split(',').map(Number);
-  mineSize = sz; mineTotal = cnt;
-  mineFirstClick = true; mineOver = false;
+  mineSize = sz; mineTotal = cnt; mineFirstClick = true; mineOver = false;
   mineGrid = Array.from({ length: sz }, () => Array.from({ length: sz }, () => ({ mine: false, open: false, flag: false, count: 0 })));
   mineRender();
 }
@@ -2620,25 +2403,18 @@ function mineToggleMode() {
 function minePlaceMines(safeR, safeC) {
   let placed = 0;
   while (placed < mineTotal) {
-    const r = Math.floor(Math.random() * mineSize);
-    const c = Math.floor(Math.random() * mineSize);
-    if (!mineGrid[r][c].mine && (Math.abs(r - safeR) > 1 || Math.abs(c - safeC) > 1)) {
-      mineGrid[r][c].mine = true; placed++;
-    }
+    const r = Math.floor(Math.random() * mineSize), c = Math.floor(Math.random() * mineSize);
+    if (!mineGrid[r][c].mine && (Math.abs(r - safeR) > 1 || Math.abs(c - safeC) > 1)) { mineGrid[r][c].mine = true; placed++; }
   }
   for (let r = 0; r < mineSize; r++) for (let c = 0; c < mineSize; c++) {
     let cnt = 0;
-    for (let dr = -1; dr <= 1; dr++) for (let dc = -1; dc <= 1; dc++) {
-      const nr = r + dr, nc = c + dc;
-      if (nr >= 0 && nr < mineSize && nc >= 0 && nc < mineSize && mineGrid[nr][nc].mine) cnt++;
-    }
+    for (let dr = -1; dr <= 1; dr++) for (let dc = -1; dc <= 1; dc++) { const nr = r + dr, nc = c + dc; if (nr >= 0 && nr < mineSize && nc >= 0 && nc < mineSize && mineGrid[nr][nc].mine) cnt++; }
     mineGrid[r][c].count = cnt;
   }
 }
 function mineToggleFlag(r, c) {
   if (mineOver || mineGrid[r][c].open) return;
-  mineGrid[r][c].flag = !mineGrid[r][c].flag;
-  playTone(460, 0.04); mineRender();
+  mineGrid[r][c].flag = !mineGrid[r][c].flag; playTone(460, 0.04); mineRender();
 }
 function mineOpen(r, c) {
   if (mineOver) return;
@@ -2648,15 +2424,9 @@ function mineOpen(r, c) {
   if (mineFirstClick) { mineFirstClick = false; minePlaceMines(r, c); }
   if (cell.open && cell.count > 0) {
     let flags = 0;
-    for (let dr = -1; dr <= 1; dr++) for (let dc = -1; dc <= 1; dc++) {
-      const nr = r + dr, nc = c + dc;
-      if (nr >= 0 && nr < mineSize && nc >= 0 && nc < mineSize && mineGrid[nr][nc].flag) flags++;
-    }
+    for (let dr = -1; dr <= 1; dr++) for (let dc = -1; dc <= 1; dc++) { const nr = r + dr, nc = c + dc; if (nr >= 0 && nr < mineSize && nc >= 0 && nc < mineSize && mineGrid[nr][nc].flag) flags++; }
     if (flags === cell.count) {
-      for (let dr = -1; dr <= 1; dr++) for (let dc = -1; dc <= 1; dc++) {
-        const nr = r + dr, nc = c + dc;
-        if (nr >= 0 && nr < mineSize && nc >= 0 && nc < mineSize && !mineGrid[nr][nc].open && !mineGrid[nr][nc].flag) mineRevealFlood(nr, nc);
-      }
+      for (let dr = -1; dr <= 1; dr++) for (let dc = -1; dc <= 1; dc++) { const nr = r + dr, nc = c + dc; if (nr >= 0 && nr < mineSize && nc >= 0 && nc < mineSize && !mineGrid[nr][nc].open && !mineGrid[nr][nc].flag) mineRevealFlood(nr, nc); }
       mineRender(); mineCheckWin();
     }
     return;
@@ -2671,36 +2441,31 @@ function mineRevealFlood(r, c) {
   if (cell.mine) {
     mineOver = true; cell.boom = true;
     mineGrid.forEach(row => row.forEach(x => { if (x.mine) x.open = true; }));
+    recordResult('gmine', false);
     playTone(180, 0.25, 'sawtooth'); showToast('💥 踩中地雷啦！撳「重開」再挑戰'); return;
   }
   playTone(580, 0.03);
-  if (cell.count === 0) {
-    for (let dr = -1; dr <= 1; dr++) for (let dc = -1; dc <= 1; dc++) if (dr !== 0 || dc !== 0) mineRevealFlood(r + dr, c + dc);
-  }
+  if (cell.count === 0) for (let dr = -1; dr <= 1; dr++) for (let dc = -1; dc <= 1; dc++) if (dr !== 0 || dc !== 0) mineRevealFlood(r + dr, c + dc);
 }
 function mineCheckWin() {
   if (mineOver) return;
   let unopenSafe = 0;
   mineGrid.forEach(row => row.forEach(c => { if (!c.mine && !c.open) unopenSafe++; }));
   if (unopenSafe === 0) {
-    mineOver = true; stats.gmineWins++; saveStats();
-    showVictory('💣', '掃雷任務完成！', '成功避開所有地雷！', [[`${mineTotal} 粒`, '成功拆彈'], [`${stats.gmineWins} 局`, '掃雷過關數']], mineNew);
+    mineOver = true;
+    recordResult('gmine', true, { medMine: mineSize === 10 });
+    showVictory('💣', '掃雷任務完成！', '成功避開所有地雷！', [[`${mineTotal} 粒`, '成功拆彈'], [`${stats.gmine.wins} 局`, '掃雷過關數']], mineNew);
   }
 }
 function mineRender() {
   let flags = 0; mineGrid.forEach(row => row.forEach(c => { if (c.flag) flags++; }));
   document.getElementById('mine-left').textContent = mineTotal - flags;
-  const gridEl = document.getElementById('mine-grid');
-  gridEl.style.gridTemplateColumns = `repeat(${mineSize}, 1fr)`;
+  const gridEl = document.getElementById('mine-grid'); gridEl.style.gridTemplateColumns = `repeat(${mineSize}, 1fr)`;
   let html = '';
   for (let r = 0; r < mineSize; r++) for (let c = 0; c < mineSize; c++) {
-    const cell = mineGrid[r][c];
-    let cls = 'mine-cell', txt = '';
-    if (cell.open) {
-      cls += cell.boom ? ' boom' : ' open';
-      if (cell.mine) txt = '💣';
-      else if (cell.count > 0) { txt = cell.count; cls += ` m-c${Math.min(cell.count, 5)}`; }
-    } else if (cell.flag) txt = '🚩';
+    const cell = mineGrid[r][c]; let cls = 'mine-cell', txt = '';
+    if (cell.open) { cls += cell.boom ? ' boom' : ' open'; if (cell.mine) txt = '💣'; else if (cell.count > 0) { txt = cell.count; cls += ` m-c${Math.min(cell.count, 5)}`; } }
+    else if (cell.flag) txt = '🚩';
     html += `<div class="${cls}" onclick="mineOpen(${r},${c})" ontouchstart="minePressTimer=setTimeout(()=>mineToggleFlag(${r},${c}),320)" ontouchend="clearTimeout(minePressTimer)" ontouchmove="clearTimeout(minePressTimer)">${txt}</div>`;
   }
   gridEl.innerHTML = html;
@@ -2718,9 +2483,7 @@ function gmmToggleNoteMode() {
   const btn = document.getElementById('gmm-note-toggle');
   btn.textContent = gmmNoteMode ? '✏️ 記號筆：開' : '✏️ 記號筆：關';
   btn.style.borderColor = gmmNoteMode ? 'var(--accent-cyan)' : 'var(--border-color)';
-  document.getElementById('gmm-note-label').textContent = gmmNoteMode
-    ? '撳數字輪流標記：正常 → 排除✕ → 懷疑? → 鎖定✓'
-    : '撳數字輸入（右邊淨係話你知幾多粒綠/黃/紅）';
+  document.getElementById('gmm-note-label').textContent = gmmNoteMode ? '撳數字輪流標記：正常 → 排除✕ → 懷疑? → 鎖定✓' : '撳數字輸入（右邊淨係話你知幾多粒綠/黃/紅）';
 }
 function gmmPressKey(d) {
   if (gmmOver) return;
@@ -2731,10 +2494,7 @@ function gmmPressKey(d) {
   }
   if (gmmCurrent.length < 4) { gmmCurrent.push(d); playTone(540, 0.04); gmmRenderBoard(); }
 }
-function gmmBackspace() {
-  if (gmmOver || gmmCurrent.length === 0) return;
-  gmmCurrent.pop(); playTone(380, 0.04); gmmRenderBoard();
-}
+function gmmBackspace() { if (gmmOver || gmmCurrent.length === 0) return; gmmCurrent.pop(); playTone(380, 0.04); gmmRenderBoard(); }
 function gmmSubmit() {
   if (gmmOver) return;
   if (gmmCurrent.length < 4) return showToast('要入滿 4 個數字先得喎');
@@ -2749,10 +2509,12 @@ function gmmSubmit() {
   gmmCurrent = []; playTone(620, 0.06); gmmRender();
   const b = document.getElementById('gmm-board'); b.scrollTop = b.scrollHeight;
   if (res.every(c => c === 'green')) {
-    gmmOver = true; stats.gmmWins++; saveStats();
-    showVictory('🔐', '密碼破解成功！', `正確密碼係：${gmmSecret.join('')}`, [[`${gmmGuesses.length} 次`, '今鋪用咗'], [`${stats.gmmWins} 次`, '累計破譯']], gmmNew);
+    gmmOver = true;
+    recordResult('gmm', true, { steps: gmmGuesses.length });
+    showVictory('🔐', '密碼破解成功！', `正確密碼係：${gmmSecret.join('')}`, [[`${gmmGuesses.length} 次`, '今鋪用咗'], [`${stats.gmm.wins} 次`, '累計破譯']], gmmNew);
   } else if (gmmGuesses.length >= gmmMax) {
-    gmmOver = true; showToast(`用晒機會啦！正確密碼係 ${gmmSecret.join('')}`); playTone(200, 0.25, 'sawtooth');
+    gmmOver = true; recordResult('gmm', false);
+    showToast(`用晒機會啦！正確密碼係 ${gmmSecret.join('')}`); playTone(200, 0.25, 'sawtooth');
   }
 }
 function gmmRenderBoard() {
@@ -2768,10 +2530,7 @@ function gmmRenderBoard() {
       }
       html += `<div class="mm-pegs">` + g.pegs.map(p => `<div class="mm-peg ${p}"></div>`).join('') + `</div>`;
     } else if (r === gmmGuesses.length && !gmmOver) {
-      for (let c = 0; c < 4; c++) {
-        const val = gmmCurrent[c] !== undefined ? gmmCurrent[c] : '';
-        html += `<div class="mm-cell ${val !== '' ? 'active-input' : ''}">${val}</div>`;
-      }
+      for (let c = 0; c < 4; c++) { const val = gmmCurrent[c] !== undefined ? gmmCurrent[c] : ''; html += `<div class="mm-cell ${val !== '' ? 'active-input' : ''}">${val}</div>`; }
       html += `<div class="mm-pegs"><div class="mm-peg"></div><div class="mm-peg"></div><div class="mm-peg"></div><div class="mm-peg"></div></div>`;
     } else {
       for (let c = 0; c < 4; c++) html += `<div class="mm-cell"></div>`;
@@ -2795,7 +2554,7 @@ function gmmRenderKeypad() {
 function gmmRender() { gmmRenderBoard(); gmmRenderKeypad(); }
 
 /* ==================== 8. 6x6 SUDOKU ENGINE ==================== */
-let gsdkSol = [], gsdkBoard = [], gsdkGiven = [], gsdkNotes = [], gsdkSel = null, gsdkNoteMode = false, gsdkCheckConflict = true;
+let gsdkSol = [], gsdkBoard = [], gsdkGiven = [], gsdkNotes = [], gsdkSel = null, gsdkNoteMode = false, gsdkCheckConflict = true, gsdkCounted = false;
 function gsdkGenerate() {
   const base = [[1,2,3,4,5,6],[4,5,6,1,2,3],[2,3,1,5,6,4],[5,6,4,2,3,1],[3,1,2,6,4,5],[6,4,5,3,1,2]];
   const map = [1,2,3,4,5,6].sort(() => Math.random() - 0.5);
@@ -2811,14 +2570,13 @@ function gsdkGenerate() {
 function gsdkNew() {
   gsdkSol = gsdkGenerate();
   const blanks = document.getElementById('gsdk-diff').value === 'easy' ? 16 : 21;
-  gsdkBoard = gsdkSol.map(r => [...r]);
-  gsdkGiven = Array.from({ length: 6 }, () => Array(6).fill(true));
+  gsdkBoard = gsdkSol.map(r => [...r]); gsdkGiven = Array.from({ length: 6 }, () => Array(6).fill(true));
   gsdkNotes = Array.from({ length: 6 }, () => Array.from({ length: 6 }, () => new Set()));
   const coords = [];
   for (let r = 0; r < 6; r++) for (let c = 0; c < 6; c++) coords.push([r, c]);
   coords.sort(() => Math.random() - 0.5);
   for (let i = 0; i < blanks; i++) { const [r, c] = coords[i]; gsdkBoard[r][c] = 0; gsdkGiven[r][c] = false; }
-  gsdkSel = null; gsdkRender();
+  gsdkSel = null; gsdkCounted = false; gsdkRender();
 }
 function gsdkToggleNote() {
   gsdkNoteMode = !gsdkNoteMode;
@@ -2835,6 +2593,7 @@ function gsdkInput(num) {
   if (!gsdkSel) return showToast('請先撳一格空白位');
   const [r, c] = gsdkSel;
   if (gsdkGiven[r][c]) return showToast('題目原本嘅數字唔改得㗎');
+  if (!gsdkCounted) { gsdkCounted = true; stats.gsdk.played++; saveStats(); }
   if (gsdkNoteMode) {
     gsdkBoard[r][c] = 0;
     if (gsdkNotes[r][c].has(num)) gsdkNotes[r][c].delete(num); else gsdkNotes[r][c].add(num);
@@ -2846,12 +2605,12 @@ function gsdkInput(num) {
   }
   gsdkRender();
   let full = true, valid = true;
-  for (let i = 0; i < 6; i++) for (let j = 0; j < 6; j++) {
-    if (gsdkBoard[i][j] === 0) full = false; else if (gsdkHasConflict(i, j)) valid = false;
-  }
+  for (let i = 0; i < 6; i++) for (let j = 0; j < 6; j++) { if (gsdkBoard[i][j] === 0) full = false; else if (gsdkHasConflict(i, j)) valid = false; }
   if (full && valid) {
-    stats.gsdkWins++; saveStats();
-    showVictory('🔢', '6×6 數獨搞掂！', '頭腦清晰，全部數字填啱晒！', [[`${stats.gsdkWins} 局`, '數獨過關數'], [document.getElementById('gsdk-diff').value === 'easy' ? '輕鬆版' : '燒腦版', '今局難度']], gsdkNew);
+    stats.gsdk.played--;
+    const isHard = document.getElementById('gsdk-diff').value === 'hard';
+    recordResult('gsdk', true, { hardSdk: isHard });
+    showVictory('🔢', '6×6 數獨搞掂！', '頭腦清晰，全部數字填啱晒！', [[`${stats.gsdk.wins} 局`, '數獨過關數'], [isHard ? '燒腦版' : '輕鬆版', '今局難度']], gsdkNew);
   }
 }
 function gsdkErase() {
@@ -2862,10 +2621,7 @@ function gsdkErase() {
 }
 function gsdkHasConflict(r, c) {
   const v = gsdkBoard[r][c]; if (!v) return false;
-  for (let i = 0; i < 6; i++) {
-    if (i !== c && gsdkBoard[r][i] === v) return true;
-    if (i !== r && gsdkBoard[i][c] === v) return true;
-  }
+  for (let i = 0; i < 6; i++) { if (i !== c && gsdkBoard[r][i] === v) return true; if (i !== r && gsdkBoard[i][c] === v) return true; }
   const br = Math.floor(r / 2) * 2, bc = Math.floor(c / 3) * 3;
   for (let i = br; i < br + 2; i++) for (let j = bc; j < bc + 3; j++) if ((i !== r || j !== c) && gsdkBoard[i][j] === v) return true;
   return false;
@@ -2880,11 +2636,7 @@ function gsdkRender() {
     const isSame = selVal > 0 && v === selVal && !isSel;
     const isConf = gsdkCheckConflict && !gsdkGiven[r][c] && gsdkHasConflict(r, c);
     let cls = 'sdk-cell';
-    if (gsdkGiven[r][c]) cls += ' given';
-    if (isPeer) cls += ' peer';
-    if (isSame) cls += ' same-num';
-    if (isSel) cls += ' selected';
-    if (isConf) cls += ' conflict';
+    if (gsdkGiven[r][c]) cls += ' given'; if (isPeer) cls += ' peer'; if (isSame) cls += ' same-num'; if (isSel) cls += ' selected'; if (isConf) cls += ' conflict';
     let inner = v > 0 ? v : (gsdkNotes[r][c].size > 0 ? '<div class="sdk-notes">' + [1,2,3,4,5,6].map(n => `<span>${gsdkNotes[r][c].has(n) ? n : ''}</span>`).join('') + '</div>' : '');
     html += `<div class="${cls}" onclick="gsdkSel=[${r},${c}];playTone(440,0.03);gsdkRender();">${inner}</div>`;
   }
@@ -2928,9 +2680,8 @@ function gpzClickTile(idx) {
   }
   gpzMoves++; document.getElementById('gpz-moves').textContent = gpzMoves; playTone(540, 0.04); gpzRender();
   for (let i = 0; i < 15; i++) if (gpzTiles[i] !== i + 1) return;
-  gpzWon = true; clearInterval(gpzTimer); stats.gpzWins++;
-  if (!stats.gpzBest || gpzMoves < stats.gpzBest) stats.gpzBest = gpzMoves;
-  saveStats();
+  gpzWon = true; clearInterval(gpzTimer);
+  recordResult('gpz', true, { moves: gpzMoves, sec: gpzSec });
   showVictory('🧩', '華容道還原晒！', '手速同空間感都好勁！', [[`${gpzMoves} 步`, '今鋪步數'], [`${gpzSec} 秒`, '用咗時間']], gpzNew);
 }
 function gpzSwipe(dir) {
@@ -3058,9 +2809,10 @@ function ggbAiMove() {
 }
 function ggbFinish(w) {
   ggbOver = true;
-  if (w === 1) {
-    stats.ggbWins++; saveStats();
-    showVictory('⭕', '贏咗電腦 AI！', '大食細戰術用得相當漂亮！', [[`${stats.ggbWins} 場`, '吞噬棋勝場'], [document.getElementById('ggb-ai').value === 'hard' ? '高手 AI' : '普通 AI', '對手級別']], ggbNew);
+  const youWon = w === 1;
+  recordResult('ggb', youWon);
+  if (youWon) {
+    showVictory('⭕', '贏咗電腦 AI！', '大食細戰術用得相當漂亮！', [[`${stats.ggb.wins} 場`, '吞噬棋勝場'], [`${stats.ggb.streak} 連勝`, '目前連勝']], ggbNew);
   } else {
     document.getElementById('ggb-turn').textContent = 'AI 贏咗！'; showToast('AI 連成一線啦！撳「重玩」再砌過'); playTone(220, 0.25, 'sawtooth');
   }
@@ -3081,7 +2833,6 @@ function ggbRender() {
 /* ==================== INITIALIZATION & SERVICE WORKER ==================== */
 applyTheme();
 document.getElementById('soundBtn').textContent = soundOn ? '🔊' : '🔇';
-updateHubBadges();
 big2New();
 htNewMatch();
 solNew();
