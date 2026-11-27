@@ -2622,3 +2622,32 @@ gltNew();
 </script>
 </body>
 </html>
+
+// 1. 註冊 Service Worker
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', () => {
+    navigator.serviceWorker.register('./sw.js').catch(() => {});
+  });
+}
+
+// 2. 綁定喺「🔄 檢查更新」按鈕嘅強制刷新函式
+async function forceUpdateApp() {
+  if (!navigator.onLine) {
+    showToast('目前無網絡，正使用本機離線版本');
+    return;
+  }
+  showToast('正在檢查並更新至最新版本...');
+  try {
+    if ('caches' in window) {
+      const keys = await caches.keys();
+      await Promise.all(keys.map((k) => caches.delete(k)));
+    }
+    if ('serviceWorker' in navigator) {
+      const regs = await navigator.serviceWorker.getRegistrations();
+      for (const reg of regs) await reg.update();
+    }
+    setTimeout(() => location.reload(true), 400);
+  } catch (e) {
+    location.reload();
+  }
+}
