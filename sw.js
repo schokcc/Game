@@ -1,7 +1,6 @@
 const CACHE_NAME = 'neon-arcade-v1';
 const ASSETS = ['./', './index.html'];
 
-// 安裝時強制快取所有檔案
 self.addEventListener('install', (e) => {
   self.skipWaiting();
   e.waitUntil(
@@ -9,7 +8,6 @@ self.addEventListener('install', (e) => {
   );
 });
 
-// 啟動時自動清理舊版本快取
 self.addEventListener('activate', (e) => {
   e.waitUntil(
     caches.keys().then((keys) =>
@@ -18,7 +16,6 @@ self.addEventListener('activate', (e) => {
   );
 });
 
-// 攔截請求：快取優先（無網照開），無快取先上網拎
 self.addEventListener('fetch', (e) => {
   e.respondWith(
     caches.match(e.request).then((cached) => cached || fetch(e.request))
