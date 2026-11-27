@@ -1,2941 +1,2499 @@
 <!DOCTYPE html>
-<html lang="zh-Hant-HK">
+<html lang="zh-Hant" data-theme="dark">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
-  <meta name="apple-mobile-web-app-capable" content="yes" />
-  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-  <meta name="apple-mobile-web-app-title" content="腦力霓虹館" />
-  <meta name="theme-color" content="#090d16" />
-  <title>腦力霓虹館 · 6合1單機益智合集</title>
-  <link id="apple-touch-icon" rel="apple-touch-icon" sizes="180x180" href="" />
-  <link id="favicon" rel="icon" type="image/png" href="" />
-  <link id="web-manifest" rel="manifest" href="" />
-
-  <style>
-    :root {
-      --bg-base: #070a12;
-      --bg-elevated: rgba(18, 25, 42, 0.78);
-      --bg-card: rgba(24, 33, 56, 0.85);
-      --border-glass: rgba(255, 255, 255, 0.1);
-      --border-glow: rgba(56, 189, 248, 0.35);
-      --text-main: #f8fafc;
-      --text-muted: #94a3b8;
-      --cyan: #38bdf8;
-      --cyan-glow: rgba(56, 189, 248, 0.35);
-      --emerald: #10b981;
-      --emerald-glow: rgba(16, 185, 129, 0.35);
-      --amber: #f59e0b;
-      --amber-glow: rgba(245, 158, 11, 0.35);
-      --rose: #f43f5e;
-      --rose-glow: rgba(244, 63, 94, 0.35);
-      --purple: #a855f7;
-      --safe-top: env(safe-area-inset-top, 0px);
-      --safe-bottom: env(safe-area-inset-bottom, 0px);
-      --font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Text", "PingFang HK", "Noto Sans TC", "Helvetica Neue", sans-serif;
-      --font-mono: "SF Mono", ui-monospace, Menlo, Monaco, Consolas, monospace;
-    }
-
-    * {
-      box-sizing: border-box;
-      -webkit-tap-highlight-color: transparent;
-      user-select: none;
-      -webkit-user-select: none;
-    }
-
-    html, body {
-      margin: 0;
-      padding: 0;
-      width: 100%;
-      height: 100%;
-      background-color: var(--bg-base);
-      background-image:
-        radial-gradient(circle at 15% 10%, rgba(56, 189, 248, 0.14), transparent 40%),
-        radial-gradient(circle at 85% 20%, rgba(168, 85, 247, 0.13), transparent 42%),
-        radial-gradient(circle at 50% 95%, rgba(16, 185, 129, 0.1), transparent 45%);
-      color: var(--text-main);
-      font-family: var(--font-sans);
-      overflow-x: hidden;
-      overscroll-behavior-y: none;
-    }
-
-    #app {
-      display: flex;
-      flex-direction: column;
-      min-height: 100dvh;
-      max-width: 500px;
-      margin: 0 auto;
-      padding-top: calc(var(--safe-top) + 8px);
-      padding-bottom: calc(var(--safe-bottom) + 12px);
-    }
-
-    /* Header */
-    .app-header {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding: 4px 16px 8px;
-    }
-
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-    }
-
-    .brand-icon {
-      width: 38px;
-      height: 38px;
-      border-radius: 10px;
-      box-shadow: 0 4px 14px rgba(56, 189, 248, 0.35);
-      flex-shrink: 0;
-    }
-
-    .brand-text h1 {
-      margin: 0;
-      font-size: 17px;
-      font-weight: 800;
-      letter-spacing: 0.5px;
-      background: linear-gradient(135deg, #ffffff 20%, #7dd3fc 60%, #c084fc 100%);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-    }
-
-    .brand-text p {
-      margin: 0;
-      font-size: 11px;
-      color: var(--text-muted);
-    }
-
-    .header-actions {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
-
-    .icon-btn {
-      width: 40px;
-      height: 40px;
-      border-radius: 12px;
-      border: 1px solid var(--border-glass);
-      background: var(--bg-elevated);
-      color: var(--text-main);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      cursor: pointer;
-      backdrop-filter: blur(12px);
-      transition: transform 0.12s ease, border-color 0.2s ease, background 0.2s ease;
-    }
-
-    .icon-btn:active {
-      transform: scale(0.92);
-    }
-
-    .icon-btn.active {
-      border-color: var(--cyan);
-      color: var(--cyan);
-      box-shadow: 0 0 12px var(--cyan-glow);
-    }
-
-    /* Horizontal Game Nav */
-    .nav-strip {
-      display: flex;
-      gap: 8px;
-      padding: 4px 16px 10px;
-      overflow-x: auto;
-      scrollbar-width: none;
-      -ms-overflow-style: none;
-    }
-
-    .nav-strip::-webkit-scrollbar {
-      display: none;
-    }
-
-    .nav-pill {
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      padding: 9px 14px;
-      border-radius: 14px;
-      border: 1px solid var(--border-glass);
-      background: var(--bg-elevated);
-      color: var(--text-muted);
-      font-size: 13px;
-      font-weight: 600;
-      white-space: nowrap;
-      cursor: pointer;
-      transition: all 0.2s ease;
-      flex-shrink: 0;
-      min-height: 42px;
-    }
-
-    .nav-pill svg {
-      width: 16px;
-      height: 16px;
-      flex-shrink: 0;
-    }
-
-    .nav-pill.active {
-      background: linear-gradient(135deg, rgba(56, 189, 248, 0.22), rgba(168, 85, 247, 0.22));
-      border-color: var(--cyan);
-      color: #ffffff;
-      box-shadow: 0 4px 15px rgba(56, 189, 248, 0.22);
-    }
-
-    /* Main Stage */
-    .stage {
-      flex: 1;
-      display: flex;
-      flex-direction: column;
-      padding: 0 16px;
-    }
-
-    .game-view {
-      display: none;
-      flex-direction: column;
-      flex: 1;
-      animation: fadeIn 0.22s ease;
-    }
-
-    .game-view.active {
-      display: flex;
-    }
-
-    @keyframes fadeIn {
-      from { opacity: 0; transform: translateY(4px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
-
-    /* Top Status Bar inside each game */
-    .status-bar {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      background: var(--bg-elevated);
-      border: 1px solid var(--border-glass);
-      border-radius: 16px;
-      padding: 10px 14px;
-      margin-bottom: 12px;
-      backdrop-filter: blur(12px);
-    }
-
-    .stat-group {
-      display: flex;
-      align-items: center;
-      gap: 14px;
-    }
-
-    .stat-item {
-      display: flex;
-      flex-direction: column;
-    }
-
-    .stat-label {
-      font-size: 10px;
-      color: var(--text-muted);
-      text-transform: uppercase;
-      letter-spacing: 0.5px;
-    }
-
-    .stat-val {
-      font-size: 16px;
-      font-weight: 800;
-      font-family: var(--font-mono);
-      color: #fff;
-    }
-
-    .pill-select {
-      display: flex;
-      background: rgba(9, 13, 22, 0.7);
-      border-radius: 10px;
-      padding: 3px;
-      border: 1px solid var(--border-glass);
-    }
-
-    .pill-opt {
-      padding: 5px 10px;
-      font-size: 12px;
-      font-weight: 600;
-      border-radius: 8px;
-      border: none;
-      background: transparent;
-      color: var(--text-muted);
-      cursor: pointer;
-      min-height: 30px;
-    }
-
-    .pill-opt.active {
-      background: var(--cyan);
-      color: #070a12;
-    }
-
-    /* Common Buttons */
-    .btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 6px;
-      min-height: 44px;
-      padding: 10px 14px;
-      border-radius: 14px;
-      border: 1px solid var(--border-glass);
-      background: var(--bg-card);
-      color: var(--text-main);
-      font-size: 14px;
-      font-weight: 700;
-      cursor: pointer;
-      transition: transform 0.1s ease, background 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease;
-    }
-
-    .btn:active {
-      transform: scale(0.95);
-    }
-
-    .btn:disabled {
-      opacity: 0.4;
-      pointer-events: none;
-    }
-
-    .btn-primary {
-      background: linear-gradient(135deg, #0ea5e9, #6366f1);
-      border-color: rgba(255, 255, 255, 0.25);
-      color: #fff;
-      box-shadow: 0 4px 16px rgba(14, 165, 233, 0.35);
-    }
-
-    .btn-danger {
-      background: linear-gradient(135deg, rgba(244, 63, 94, 0.22), rgba(225, 29, 72, 0.35));
-      border-color: rgba(244, 63, 94, 0.55);
-      color: #fda4af;
-    }
-
-    .btn-success {
-      background: linear-gradient(135deg, #10b981, #059669);
-      border-color: rgba(255, 255, 255, 0.25);
-      color: #fff;
-      box-shadow: 0 4px 16px var(--emerald-glow);
-    }
-
-    .btn-amber {
-      background: rgba(245, 158, 11, 0.18);
-      border-color: rgba(245, 158, 11, 0.5);
-      color: #fcd34d;
-    }
-
-    /* Toast / Banner Message */
-    .banner {
-      min-height: 42px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      text-align: center;
-      padding: 8px 14px;
-      border-radius: 12px;
-      font-size: 13px;
-      font-weight: 600;
-      margin-bottom: 12px;
-      background: rgba(255, 255, 255, 0.05);
-      border: 1px solid var(--border-glass);
-      color: var(--text-muted);
-      transition: all 0.2s ease;
-      line-height: 1.4;
-    }
-
-    .banner.win {
-      background: rgba(16, 185, 129, 0.18);
-      border-color: var(--emerald);
-      color: #6ee7b7;
-      box-shadow: 0 0 20px rgba(16, 185, 129, 0.2);
-    }
-
-    .banner.warn {
-      background: rgba(245, 158, 11, 0.18);
-      border-color: var(--amber);
-      color: #fcd34d;
-    }
-
-    .banner.lose {
-      background: rgba(244, 63, 94, 0.18);
-      border-color: var(--rose);
-      color: #fda4af;
-    }
-
-    /* ==================== GAME 1: 24 POINT POKER ==================== */
-    .poker-grid {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 12px;
-      margin-bottom: 14px;
-    }
-
-    .poker-card {
-      position: relative;
-      height: 122px;
-      border-radius: 18px;
-      background: linear-gradient(155deg, #1e293b 0%, #0f172a 100%);
-      border: 2px solid rgba(255, 255, 255, 0.14);
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      cursor: pointer;
-      transition: transform 0.16s cubic-bezier(0.34, 1.56, 0.64, 1), border-color 0.15s ease, box-shadow 0.15s ease;
-      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.4);
-    }
-
-    .poker-card.used {
-      opacity: 0;
-      pointer-events: none;
-      transform: scale(0.7);
-    }
-
-    .poker-card.selected {
-      border-color: var(--cyan);
-      transform: translateY(-4px) scale(1.03);
-      box-shadow: 0 10px 25px var(--cyan-glow);
-      background: linear-gradient(155deg, #172554 0%, #0f172a 100%);
-    }
-
-    .poker-card.merged {
-      border-color: rgba(168, 85, 247, 0.6);
-      background: linear-gradient(155deg, #2e1065 0%, #0f172a 100%);
-    }
-
-    .poker-card.merged.selected {
-      border-color: var(--cyan);
-    }
-
-    .poker-card.goal-24 {
-      border-color: var(--emerald);
-      box-shadow: 0 0 28px var(--emerald-glow);
-      background: linear-gradient(155deg, #064e3b 0%, #0f172a 100%);
-    }
-
-    .card-corner {
-      position: absolute;
-      top: 10px;
-      left: 12px;
-      font-size: 14px;
-      font-weight: 800;
-      line-height: 1.1;
-      text-align: center;
-    }
-
-    .card-corner-br {
-      position: absolute;
-      bottom: 10px;
-      right: 12px;
-      font-size: 14px;
-      font-weight: 800;
-      line-height: 1.1;
-      transform: rotate(180deg);
-    }
-
-    .suit-red { color: #fb7185; }
-    .suit-black { color: #e2e8f0; }
-
-    .card-center-val {
-      font-size: 36px;
-      font-weight: 900;
-      font-family: var(--font-mono);
-      letter-spacing: -1px;
-    }
-
-    .card-sub-badge {
-      position: absolute;
-      bottom: 8px;
-      font-size: 11px;
-      color: #c4b5fd;
-      background: rgba(168, 85, 247, 0.2);
-      padding: 2px 8px;
-      border-radius: 6px;
-      max-width: 85%;
-      overflow: hidden;
-      text-overflow: ellipsis;
-      white-space: nowrap;
-    }
-
-    .op-row {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 10px;
-      margin-bottom: 12px;
-    }
-
-    .op-btn {
-      height: 54px;
-      border-radius: 16px;
-      border: 1px solid var(--border-glass);
-      background: var(--bg-card);
-      color: #fff;
-      font-size: 26px;
-      font-weight: 700;
-      cursor: pointer;
-      transition: all 0.15s ease;
-    }
-
-    .op-btn.active {
-      background: var(--cyan);
-      color: #070a12;
-      border-color: #fff;
-      box-shadow: 0 0 18px var(--cyan-glow);
-      transform: scale(1.04);
-    }
-
-    .action-grid-24 {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 10px;
-      margin-bottom: 10px;
-    }
-
-    .action-grid-24-sub {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 8px;
-    }
-
-    /* ==================== GAME 2: 4-DIGIT MASTERMIND ==================== */
-    .mm-board {
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-      margin-bottom: 10px;
-      max-height: 340px;
-      overflow-y: auto;
-      padding-right: 2px;
-    }
-
-    .mm-row {
-      display: grid;
-      grid-template-columns: 24px repeat(4, 1fr) 52px;
-      align-items: center;
-      gap: 8px;
-    }
-
-    .mm-idx {
-      font-size: 11px;
-      font-family: var(--font-mono);
-      color: var(--text-muted);
-      text-align: center;
-    }
-
-    .mm-tile {
-      height: 40px;
-      border-radius: 11px;
-      border: 1.5px solid rgba(255, 255, 255, 0.12);
-      background: rgba(15, 23, 42, 0.75);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 20px;
-      font-weight: 800;
-      font-family: var(--font-mono);
-      transition: transform 0.25s ease, background 0.25s ease, border-color 0.25s ease;
-    }
-
-    .mm-tile.active-row {
-      border-color: rgba(56, 189, 248, 0.45);
-      background: rgba(30, 41, 59, 0.85);
-    }
-
-    .mm-tile.filled {
-      border-color: var(--cyan);
-      transform: scale(1.03);
-    }
-
-    .mm-tile.green {
-      background: linear-gradient(135deg, #10b981, #059669);
-      border-color: #6ee7b7;
-      color: #fff;
-      box-shadow: 0 0 12px rgba(16, 185, 129, 0.4);
-    }
-
-    .mm-tile.yellow {
-      background: linear-gradient(135deg, #f59e0b, #d97706);
-      border-color: #fde68a;
-      color: #fff;
-      box-shadow: 0 0 12px rgba(245, 158, 11, 0.35);
-    }
-
-    .mm-tile.red {
-      background: linear-gradient(135deg, #e11d48, #be123c);
-      border-color: #fda4af;
-      color: #fff;
-      box-shadow: 0 0 10px rgba(244, 63, 94, 0.3);
-    }
-
-    .mm-dots {
-      display: flex;
-      gap: 3px;
-      justify-content: center;
-    }
-
-    .mm-dot {
-      width: 8px;
-      height: 8px;
-      border-radius: 50%;
-      background: rgba(255, 255, 255, 0.15);
-    }
-
-    .mm-dot.green { background: #10b981; box-shadow: 0 0 6px #10b981; }
-    .mm-dot.yellow { background: #f59e0b; box-shadow: 0 0 6px #f59e0b; }
-    .mm-dot.red { background: #f43f5e; }
-
-    .mm-keypad {
-      display: grid;
-      grid-template-columns: repeat(6, 1fr);
-      gap: 6px;
-      margin-top: auto;
-    }
-
-    .key-btn {
-      position: relative;
-      height: 48px;
-      border-radius: 12px;
-      border: 1.5px solid var(--border-glass);
-      background: var(--bg-card);
-      color: #fff;
-      font-size: 18px;
-      font-weight: 800;
-      font-family: var(--font-mono);
-      cursor: pointer;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      transition: all 0.12s ease;
-    }
-
-    .key-btn:active {
-      transform: scale(0.92);
-    }
-
-    .key-btn.state-green {
-      border-color: #10b981;
-      background: rgba(16, 185, 129, 0.22);
-      color: #6ee7b7;
-    }
-
-    .key-btn.state-yellow {
-      border-color: #f59e0b;
-      background: rgba(245, 158, 11, 0.22);
-      color: #fcd34d;
-    }
-
-    .key-btn.state-red {
-      opacity: 0.35;
-      border-color: rgba(244, 63, 94, 0.4);
-    }
-
-    .key-btn.manual-crossed {
-      opacity: 0.28;
-      text-decoration: line-through;
-      border-color: var(--rose);
-    }
-
-    .key-btn.manual-pinned {
-      box-shadow: 0 0 0 2px var(--cyan);
-    }
-
-    /* ==================== GAME 3: MINI 6x6 SUDOKU ==================== */
-    .sudoku-board {
-      display: grid;
-      grid-template-columns: repeat(6, 1fr);
-      width: 100%;
-      aspect-ratio: 1 / 1;
-      max-width: 360px;
-      margin: 0 auto 12px;
-      border: 2.5px solid var(--cyan);
-      border-radius: 14px;
-      overflow: hidden;
-      background: #0f172a;
-      box-shadow: 0 8px 25px rgba(0, 0, 0, 0.45);
-    }
-
-    .sd-cell {
-      position: relative;
-      border-right: 1px solid rgba(255, 255, 255, 0.12);
-      border-bottom: 1px solid rgba(255, 255, 255, 0.12);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 22px;
-      font-weight: 800;
-      font-family: var(--font-mono);
-      cursor: pointer;
-      transition: background 0.1s ease;
-    }
-
-    /* 2x3 Box borders: Thick right border on col 2 (index 2), thick bottom border on row 1 & 3 */
-    .sd-cell[data-c="2"] { border-right: 2.5px solid rgba(56, 189, 248, 0.65); }
-    .sd-cell[data-c="5"] { border-right: none; }
-    .sd-cell[data-r="1"], .sd-cell[data-r="3"] { border-bottom: 2.5px solid rgba(56, 189, 248, 0.65); }
-    .sd-cell[data-r="5"] { border-bottom: none; }
-
-    .sd-cell.given { color: #e2e8f0; background: rgba(255, 255, 255, 0.03); }
-    .sd-cell.user-val { color: #38bdf8; }
-    .sd-cell.peer { background: rgba(56, 189, 248, 0.09); }
-    .sd-cell.same-num { background: rgba(168, 85, 247, 0.24); }
-    .sd-cell.selected { background: rgba(56, 189, 248, 0.32) !important; box-shadow: inset 0 0 0 2px var(--cyan); }
-    .sd-cell.error { color: #fb7185 !important; background: rgba(244, 63, 94, 0.24) !important; }
-
-    .sd-notes {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      width: 100%;
-      height: 100%;
-      padding: 2px;
-      font-size: 9px;
-      line-height: 1;
-      color: var(--text-muted);
-      align-items: center;
-      justify-items: center;
-    }
-
-    .sd-pad {
-      display: grid;
-      grid-template-columns: repeat(6, 1fr);
-      gap: 6px;
-      margin-bottom: 8px;
-    }
-
-    .sd-num-btn {
-      height: 50px;
-      border-radius: 12px;
-      border: 1px solid var(--border-glass);
-      background: var(--bg-card);
-      color: #fff;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      cursor: pointer;
-    }
-
-    .sd-num-btn span:first-child { font-size: 19px; font-weight: 800; font-family: var(--font-mono); }
-    .sd-num-btn span:last-child { font-size: 9px; color: var(--text-muted); }
-    .sd-num-btn.completed { opacity: 0.35; }
-
-    /* ==================== GAME 4: 15-PUZZLE SLIDING TILES ==================== */
-    .puzzle15-board {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 8px;
-      width: 100%;
-      aspect-ratio: 1 / 1;
-      max-width: 360px;
-      margin: 0 auto 14px;
-      padding: 10px;
-      border-radius: 20px;
-      background: rgba(15, 23, 42, 0.85);
-      border: 1.5px solid var(--border-glass);
-      touch-action: none;
-    }
-
-    .p15-tile {
-      border-radius: 14px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 26px;
-      font-weight: 900;
-      font-family: var(--font-mono);
-      cursor: pointer;
-      transition: transform 0.12s ease, background 0.2s ease, box-shadow 0.2s ease;
-      background: linear-gradient(145deg, #1e293b, #0f172a);
-      border: 1.5px solid rgba(255, 255, 255, 0.14);
-      color: #f8fafc;
-      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.35);
-    }
-
-    .p15-tile:active {
-      transform: scale(0.94);
-    }
-
-    .p15-tile.correct {
-      background: linear-gradient(145deg, rgba(16, 185, 129, 0.28), rgba(6, 78, 59, 0.55));
-      border-color: rgba(16, 185, 129, 0.65);
-      color: #6ee7b7;
-    }
-
-    .p15-tile.empty {
-      background: rgba(255, 255, 255, 0.02);
-      border: 1.5px dashed rgba(255, 255, 255, 0.08);
-      box-shadow: none;
-      cursor: default;
-    }
-
-    /* ==================== GAME 5: GOBBLET GOBBLERS ==================== */
-    .gob-board {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 10px;
-      width: 100%;
-      aspect-ratio: 1 / 1;
-      max-width: 340px;
-      margin: 0 auto 12px;
-      padding: 12px;
-      border-radius: 22px;
-      background: rgba(15, 23, 42, 0.85);
-      border: 1.5px solid var(--border-glass);
-    }
-
-    .gob-cell {
-      position: relative;
-      border-radius: 16px;
-      background: rgba(30, 41, 59, 0.65);
-      border: 1.5px solid rgba(255, 255, 255, 0.1);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      cursor: pointer;
-      transition: border-color 0.15s ease, background 0.15s ease;
-    }
-
-    .gob-cell.valid-target {
-      border-color: var(--emerald);
-      background: rgba(16, 185, 129, 0.14);
-      box-shadow: inset 0 0 14px rgba(16, 185, 129, 0.25);
-    }
-
-    .gob-cell.selected-src {
-      border-color: var(--cyan);
-      box-shadow: 0 0 16px var(--cyan-glow);
-    }
-
-    .gob-cell.win-cell {
-      border-color: #fde047;
-      background: rgba(250, 204, 21, 0.2);
-    }
-
-    .gob-piece {
-      border-radius: 50%;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-weight: 900;
-      font-size: 13px;
-      transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1);
-      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.5), inset 0 2px 4px rgba(255, 255, 255, 0.35);
-    }
-
-    .gob-piece.size-3 { width: 76%; height: 76%; font-size: 16px; }
-    .gob-piece.size-2 { width: 56%; height: 56%; font-size: 13px; }
-    .gob-piece.size-1 { width: 38%; height: 38%; font-size: 11px; }
-
-    .gob-piece.p1 {
-      background: radial-gradient(circle at 30% 30%, #38bdf8, #0284c7);
-      border: 2px solid #bae6fd;
-      color: #fff;
-    }
-
-    .gob-piece.p2 {
-      background: radial-gradient(circle at 30% 30%, #fb7185, #e11d48);
-      border: 2px solid #fecdd3;
-      color: #fff;
-    }
-
-    .gob-stack-badge {
-      position: absolute;
-      top: 5px;
-      right: 6px;
-      font-size: 10px;
-      font-weight: 800;
-      color: var(--text-muted);
-      background: rgba(0, 0, 0, 0.45);
-      padding: 1px 5px;
-      border-radius: 6px;
-    }
-
-    .gob-tray {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 6px;
-      background: var(--bg-elevated);
-      border: 1px solid var(--border-glass);
-      border-radius: 16px;
-      padding: 8px 10px;
-      margin-bottom: 10px;
-    }
-
-    .tray-slot {
-      flex: 1;
-      height: 56px;
-      border-radius: 12px;
-      border: 1.5px solid rgba(255, 255, 255, 0.08);
-      background: rgba(15, 23, 42, 0.6);
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      cursor: pointer;
-      position: relative;
-    }
-
-    .tray-slot.selected {
-      border-color: var(--cyan);
-      background: rgba(56, 189, 248, 0.18);
-      box-shadow: 0 0 12px var(--cyan-glow);
-    }
-
-    .tray-slot.empty {
-      opacity: 0.25;
-      pointer-events: none;
-    }
-
-    /* ==================== GAME 6: LIGHTS OUT 5x5 ==================== */
-    .lights-board {
-      display: grid;
-      grid-template-columns: repeat(5, 1fr);
-      gap: 10px;
-      width: 100%;
-      aspect-ratio: 1 / 1;
-      max-width: 350px;
-      margin: 0 auto 14px;
-      padding: 12px;
-      border-radius: 22px;
-      background: rgba(15, 23, 42, 0.85);
-      border: 1.5px solid var(--border-glass);
-    }
-
-    .light-cell {
-      border-radius: 14px;
-      border: 1.5px solid rgba(255, 255, 255, 0.1);
-      background: #111827;
-      cursor: pointer;
-      transition: all 0.18s ease;
-      position: relative;
-    }
-
-    .light-cell:active {
-      transform: scale(0.9);
-    }
-
-    .light-cell.on {
-      background: radial-gradient(circle at 35% 35%, #67e8f9, #06b6d4 65%, #0e7490 100%);
-      border-color: #cffafe;
-      box-shadow: 0 0 20px rgba(34, 211, 238, 0.65), inset 0 0 10px rgba(255, 255, 255, 0.5);
-    }
-
-    .light-cell.hint::after {
-      content: "";
-      position: absolute;
-      inset: 6px;
-      border-radius: 9px;
-      border: 2.5px dashed #facc15;
-      animation: pulseHint 1s infinite;
-    }
-
-    @keyframes pulseHint {
-      0%, 100% { transform: scale(0.92); opacity: 0.7; }
-      50% { transform: scale(1.04); opacity: 1; }
-    }
-
-    /* Modal */
-    .modal-backdrop {
-      position: fixed;
-      inset: 0;
-      background: rgba(3, 6, 14, 0.82);
-      backdrop-filter: blur(8px);
-      display: none;
-      align-items: center;
-      justify-content: center;
-      padding: 20px;
-      z-index: 100;
-    }
-
-    .modal-backdrop.open {
-      display: flex;
-    }
-
-    .modal-card {
-      width: 100%;
-      max-width: 400px;
-      background: #0f172a;
-      border: 1px solid rgba(255, 255, 255, 0.15);
-      border-radius: 24px;
-      padding: 20px;
-      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.7);
-      max-height: 85dvh;
-      overflow-y: auto;
-    }
-
-    .modal-header {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      margin-bottom: 14px;
-    }
-
-    .modal-header h2 {
-      margin: 0;
-      font-size: 18px;
-    }
-
-    .stats-list {
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-    }
-
-    .stat-row {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      padding: 12px 14px;
-      border-radius: 14px;
-      background: rgba(255, 255, 255, 0.04);
-      border: 1px solid var(--border-glass);
-    }
-
-    .stat-row-title {
-      font-size: 14px;
-      font-weight: 700;
-    }
-
-    .stat-row-sub {
-      font-size: 11px;
-      color: var(--text-muted);
-    }
-
-    .stat-row-num {
-      font-size: 16px;
-      font-weight: 800;
-      font-family: var(--font-mono);
-      color: var(--cyan);
-    }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="腦力霓虹館">
+<meta name="theme-color" content="#0b1120" id="metaThemeColor">
+<title>腦力霓虹館 Neon Brain Arcade</title>
+<link rel="apple-touch-icon" id="appleTouchIcon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Cdefs%3E%3ClinearGradient id='bg' x1='0%25' y1='0%25' x2='100%25' y2='100%25'%3E%3Cstop offset='0%25' stop-color='%230f172a'/%3E%3Cstop offset='100%25' stop-color='%231e1b4b'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='512' height='512' rx='112' fill='url(%23bg)'/%3E%3Crect x='24' y='24' width='464' height='464' rx='92' fill='none' stroke='%2338bdf8' stroke-width='8' stroke-opacity='0.4'/%3E%3Crect x='64' y='64' width='176' height='176' rx='36' fill='%231e293b' stroke='%2338bdf8' stroke-width='6'/%3E%3Ctext x='152' y='172' font-family='system-ui,sans-serif' font-weight='900' font-size='84' fill='%2338bdf8' text-anchor='middle'%3E24%3C/text%3E%3Crect x='272' y='64' width='176' height='176' rx='36' fill='%231e293b' stroke='%23a855f7' stroke-width='6'/%3E%3Ccircle cx='316' cy='152' r='18' fill='%2322c55e'/%3E%3Ccircle cx='360' cy='152' r='18' fill='%23eab308'/%3E%3Ccircle cx='404' cy='152' r='18' fill='%23ef4444'/%3E%3Crect x='64' y='272' width='176' height='176' rx='36' fill='%231e293b' stroke='%23f59e0b' stroke-width='6'/%3E%3Ctext x='152' y='380' font-family='system-ui,sans-serif' font-weight='900' font-size='76' fill='%23f59e0b' text-anchor='middle'%3E6%C3%976%3C/text%3E%3Crect x='272' y='272' width='176' height='176' rx='36' fill='%231e293b' stroke='%2310b981' stroke-width='6'/%3E%3Ccircle cx='332' cy='332' r='16' fill='%2310b981'/%3E%3Ccircle cx='388' cy='332' r='16' fill='%23334155'/%3E%3Ccircle cx='332' cy='388' r='16' fill='%23334155'/%3E%3Ccircle cx='388' cy='388' r='16' fill='%2310b981'/%3E%3C/svg%3E">
+<style>
+  :root {
+    --bg-main: #0b1120;
+    --bg-card: #131c31;
+    --bg-elevated: #1e293b;
+    --bg-subtle: rgba(255, 255, 255, 0.04);
+    --border-color: rgba(148, 163, 184, 0.16);
+    --border-strong: rgba(148, 163, 184, 0.32);
+    --text-primary: #f8fafc;
+    --text-secondary: #94a3b8;
+    --text-muted: #64748b;
+    --accent-cyan: #38bdf8;
+    --accent-cyan-bg: rgba(56, 189, 248, 0.14);
+    --accent-purple: #a855f7;
+    --accent-amber: #f59e0b;
+    --accent-emerald: #10b981;
+    --accent-rose: #f43f5e;
+    --status-green: #16a34a;
+    --status-yellow: #d97706;
+    --status-red: #dc2626;
+    --card-face: #f8fafc;
+    --card-text: #0f172a;
+    --card-red: #e11d48;
+    --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.3);
+    --shadow-md: 0 8px 24px rgba(0, 0, 0, 0.45);
+    --modal-backdrop: rgba(2, 6, 23, 0.78);
+  }
+
+  [data-theme="light"] {
+    --bg-main: #f1f5f9;
+    --bg-card: #ffffff;
+    --bg-elevated: #e2e8f0;
+    --bg-subtle: rgba(15, 23, 42, 0.04);
+    --border-color: rgba(15, 23, 42, 0.12);
+    --border-strong: rgba(15, 23, 42, 0.25);
+    --text-primary: #0f172a;
+    --text-secondary: #475569;
+    --text-muted: #64748b;
+    --accent-cyan: #0284c7;
+    --accent-cyan-bg: rgba(2, 132, 199, 0.12);
+    --accent-purple: #7e22ce;
+    --accent-amber: #d97706;
+    --accent-emerald: #059669;
+    --accent-rose: #e11d48;
+    --status-green: #15803d;
+    --status-yellow: #b45309;
+    --status-red: #b91c1c;
+    --card-face: #ffffff;
+    --card-text: #0f172a;
+    --card-red: #dc2626;
+    --shadow-sm: 0 2px 6px rgba(15, 23, 42, 0.08);
+    --shadow-md: 0 10px 25px rgba(15, 23, 42, 0.12);
+    --modal-backdrop: rgba(15, 23, 42, 0.55);
+  }
+
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    -webkit-tap-highlight-color: transparent;
+    user-select: none;
+  }
+
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    background-color: var(--bg-main);
+    color: var(--text-primary);
+    min-height: 100dvh;
+    display: flex;
+    flex-direction: column;
+    overflow-x: hidden;
+    transition: background-color 0.25s ease, color 0.25s ease;
+    padding-top: env(safe-area-inset-top);
+    padding-bottom: env(safe-area-inset-bottom);
+  }
+
+  .app-container {
+    width: 100%;
+    max-width: 480px;
+    margin: 0 auto;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    padding: 12px 16px 20px;
+  }
+
+  /* Header */
+  .top-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 12px;
+    min-height: 40px;
+  }
+
+  .brand-title {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .app-logo-mini {
+    width: 34px;
+    height: 34px;
+    border-radius: 9px;
+    flex-shrink: 0;
+    box-shadow: var(--shadow-sm);
+  }
+
+  .brand-title h1 {
+    font-size: 18px;
+    font-weight: 800;
+    letter-spacing: -0.3px;
+  }
+
+  .icon-btn {
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    color: var(--text-primary);
+    height: 36px;
+    padding: 0 11px;
+    border-radius: 10px;
+    font-size: 14px;
+    font-weight: 600;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    cursor: pointer;
+    box-shadow: var(--shadow-sm);
+    transition: transform 0.1s ease, background-color 0.2s;
+  }
+
+  .icon-btn:active {
+    transform: scale(0.95);
+  }
+
+  .top-actions {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  /* Hub View (2x3 Grid) */
+  #hubView {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+  }
+
+  .hub-subtitle {
+    font-size: 13px;
+    color: var(--text-secondary);
+    margin-bottom: 14px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .hub-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+    flex: 1;
+  }
+
+  .hub-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: 18px;
+    padding: 16px 14px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    cursor: pointer;
+    box-shadow: var(--shadow-sm);
+    transition: transform 0.14s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hub-card:active {
+    transform: scale(0.96);
+  }
+
+  .hub-card-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 10px;
+  }
+
+  .hub-icon {
+    width: 44px;
+    height: 44px;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 22px;
+    font-weight: 800;
+  }
+
+  .hub-badge {
+    font-size: 11px;
+    font-weight: 700;
+    padding: 3px 8px;
+    border-radius: 20px;
+    background: var(--bg-subtle);
+    color: var(--text-secondary);
+    border: 1px solid var(--border-color);
+  }
+
+  .hub-card h2 {
+    font-size: 16px;
+    font-weight: 700;
+    margin-bottom: 4px;
+  }
+
+  .hub-card p {
+    font-size: 12px;
+    color: var(--text-secondary);
+    line-height: 1.35;
+  }
+
+  /* Game View & Quick Switcher */
+  #gameView {
+    display: none;
+    flex-direction: column;
+    flex: 1;
+  }
+
+  .quick-switcher-wrap {
+    position: relative;
+    margin-bottom: 12px;
+  }
+
+  .quick-switcher {
+    display: flex;
+    gap: 6px;
+    overflow-x: auto;
+    scrollbar-width: none;
+    padding-bottom: 2px;
+  }
+
+  .quick-switcher::-webkit-scrollbar {
+    display: none;
+  }
+
+  .qs-pill {
+    flex-shrink: 0;
+    padding: 6px 12px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 600;
+    background: var(--bg-card);
+    color: var(--text-secondary);
+    border: 1px solid var(--border-color);
+    cursor: pointer;
+    transition: all 0.15s ease;
+  }
+
+  .qs-pill.active {
+    background: var(--accent-cyan);
+    color: #ffffff;
+    border-color: var(--accent-cyan);
+    box-shadow: 0 2px 10px rgba(56, 189, 248, 0.35);
+  }
+
+  .game-panel {
+    display: none;
+    flex-direction: column;
+    flex: 1;
+  }
+
+  .game-panel.active {
+    display: flex;
+  }
+
+  .status-strip {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: 12px;
+    padding: 8px 12px;
+    margin-bottom: 12px;
+    font-size: 13px;
+    font-weight: 600;
+  }
+
+  .btn {
+    border: none;
+    border-radius: 12px;
+    font-size: 14px;
+    font-weight: 700;
+    padding: 11px 16px;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    transition: transform 0.1s ease, opacity 0.15s;
+  }
+
+  .btn:active {
+    transform: scale(0.96);
+  }
+
+  .btn-primary {
+    background: var(--accent-cyan);
+    color: #ffffff;
+  }
+
+  .btn-secondary {
+    background: var(--bg-elevated);
+    color: var(--text-primary);
+    border: 1px solid var(--border-color);
+  }
+
+  .btn-danger {
+    background: rgba(244, 63, 94, 0.15);
+    color: var(--accent-rose);
+    border: 1px solid rgba(244, 63, 94, 0.35);
+  }
+
+  .btn-sm {
+    padding: 7px 11px;
+    font-size: 12px;
+    border-radius: 9px;
+  }
+
+  /* ==================== GAME 1: 24 POINT ==================== */
+  .expr-preview {
+    background: var(--bg-card);
+    border: 1px dashed var(--border-strong);
+    border-radius: 12px;
+    padding: 10px 14px;
+    text-align: center;
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--accent-cyan);
+    margin-bottom: 12px;
+    min-height: 42px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .cards-grid-24 {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+    margin-bottom: 14px;
+  }
+
+  .poker-card {
+    background: var(--card-face);
+    color: var(--card-text);
+    border-radius: 16px;
+    height: 112px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    box-shadow: var(--shadow-md);
+    border: 3px solid transparent;
+    cursor: pointer;
+    transition: transform 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease;
+  }
+
+  .poker-card.red {
+    color: var(--card-red);
+  }
+
+  .poker-card.selected {
+    border-color: var(--accent-cyan);
+    transform: translateY(-4px);
+    box-shadow: 0 0 0 3px var(--accent-cyan-bg), var(--shadow-md);
+  }
+
+  .poker-card.merged {
+    background: linear-gradient(135deg, var(--bg-card), var(--bg-elevated));
+    color: var(--text-primary);
+    border: 2px solid var(--accent-purple);
+  }
+
+  .poker-card.merged.selected {
+    border-color: var(--accent-cyan);
+  }
+
+  .card-corner {
+    position: absolute;
+    top: 8px;
+    left: 11px;
+    font-size: 14px;
+    font-weight: 800;
+    line-height: 1.1;
+  }
+
+  .card-main-val {
+    font-size: 34px;
+    font-weight: 900;
+    letter-spacing: -1px;
+  }
+
+  .card-sub-val {
+    font-size: 11px;
+    color: var(--text-secondary);
+    margin-top: 2px;
+    font-weight: 600;
+  }
+
+  .ops-row {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 10px;
+    margin-bottom: 12px;
+  }
+
+  .op-btn {
+    height: 52px;
+    border-radius: 14px;
+    background: var(--bg-card);
+    border: 2px solid var(--border-color);
+    color: var(--text-primary);
+    font-size: 24px;
+    font-weight: 800;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.12s ease;
+  }
+
+  .op-btn.active {
+    background: var(--accent-cyan);
+    color: #ffffff;
+    border-color: var(--accent-cyan);
+  }
+
+  .actions-row-24 {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+    margin-bottom: 10px;
+  }
+
+  .hint-box {
+    background: var(--bg-subtle);
+    border: 1px solid var(--border-color);
+    border-radius: 10px;
+    padding: 9px 12px;
+    font-size: 13px;
+    color: var(--accent-amber);
+    text-align: center;
+    font-weight: 600;
+    display: none;
+  }
+
+  /* ==================== GAME 2: MASTERMIND ==================== */
+  .mm-board {
+    flex: 1;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    margin-bottom: 10px;
+    max-height: 310px;
+    padding-right: 2px;
+  }
+
+  .mm-row {
+    display: grid;
+    grid-template-columns: 28px repeat(4, 1fr);
+    gap: 8px;
+    align-items: center;
+  }
+
+  .mm-idx {
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--text-muted);
+    text-align: center;
+  }
+
+  .mm-cell {
+    height: 44px;
+    border-radius: 10px;
+    background: var(--bg-card);
+    border: 2px solid var(--border-color);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 20px;
+    font-weight: 800;
+    color: var(--text-primary);
+  }
+
+  .mm-cell.active-input {
+    border-color: var(--accent-cyan);
+  }
+
+  .mm-cell.green {
+    background: var(--status-green);
+    border-color: var(--status-green);
+    color: #ffffff;
+  }
+
+  .mm-cell.yellow {
+    background: var(--status-yellow);
+    border-color: var(--status-yellow);
+    color: #ffffff;
+  }
+
+  .mm-cell.red {
+    background: var(--status-red);
+    border-color: var(--status-red);
+    color: #ffffff;
+  }
+
+  .mm-tools {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 8px;
+    font-size: 12px;
+    color: var(--text-secondary);
+  }
+
+  .mm-keypad {
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    gap: 6px;
+  }
+
+  .mm-key {
+    height: 46px;
+    border-radius: 10px;
+    background: var(--bg-card);
+    border: 1.5px solid var(--border-color);
+    color: var(--text-primary);
+    font-size: 18px;
+    font-weight: 800;
+    cursor: pointer;
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .mm-key.auto-red {
+    opacity: 0.35;
+  }
+
+  .mm-key.auto-yellow {
+    border-color: var(--status-yellow);
+    box-shadow: inset 0 0 0 1px var(--status-yellow);
+  }
+
+  .mm-key.auto-green {
+    border-color: var(--status-green);
+    box-shadow: inset 0 0 0 1px var(--status-green);
+  }
+
+  .mm-key.note-elim {
+    opacity: 0.32;
+    text-decoration: line-through;
+  }
+
+  .mm-key.note-star {
+    border-color: var(--accent-cyan);
+    background: var(--accent-cyan-bg);
+  }
+
+  .mm-key.note-star::after {
+    content: "★";
+    position: absolute;
+    top: 2px;
+    right: 4px;
+    font-size: 9px;
+    color: var(--accent-cyan);
+  }
+
+  .mm-key.wide {
+    grid-column: span 2;
+    font-size: 14px;
+  }
+
+  /* ==================== GAME 3: 6x6 SUDOKU ==================== */
+  .sudoku-grid {
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    background: var(--border-strong);
+    border: 2.5px solid var(--text-primary);
+    border-radius: 12px;
+    overflow: hidden;
+    aspect-ratio: 1 / 1;
+    margin-bottom: 12px;
+  }
+
+  .sdk-cell {
+    background: var(--bg-card);
+    border-right: 1px solid var(--border-color);
+    border-bottom: 1px solid var(--border-color);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 22px;
+    font-weight: 800;
+    cursor: pointer;
+    position: relative;
+    color: var(--accent-cyan);
+  }
+
+  .sdk-cell:nth-child(3n) {
+    border-right: 2px solid var(--text-primary);
+  }
+  .sdk-cell:nth-child(6n) {
+    border-right: none;
+  }
+  .sdk-cell:nth-child(n+7):nth-child(-n+12),
+  .sdk-cell:nth-child(n+19):nth-child(-n+24) {
+    border-bottom: 2px solid var(--text-primary);
+  }
+
+  .sdk-cell.given {
+    color: var(--text-primary);
+    background: var(--bg-subtle);
+  }
+
+  .sdk-cell.peer {
+    background: var(--accent-cyan-bg);
+  }
+
+  .sdk-cell.same-num {
+    background: rgba(168, 85, 247, 0.25);
+  }
+
+  .sdk-cell.selected {
+    background: var(--accent-cyan) !important;
+    color: #ffffff !important;
+  }
+
+  .sdk-cell.conflict {
+    color: var(--accent-rose) !important;
+    background: rgba(244, 63, 94, 0.18);
+  }
+
+  .sdk-notes {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    width: 100%;
+    height: 100%;
+    padding: 2px;
+    font-size: 9px;
+    font-weight: 700;
+    color: var(--text-secondary);
+    align-items: center;
+    justify-items: center;
+  }
+
+  .sdk-pad {
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    gap: 8px;
+    margin-bottom: 10px;
+  }
+
+  .sdk-num-btn {
+    height: 48px;
+    border-radius: 12px;
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    color: var(--text-primary);
+    font-size: 20px;
+    font-weight: 800;
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .sdk-num-btn span {
+    font-size: 9px;
+    color: var(--text-muted);
+    font-weight: 600;
+  }
+
+  /* ==================== GAME 4: 15 PUZZLE ==================== */
+  .puzzle-board {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 8px;
+    background: var(--bg-card);
+    padding: 10px;
+    border-radius: 18px;
+    border: 1px solid var(--border-color);
+    aspect-ratio: 1 / 1;
+    margin-bottom: 14px;
+    touch-action: none;
+  }
+
+  .pz-tile {
+    border-radius: 12px;
+    background: var(--bg-elevated);
+    border: 1px solid var(--border-strong);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 26px;
+    font-weight: 900;
+    color: var(--text-primary);
+    cursor: pointer;
+    transition: transform 0.1s ease, background-color 0.15s;
+  }
+
+  .pz-tile.correct {
+    background: var(--accent-cyan-bg);
+    border-color: var(--accent-cyan);
+    color: var(--accent-cyan);
+  }
+
+  .pz-tile.empty {
+    background: transparent;
+    border: 1px dashed var(--border-color);
+    cursor: default;
+  }
+
+  /* ==================== GAME 5: GOBBLET TIC-TAC-TOE ==================== */
+  .gobblet-board {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+    background: var(--bg-card);
+    padding: 12px;
+    border-radius: 18px;
+    border: 1px solid var(--border-color);
+    aspect-ratio: 1 / 1;
+    margin-bottom: 12px;
+  }
+
+  .gb-cell {
+    background: var(--bg-subtle);
+    border: 1.5px solid var(--border-color);
+    border-radius: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    position: relative;
+  }
+
+  .gb-piece {
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 900;
+    color: #ffffff;
+    box-shadow: var(--shadow-sm);
+    transition: transform 0.15s ease;
+  }
+
+  .gb-piece.p1 {
+    background: var(--accent-cyan);
+  }
+
+  .gb-piece.p2 {
+    background: var(--accent-rose);
+  }
+
+  .gb-size-1 { width: 34px; height: 34px; font-size: 12px; }
+  .gb-size-2 { width: 54px; height: 54px; font-size: 14px; }
+  .gb-size-3 { width: 76px; height: 76px; font-size: 16px; }
+
+  .gb-dock {
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: 14px;
+    padding: 10px;
+    margin-bottom: 10px;
+  }
+
+  .gb-dock-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+    padding: 6px 12px;
+    border-radius: 12px;
+    border: 2px solid transparent;
+    cursor: pointer;
+  }
+
+  .gb-dock-item.selected {
+    border-color: var(--accent-cyan);
+    background: var(--accent-cyan-bg);
+  }
+
+  .gb-dock-item.disabled {
+    opacity: 0.25;
+    pointer-events: none;
+  }
+
+  /* ==================== GAME 6: LIGHTS OUT ==================== */
+  .lights-grid {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 8px;
+    background: var(--bg-card);
+    padding: 12px;
+    border-radius: 18px;
+    border: 1px solid var(--border-color);
+    aspect-ratio: 1 / 1;
+    margin-bottom: 14px;
+  }
+
+  .light-cell {
+    border-radius: 12px;
+    background: var(--bg-elevated);
+    border: 1.5px solid var(--border-color);
+    cursor: pointer;
+    transition: all 0.16s ease;
+    position: relative;
+  }
+
+  .light-cell.on {
+    background: var(--accent-amber);
+    border-color: #fde68a;
+    box-shadow: 0 0 16px rgba(245, 158, 11, 0.55);
+  }
+
+  .light-cell.hint-target::after {
+    content: "";
+    position: absolute;
+    inset: 28%;
+    border-radius: 50%;
+    border: 3px solid var(--accent-cyan);
+    animation: pulseHint 1s infinite;
+  }
+
+  @keyframes pulseHint {
+    0%, 100% { transform: scale(0.85); opacity: 1; }
+    50% { transform: scale(1.25); opacity: 0.4; }
+  }
+
+  /* ==================== MODALS & TOAST ==================== */
+  .modal-overlay {
+    position: fixed;
+    inset: 0;
+    background: var(--modal-backdrop);
+    backdrop-filter: blur(6px);
+    -webkit-backdrop-filter: blur(6px);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    z-index: 100;
+  }
+
+  .modal-overlay.show {
+    display: flex;
+  }
+
+  .modal-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border-strong);
+    border-radius: 22px;
+    width: 100%;
+    max-width: 400px;
+    padding: 22px 20px;
+    box-shadow: var(--shadow-md);
+    animation: popIn 0.18s ease-out;
+  }
+
+  @keyframes popIn {
+    from { transform: scale(0.92); opacity: 0; }
+    to { transform: scale(1); opacity: 1; }
+  }
+
+  .modal-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 14px;
+  }
+
+  .modal-header h3 {
+    font-size: 18px;
+    font-weight: 800;
+  }
+
+  .rule-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    font-size: 14px;
+    line-height: 1.5;
+    color: var(--text-secondary);
+    margin-bottom: 16px;
+  }
+
+  .rule-list li strong {
+    color: var(--text-primary);
+  }
+
+  .rule-example {
+    background: var(--bg-subtle);
+    border: 1px solid var(--border-color);
+    border-radius: 12px;
+    padding: 12px;
+    margin-bottom: 16px;
+    font-size: 13px;
+  }
+
+  .demo-pills {
+    display: flex;
+    gap: 6px;
+    margin: 8px 0;
+  }
+
+  .demo-pill {
+    width: 34px;
+    height: 34px;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 800;
+    color: #fff;
+  }
+
+  .victory-stats {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+    margin: 14px 0 18px;
+  }
+
+  .v-stat-box {
+    background: var(--bg-subtle);
+    border: 1px solid var(--border-color);
+    border-radius: 12px;
+    padding: 10px;
+    text-align: center;
+  }
+
+  .v-stat-val {
+    font-size: 20px;
+    font-weight: 900;
+    color: var(--accent-cyan);
+  }
+
+  .v-stat-lbl {
+    font-size: 11px;
+    color: var(--text-secondary);
+    margin-top: 2px;
+  }
+
+  .toast {
+    position: fixed;
+    bottom: 28px;
+    left: 50%;
+    transform: translateX(-50%) translateY(20px);
+    background: var(--text-primary);
+    color: var(--bg-main);
+    padding: 10px 18px;
+    border-radius: 99px;
+    font-size: 13px;
+    font-weight: 700;
+    opacity: 0;
+    pointer-events: none;
+    transition: all 0.2s ease;
+    z-index: 200;
+    box-shadow: var(--shadow-md);
+    white-space: nowrap;
+  }
+
+  .toast.show {
+    opacity: 1;
+    transform: translateX(-50%) translateY(0);
+  }
+</style>
 </head>
 <body>
-  <div id="app">
-    <!-- Top Header -->
-    <header class="app-header">
-      <div class="brand">
-        <!-- Custom Bespoke SVG App Icon -->
-        <svg id="app-logo-svg" class="brand-icon" viewBox="0 0 512 512" xmlns="http://www.w3.org/2000/svg">
-          <defs>
-            <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-              <stop offset="0%" stop-color="#0f172a"/>
-              <stop offset="50%" stop-color="#1e1b4b"/>
-              <stop offset="100%" stop-color="#090d16"/>
-            </linearGradient>
-            <linearGradient id="neonCyan" x1="0%" y1="0%" x2="100%" y2="100%">
-              <stop offset="0%" stop-color="#67e8f9"/>
-              <stop offset="100%" stop-color="#0284c7"/>
-            </linearGradient>
-            <linearGradient id="neonPurple" x1="0%" y1="0%" x2="100%" y2="100%">
-              <stop offset="0%" stop-color="#e879f9"/>
-              <stop offset="100%" stop-color="#7c3aed"/>
-            </linearGradient>
-            <linearGradient id="neonAmber" x1="0%" y1="0%" x2="100%" y2="100%">
-              <stop offset="0%" stop-color="#fde047"/>
-              <stop offset="100%" stop-color="#ea580c"/>
-            </linearGradient>
-            <linearGradient id="neonEmerald" x1="0%" y1="0%" x2="100%" y2="100%">
-              <stop offset="0%" stop-color="#6ee7b7"/>
-              <stop offset="100%" stop-color="#059669"/>
-            </linearGradient>
-          </defs>
-          <!-- Rounded iOS Squircle Base -->
-          <rect width="512" height="512" rx="115" fill="url(#bgGrad)"/>
-          <rect x="14" y="14" width="484" height="484" rx="102" fill="none" stroke="rgba(255,255,255,0.16)" stroke-width="6"/>
-          <!-- Ambient Glow -->
-          <circle cx="256" cy="256" r="170" fill="rgba(56,189,248,0.12)"/>
-          <!-- 2x2 Quadrant Neon Puzzle Tiles -->
-          <!-- Top-Left: Cyan 24 -->
-          <rect x="76" y="76" width="164" height="164" rx="36" fill="rgba(14,165,233,0.18)" stroke="url(#neonCyan)" stroke-width="10"/>
-          <text x="158" y="182" text-anchor="middle" fill="#e0f2fe" font-family="sans-serif" font-weight="900" font-size="78">24</text>
-          <!-- Top-Right: Purple Spade / Crown -->
-          <rect x="272" y="76" width="164" height="164" rx="36" fill="rgba(168,85,247,0.18)" stroke="url(#neonPurple)" stroke-width="10"/>
-          <path d="M354 114 C354 114 312 150 312 174 C312 190 326 200 340 200 C346 200 351 197 354 193 C357 197 362 200 368 200 C382 200 396 190 396 174 C396 150 354 114 354 114 Z" fill="url(#neonPurple)"/>
-          <rect x="347" y="192" width="14" height="22" rx="4" fill="url(#neonPurple)"/>
-          <!-- Bottom-Left: Traffic Light Dots (Red/Yellow/Green) -->
-          <rect x="76" y="272" width="164" height="164" rx="36" fill="rgba(245,158,11,0.15)" stroke="url(#neonAmber)" stroke-width="10"/>
-          <circle cx="122" cy="354" r="17" fill="#fb7185"/>
-          <circle cx="158" cy="354" r="17" fill="#fbbf24"/>
-          <circle cx="194" cy="354" r="17" fill="#34d399"/>
-          <!-- Bottom-Right: Emerald Brain / Grid -->
-          <rect x="272" y="272" width="164" height="164" rx="36" fill="rgba(16,185,129,0.18)" stroke="url(#neonEmerald)" stroke-width="10"/>
-          <circle cx="328" cy="328" r="18" fill="url(#neonEmerald)"/>
-          <circle cx="380" cy="328" r="18" fill="rgba(52,211,153,0.35)"/>
-          <circle cx="328" cy="380" r="18" fill="rgba(52,211,153,0.35)"/>
-          <circle cx="380" cy="380" r="18" fill="url(#neonEmerald)"/>
-        </svg>
-        <div class="brand-text">
-          <h1>腦力霓虹館</h1>
-          <p>6 合 1 單機益智合集</p>
+<div class="app-container">
+  <!-- TOP BAR -->
+  <header class="top-bar">
+    <div class="brand-title" id="hubHeaderLeft">
+      <svg class="app-logo-mini" viewBox="0 0 64 64">
+        <rect width="64" height="64" rx="16" fill="#1e1b4b"/>
+        <rect x="8" y="8" width="21" height="21" rx="5" fill="#38bdf8"/>
+        <rect x="35" y="8" width="21" height="21" rx="5" fill="#a855f7"/>
+        <rect x="8" y="35" width="21" height="21" rx="5" fill="#f59e0b"/>
+        <rect x="35" y="35" width="21" height="21" rx="5" fill="#10b981"/>
+      </svg>
+      <h1>腦力霓虹館</h1>
+    </div>
+
+    <div class="brand-title" id="gameHeaderLeft" style="display:none;">
+      <button class="icon-btn" onclick="goHome()">← 大廳</button>
+      <h1 id="currentGameTitle">撲克 24 點</h1>
+    </div>
+
+    <div class="top-actions">
+      <button class="icon-btn" id="helpBtn" style="display:none;" onclick="openRules()">❓ 玩法</button>
+      <button class="icon-btn" id="soundBtn" onclick="toggleSound()" aria-label="音效開關">🔊</button>
+      <button class="icon-btn" id="themeBtn" onclick="toggleTheme()" aria-label="切換深淺主題">🌙</button>
+    </div>
+  </header>
+
+  <!-- ==================== HUB VIEW (2x3 GRID) ==================== -->
+  <main id="hubView">
+    <div class="hub-subtitle">
+      <span>選擇一款益智挑戰（支援完全離線遊玩）</span>
+      <span id="totalWinsBadge">總通關：0</span>
+    </div>
+    <div class="hub-grid">
+      <div class="hub-card" onclick="launchGame('g24')">
+        <div class="hub-card-top">
+          <div class="hub-icon" style="background:rgba(56,189,248,0.16); color:var(--accent-cyan);">24</div>
+          <span class="hub-badge" id="badge-g24">連勝 0</span>
+        </div>
+        <div>
+          <h2>撲克 24 點</h2>
+          <p>A=1, JQK=10，兩兩合併湊出 24 或判定無解</p>
         </div>
       </div>
 
-      <div class="header-actions">
-        <button id="btn-sound" class="icon-btn active" aria-label="音效開關" title="音效開關">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-            <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
-            <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
-            <path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>
-          </svg>
-        </button>
-        <button id="btn-stats" class="icon-btn" aria-label="戰績與說明" title="戰績與說明">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"></path>
-            <path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"></path>
-            <path d="M4 22h16"></path>
-            <path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"></path>
-            <path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"></path>
-            <path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"></path>
-          </svg>
-        </button>
+      <div class="hub-card" onclick="launchGame('gmm')">
+        <div class="hub-card-top">
+          <div class="hub-icon" style="background:rgba(168,85,247,0.16); color:var(--accent-purple);">🔐</div>
+          <span class="hub-badge" id="badge-gmm">通關 0</span>
+        </div>
+        <div>
+          <h2>四位密碼破譯</h2>
+          <p>允許重複數字，依紅黃綠燈推理 4 位密碼</p>
+        </div>
       </div>
-    </header>
 
-    <!-- Scrollable Game Tabs -->
-    <nav class="nav-strip" id="nav-strip">
-      <button class="nav-pill active" data-game="g24">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="4" y="2" width="16" height="20" rx="3"/><path d="M12 8v8M8 12h8"/></svg>
-        撲克 24 點
-      </button>
-      <button class="nav-pill" data-game="gmm">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="3" y="4" width="18" height="16" rx="4"/><circle cx="8" cy="12" r="1.5" fill="currentColor"/><circle cx="12" cy="12" r="1.5" fill="currentColor"/><circle cx="16" cy="12" r="1.5" fill="currentColor"/></svg>
-        四位密碼
-      </button>
-      <button class="nav-pill" data-game="gsd">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M3 9h18M3 15h18M12 3v18"/></svg>
-        迷你 6×6 數獨
-      </button>
-      <button class="nav-pill" data-game="g15">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><path d="M14 17.5h7M17.5 14v7"/></svg>
-        數字華容道
-      </button>
-      <button class="nav-pill" data-game="ggob">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4"/></svg>
-        吞噬井字棋
-      </button>
-      <button class="nav-pill" data-game="glight">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M9 18h6M10 22h4M12 2a7 7 0 0 0-4 12.7V17h8v-2.3A7 7 0 0 0 12 2z"/></svg>
-        燈光全滅
-      </button>
-    </nav>
-
-    <main class="stage">
-      <!-- ==================== 1. 撲克 24 點 ==================== -->
-      <section id="view-g24" class="game-view active">
-        <div class="status-bar">
-          <div class="stat-group">
-            <div class="stat-item">
-              <span class="stat-label">連勝</span>
-              <span class="stat-val" id="g24-streak">0</span>
-            </div>
-            <div class="stat-item">
-              <span class="stat-label">已破局</span>
-              <span class="stat-val" id="g24-wins">0</span>
-            </div>
-          </div>
-          <span style="font-size:11px; color:var(--text-muted); text-align:right;">A=1 · J/Q/K=10<br>兩兩合併成 24</span>
+      <div class="hub-card" onclick="launchGame('gsdk')">
+        <div class="hub-card-top">
+          <div class="hub-icon" style="background:rgba(245,158,11,0.16); color:var(--accent-amber);">6×6</div>
+          <span class="hub-badge" id="badge-gsdk">通關 0</span>
         </div>
-
-        <div id="g24-banner" class="banner">點選一張牌 → 選運算符 → 點另一張牌合併</div>
-
-        <div class="poker-grid" id="g24-cards"></div>
-
-        <div class="op-row" id="g24-ops">
-          <button class="op-btn" data-op="+">+</button>
-          <button class="op-btn" data-op="-">−</button>
-          <button class="op-btn" data-op="*">×</button>
-          <button class="op-btn" data-op="/">÷</button>
+        <div>
+          <h2>迷你 6×6 數獨</h2>
+          <p>單手快節奏數獨，支援草稿筆記與衝突提示</p>
         </div>
-
-        <div class="action-grid-24">
-          <button class="btn btn-danger" id="g24-nosol">🚫 判定無解</button>
-          <button class="btn btn-primary" id="g24-new">🎴 下一局發牌</button>
-        </div>
-
-        <div class="action-grid-24-sub">
-          <button class="btn" id="g24-undo">↩ 退一步</button>
-          <button class="btn" id="g24-reset">↺ 重置</button>
-          <button class="btn btn-amber" id="g24-hint">💡 提示 / 解法</button>
-        </div>
-      </section>
-
-      <!-- ==================== 2. 四位密碼破譯 ==================== -->
-      <section id="view-gmm" class="game-view">
-        <div class="status-bar">
-          <div class="stat-group">
-            <div class="stat-item">
-              <span class="stat-label">破譯成功</span>
-              <span class="stat-val" id="gmm-wins">0</span>
-            </div>
-            <div class="stat-item">
-              <span class="stat-label">剩餘次數</span>
-              <span class="stat-val" id="gmm-left">8</span>
-            </div>
-          </div>
-          <button class="btn" id="gmm-note-toggle" style="min-height:34px; padding:4px 10px; font-size:12px;">
-            ✏️ 標記排除: 關
-          </button>
-        </div>
-
-        <div id="gmm-banner" class="banner">0–9 可重複 · 🟢位置數字全對 🟡位置錯 🔴不存在</div>
-
-        <div class="mm-board" id="gmm-board"></div>
-
-        <div class="mm-keypad" id="gmm-keypad"></div>
-      </section>
-
-      <!-- ==================== 3. 迷你 6x6 數獨 ==================== -->
-      <section id="view-gsd" class="game-view">
-        <div class="status-bar">
-          <div class="stat-group">
-            <div class="stat-item">
-              <span class="stat-label">完成局數</span>
-              <span class="stat-val" id="gsd-wins">0</span>
-            </div>
-            <div class="stat-item">
-              <span class="stat-label">時間</span>
-              <span class="stat-val" id="gsd-timer">00:00</span>
-            </div>
-          </div>
-          <div class="pill-select" id="gsd-diff">
-            <button class="pill-opt active" data-diff="easy">輕鬆</button>
-            <button class="pill-opt" data-diff="hard">挑戰</button>
-          </div>
-        </div>
-
-        <div id="gsd-banner" class="banner">每行、每列、每個 2×3 宮格填入 1–6 不重複</div>
-
-        <div class="sudoku-board" id="gsd-board"></div>
-
-        <div class="sd-pad" id="gsd-pad"></div>
-
-        <div class="action-grid-24-sub">
-          <button class="btn" id="gsd-note">✏️ 筆記: 關</button>
-          <button class="btn" id="gsd-erase">⌫ 清除</button>
-          <button class="btn btn-primary" id="gsd-new">🔄 新題目</button>
-        </div>
-      </section>
-
-      <!-- ==================== 4. 數字華容道 15-Puzzle ==================== -->
-      <section id="view-g15" class="game-view">
-        <div class="status-bar">
-          <div class="stat-group">
-            <div class="stat-item">
-              <span class="stat-label">步數</span>
-              <span class="stat-val" id="g15-moves">0</span>
-            </div>
-            <div class="stat-item">
-              <span class="stat-label">時間</span>
-              <span class="stat-val" id="g15-timer">00:00</span>
-            </div>
-            <div class="stat-item">
-              <span class="stat-label">最佳步數</span>
-              <span class="stat-val" id="g15-best">-</span>
-            </div>
-          </div>
-          <button class="btn btn-primary" id="g15-new" style="min-height:36px; padding:6px 12px; font-size:13px;">🔀 洗牌</button>
-        </div>
-
-        <div id="g15-banner" class="banner">點擊方塊或滑動手指，將 1–15 按順序排好</div>
-
-        <div class="puzzle15-board" id="g15-board"></div>
-      </section>
-
-      <!-- ==================== 5. 吞噬井字棋 ==================== -->
-      <section id="view-ggob" class="game-view">
-        <div class="status-bar">
-          <div class="stat-group">
-            <div class="stat-item">
-              <span class="stat-label">勝場</span>
-              <span class="stat-val" id="ggob-wins">0</span>
-            </div>
-          </div>
-          <div class="pill-select" id="ggob-diff">
-            <button class="pill-opt active" data-diff="easy">入門 AI</button>
-            <button class="pill-opt" data-diff="hard">大師 AI</button>
-          </div>
-          <button class="btn btn-primary" id="ggob-new" style="min-height:34px; padding:5px 10px; font-size:12px;">新對局</button>
-        </div>
-
-        <div id="ggob-banner" class="banner">藍方先手：大棋可蓋掉任何小棋，亦可移動場上己方棋子</div>
-
-        <!-- AI Tray (Top) -->
-        <div class="gob-tray" id="ggob-ai-tray" style="opacity:0.85;"></div>
-
-        <!-- 3x3 Board -->
-        <div class="gob-board" id="ggob-board"></div>
-
-        <!-- Player Tray (Bottom) -->
-        <div class="gob-tray" id="ggob-player-tray"></div>
-      </section>
-
-      <!-- ==================== 6. 燈光全滅 5x5 ==================== -->
-      <section id="view-glight" class="game-view">
-        <div class="status-bar">
-          <div class="stat-group">
-            <div class="stat-item">
-              <span class="stat-label">步數 / 目標</span>
-              <span class="stat-val" id="glight-moves">0 / 5</span>
-            </div>
-            <div class="stat-item">
-              <span class="stat-label">破關數</span>
-              <span class="stat-val" id="glight-wins">0</span>
-            </div>
-          </div>
-          <div class="pill-select" id="glight-diff">
-            <button class="pill-opt active" data-steps="5">5步</button>
-            <button class="pill-opt" data-steps="8">8步</button>
-            <button class="pill-opt" data-steps="12">12步</button>
-          </div>
-        </div>
-
-        <div id="glight-banner" class="banner">點擊燈泡會切換自身與上下左右，將所有燈熄滅</div>
-
-        <div class="lights-board" id="glight-board"></div>
-
-        <div class="action-grid-24-sub">
-          <button class="btn" id="glight-reset">↺ 重置本關</button>
-          <button class="btn btn-amber" id="glight-hint">💡 提示一步</button>
-          <button class="btn btn-primary" id="glight-new">⚡ 新關卡</button>
-        </div>
-      </section>
-    </main>
-  </div>
-
-  <!-- Stats & Install Guide Modal -->
-  <div class="modal-backdrop" id="stats-modal">
-    <div class="modal-card">
-      <div class="modal-header">
-        <h2>🏆 單機戰績與安裝提示</h2>
-        <button class="icon-btn" id="btn-close-modal" style="width:34px; height:34px;">✕</button>
       </div>
-      <div class="stats-list" id="stats-list"></div>
-      <div style="margin-top:16px; padding:12px; border-radius:14px; background:rgba(56,189,248,0.1); border:1px solid rgba(56,189,248,0.25); font-size:12px; line-height:1.6; color:#cbd5e1;">
-        <strong style="color:#38bdf8;">📲 加到手機主畫面（離線像 App 一樣玩）：</strong><br>
-        • <b>iPhone (Safari)</b>：點底部「分享」按鈕 → 選擇「加入主畫面」。<br>
-        • <b>Android (Chrome)</b>：點右上角「⋮」選單 → 選擇「加到主畫面 / 安裝應用程式」。
+
+      <div class="hub-card" onclick="launchGame('gpz')">
+        <div class="hub-card-top">
+          <div class="hub-icon" style="background:rgba(16,185,129,0.16); color:var(--accent-emerald);">15</div>
+          <span class="hub-badge" id="badge-gpz">最佳 --</span>
+        </div>
+        <div>
+          <h2>數字華容道</h2>
+          <p>滑動或點擊方塊，依序排列 1 至 15</p>
+        </div>
+      </div>
+
+      <div class="hub-card" onclick="launchGame('ggb')">
+        <div class="hub-card-top">
+          <div class="hub-icon" style="background:rgba(244,63,94,0.16); color:var(--accent-rose);">⭕</div>
+          <span class="hub-badge" id="badge-ggb">勝場 0</span>
+        </div>
+        <div>
+          <h2>吞噬井字棋</h2>
+          <p>大中小三尺寸覆蓋吃子，挑戰 AI 策略</p>
+        </div>
+      </div>
+
+      <div class="hub-card" onclick="launchGame('glt')">
+        <div class="hub-card-top">
+          <div class="hub-icon" style="background:rgba(234,179,8,0.16); color:#eab308;">💡</div>
+          <span class="hub-badge" id="badge-glt">通關 0</span>
+        </div>
+        <div>
+          <h2>燈光全滅 5×5</h2>
+          <p>連動切換十字燈泡，熄滅全部燈光</p>
+        </div>
       </div>
     </div>
+  </main>
+
+  <!-- ==================== GAME VIEW ==================== -->
+  <section id="gameView">
+    <!-- Top Quick Switcher Pills -->
+    <div class="quick-switcher-wrap">
+      <div class="quick-switcher" id="quickSwitcher">
+        <button class="qs-pill" data-game="g24" onclick="launchGame('g24')">🃏 24點</button>
+        <button class="qs-pill" data-game="gmm" onclick="launchGame('gmm')">🔐 密碼破譯</button>
+        <button class="qs-pill" data-game="gsdk" onclick="launchGame('gsdk')">🔢 6×6數獨</button>
+        <button class="qs-pill" data-game="gpz" onclick="launchGame('gpz')">🧩 華容道</button>
+        <button class="qs-pill" data-game="ggb" onclick="launchGame('ggb')">⭕ 吞噬棋</button>
+        <button class="qs-pill" data-game="glt" onclick="launchGame('glt')">💡 燈光全滅</button>
+      </div>
+    </div>
+
+    <!-- PANEL 1: 24 POINT -->
+    <div class="game-panel" id="panel-g24">
+      <div class="status-strip">
+        <span>連勝：<strong id="g24-streak" style="color:var(--accent-cyan);">0</strong></span>
+        <span>規則：A=1 · JQK=10</span>
+        <button class="btn btn-secondary btn-sm" onclick="g24New()">換一題</button>
+      </div>
+      <div class="expr-preview" id="g24-preview">點選第一張牌開始計算</div>
+      <div class="cards-grid-24" id="g24-cards"></div>
+      <div class="ops-row">
+        <button class="op-btn" data-op="+" onclick="g24SelectOp('+')">+</button>
+        <button class="op-btn" data-op="-" onclick="g24SelectOp('-')">−</button>
+        <button class="op-btn" data-op="*" onclick="g24SelectOp('*')">×</button>
+        <button class="op-btn" data-op="/" onclick="g24SelectOp('/')">÷</button>
+      </div>
+      <div class="actions-row-24">
+        <button class="btn btn-secondary" onclick="g24Undo()">↩ 退回一步</button>
+        <button class="btn btn-secondary" onclick="g24Reset()">🔄 重置本局</button>
+        <button class="btn btn-secondary" onclick="g24Hint()">💡 提示一步</button>
+        <button class="btn btn-danger" onclick="g24DeclareNoSol()">🚫 判定無解</button>
+      </div>
+      <div class="hint-box" id="g24-hint"></div>
+    </div>
+
+    <!-- PANEL 2: MASTERMIND -->
+    <div class="game-panel" id="panel-gmm">
+      <div class="status-strip">
+        <span>剩餘機會：<strong id="gmm-left" style="color:var(--accent-purple);">8</strong> 次</span>
+        <span>允許重複數字</span>
+        <button class="btn btn-secondary btn-sm" onclick="gmmNew()">新密碼</button>
+      </div>
+      <div class="mm-board" id="gmm-board"></div>
+      <div class="mm-tools">
+        <span id="gmm-note-label">點擊輸入數字（自動同步排除紅燈）</span>
+        <button class="btn btn-secondary btn-sm" id="gmm-note-toggle" onclick="gmmToggleNoteMode()">✏️ 筆記模式：關</button>
+      </div>
+      <div class="mm-keypad" id="gmm-keypad"></div>
+    </div>
+
+    <!-- PANEL 3: 6x6 SUDOKU -->
+    <div class="game-panel" id="panel-gsdk">
+      <div class="status-strip">
+        <span>難度：
+          <select id="gsdk-diff" onchange="gsdkNew()" style="background:transparent;color:var(--text-primary);border:none;font-weight:700;">
+            <option value="easy">入門</option>
+            <option value="hard">進階</option>
+          </select>
+        </span>
+        <button class="btn btn-secondary btn-sm" id="gsdk-conflict-btn" onclick="gsdkToggleConflict()">衝突檢查：開</button>
+        <button class="btn btn-secondary btn-sm" onclick="gsdkNew()">新題目</button>
+      </div>
+      <div class="sudoku-grid" id="gsdk-grid"></div>
+      <div class="sdk-pad" id="gsdk-pad"></div>
+      <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px;">
+        <button class="btn btn-secondary" id="gsdk-note-btn" onclick="gsdkToggleNote()">📝 草稿筆記：關</button>
+        <button class="btn btn-secondary" onclick="gsdkErase()">⌫ 清除格內</button>
+      </div>
+    </div>
+
+    <!-- PANEL 4: 15 PUZZLE -->
+    <div class="game-panel" id="panel-gpz">
+      <div class="status-strip">
+        <span>步數：<strong id="gpz-moves">0</strong></span>
+        <span>時間：<strong id="gpz-time">0s</strong></span>
+        <button class="btn btn-secondary btn-sm" onclick="gpzNew()">重新洗牌</button>
+      </div>
+      <div class="puzzle-board" id="gpz-board"></div>
+      <p style="text-align:center;font-size:12px;color:var(--text-secondary);">支援上下左右手勢滑動，或直接點擊方塊推動整排</p>
+    </div>
+
+    <!-- PANEL 5: GOBBLET TIC-TAC-TOE -->
+    <div class="game-panel" id="panel-ggb">
+      <div class="status-strip">
+        <span>AI 難度：
+          <select id="ggb-ai" onchange="ggbNew()" style="background:transparent;color:var(--text-primary);border:none;font-weight:700;">
+            <option value="easy">入門 AI</option>
+            <option value="hard" selected>大師 AI</option>
+          </select>
+        </span>
+        <span id="ggb-turn" style="color:var(--accent-cyan);">輪到你（藍方）</span>
+        <button class="btn btn-secondary btn-sm" onclick="ggbNew()">重開</button>
+      </div>
+      <div class="gobblet-board" id="ggb-board"></div>
+      <div class="gb-dock" id="ggb-dock"></div>
+      <p style="text-align:center;font-size:12px;color:var(--text-secondary);">先選下方棋子尺寸，再點擊棋盤（大棋可蓋掉對方中小棋）</p>
+    </div>
+
+    <!-- PANEL 6: LIGHTS OUT -->
+    <div class="game-panel" id="panel-glt">
+      <div class="status-strip">
+        <span>難度：
+          <select id="glt-diff" onchange="gltNew()" style="background:transparent;color:var(--text-primary);border:none;font-weight:700;">
+            <option value="5">5 步解</option>
+            <option value="8" selected>8 步解</option>
+            <option value="12">12 步解</option>
+          </select>
+        </span>
+        <span>已走：<strong id="glt-moves">0</strong> 步</span>
+        <button class="btn btn-secondary btn-sm" onclick="gltNew()">新關卡</button>
+      </div>
+      <div class="lights-grid" id="glt-grid"></div>
+      <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px;">
+        <button class="btn btn-secondary" onclick="gltReset()">🔄 還原初始</button>
+        <button class="btn btn-primary" onclick="gltHint()">💡 提示最佳一步</button>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- RULES MODAL -->
+<div class="modal-overlay" id="rulesModal" onclick="if(event.target===this) closeRules()">
+  <div class="modal-card">
+    <div class="modal-header">
+      <h3 id="rulesTitle">遊戲玩法說明</h3>
+      <button class="icon-btn" onclick="closeRules()">✕</button>
+    </div>
+    <div id="rulesBody"></div>
+    <button class="btn btn-primary" style="width:100%;" onclick="closeRules()">明白，開始挑戰！</button>
   </div>
+</div>
 
-  <script>
-    (() => {
-      'use strict';
+<!-- VICTORY / RESULT MODAL -->
+<div class="modal-overlay" id="victoryModal">
+  <div class="modal-card" style="text-align:center;">
+    <div style="font-size:42px; margin-bottom:6px;" id="vicEmoji">🎉</div>
+    <h3 style="font-size:20px; font-weight:900; margin-bottom:4px;" id="vicTitle">挑戰成功！</h3>
+    <p style="font-size:13px; color:var(--text-secondary);" id="vicSub">太厲害了，繼續保持連勝！</p>
+    <div class="victory-stats" id="vicStats"></div>
+    <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px;">
+      <button class="btn btn-secondary" onclick="closeVictory(); goHome();">返回大廳</button>
+      <button class="btn btn-primary" id="vicNextBtn">下一局</button>
+    </div>
+  </div>
+</div>
 
-      /* =========================================================================
-       * 1. GENERATE APP ICON (SVG -> PNG DATA URI) & PWA MANIFEST
-       * ========================================================================= */
-      function initAppIconAndManifest() {
-        try {
-          const svgEl = document.getElementById('app-logo-svg');
-          const svgData = new XMLSerializer().serializeToString(svgEl);
-          const svgBlob = new Blob([svgData], { type: 'image/svg+xml;charset=utf-8' });
-          const url = URL.createObjectURL(svgBlob);
-          const img = new Image();
-          img.onload = () => {
-            const canvas = document.createElement('canvas');
-            canvas.width = 512;
-            canvas.height = 512;
-            const ctx = canvas.getContext('2d');
-            ctx.drawImage(img, 0, 0, 512, 512);
-            const pngUri = canvas.toDataURL('image/png');
-            document.getElementById('apple-touch-icon').href = pngUri;
-            document.getElementById('favicon').href = pngUri;
+<div class="toast" id="toast"></div>
 
-            const manifest = {
-              name: '腦力霓虹館 · 6合1單機益智合集',
-              short_name: '腦力霓虹館',
-              start_url: '.',
-              display: 'standalone',
-              background_color: '#070a12',
-              theme_color: '#090d16',
-              icons: [{ src: pngUri, sizes: '512x512', type: 'image/png' }]
-            };
-            const manifestBlob = new Blob([JSON.stringify(manifest)], { type: 'application/json' });
-            document.getElementById('web-manifest').href = URL.createObjectURL(manifestBlob);
-            URL.revokeObjectURL(url);
-          };
-          img.src = url;
-        } catch (e) {
-          console.warn('Icon generation skipped:', e);
-        }
-      }
+<script>
+/* ==================== SAFE STORAGE & STATE ==================== */
+const memStore = {};
+function safeGet(k, def) {
+  try {
+    const v = localStorage.getItem(k);
+    return v !== null ? JSON.parse(v) : def;
+  } catch (e) {
+    return k in memStore ? memStore[k] : def;
+  }
+}
+function safeSet(k, v) {
+  memStore[k] = v;
+  try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {}
+}
 
-      /* =========================================================================
-       * 2. AUDIO SYNTHESIZER (WEB AUDIO API) & HAPTICS
-       * ========================================================================= */
-      let soundEnabled = true;
-      let audioCtx = null;
+let stats = safeGet('nba_stats_v2', {
+  g24Streak: 0, g24Wins: 0,
+  gmmWins: 0,
+  gsdkWins: 0,
+  gpzWins: 0, gpzBest: null,
+  ggbWins: 0,
+  gltWins: 0
+});
+function saveStats() {
+  safeSet('nba_stats_v2', stats);
+  updateHubBadges();
+}
 
-      function playTone(freq, type = 'sine', duration = 0.08, vol = 0.08, delay = 0) {
-        if (!soundEnabled) return;
-        try {
-          if (!audioCtx) {
-            const Ctx = window.AudioContext || window.webkitAudioContext;
-            if (Ctx) audioCtx = new Ctx();
-          }
-          if (!audioCtx) return;
-          if (audioCtx.state === 'suspended') audioCtx.resume();
+/* ==================== THEME & AUDIO ==================== */
+let currentTheme = safeGet('nba_theme', window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark');
+let soundOn = safeGet('nba_sound', true);
 
-          const now = audioCtx.currentTime + delay;
-          const osc = audioCtx.createOscillator();
-          const gain = audioCtx.createGain();
-          osc.type = type;
-          osc.frequency.setValueAtTime(freq, now);
-          gain.gain.setValueAtTime(vol, now);
-          gain.gain.exponentialRampToValueAtTime(0.0001, now + duration);
-          osc.connect(gain);
-          gain.connect(audioCtx.destination);
-          osc.start(now);
-          osc.stop(now + duration + 0.01);
-        } catch (_) {}
-      }
+function applyTheme() {
+  document.documentElement.setAttribute('data-theme', currentTheme);
+  document.getElementById('themeBtn').textContent = currentTheme === 'dark' ? '🌙' : '☀️';
+  document.getElementById('metaThemeColor').setAttribute('content', currentTheme === 'dark' ? '#0b1120' : '#f1f5f9');
+}
+function toggleTheme() {
+  currentTheme = currentTheme === 'dark' ? 'light' : 'dark';
+  safeSet('nba_theme', currentTheme);
+  applyTheme();
+  playTone(520, 0.06);
+}
+function toggleSound() {
+  soundOn = !soundOn;
+  safeSet('nba_sound', soundOn);
+  document.getElementById('soundBtn').textContent = soundOn ? '🔊' : '🔇';
+  if (soundOn) playTone(600, 0.06);
+}
 
-      const sfx = {
-        tap() { playTone(520, 'sine', 0.05, 0.06); haptic(10); },
-        pop() { playTone(680, 'triangle', 0.08, 0.08); haptic(15); },
-        err() { playTone(180, 'sawtooth', 0.16, 0.07); haptic([30, 40, 30]); },
-        win() {
-          playTone(523.25, 'triangle', 0.14, 0.1, 0);
-          playTone(659.25, 'triangle', 0.14, 0.1, 0.09);
-          playTone(783.99, 'triangle', 0.16, 0.1, 0.18);
-          playTone(1046.5, 'triangle', 0.32, 0.12, 0.27);
-          haptic([25, 35, 50]);
-        }
-      };
+let audioCtx = null;
+function playTone(freq = 440, dur = 0.07, type = 'sine') {
+  if (!soundOn) return;
+  try {
+    if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+    if (audioCtx.state === 'suspended') audioCtx.resume();
+    const osc = audioCtx.createOscillator();
+    const gain = audioCtx.createGain();
+    osc.type = type;
+    osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
+    gain.gain.setValueAtTime(0.08, audioCtx.currentTime);
+    gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + dur);
+    osc.connect(gain);
+    gain.connect(audioCtx.destination);
+    osc.start();
+    osc.stop(audioCtx.currentTime + dur);
+  } catch (e) {}
+  if (navigator.vibrate) { try { navigator.vibrate(12); } catch (e) {} }
+}
 
-      function haptic(pattern) {
-        if (navigator.vibrate) {
-          try { navigator.vibrate(pattern); } catch (_) {}
-        }
-      }
+function playWinSound() {
+  [523, 659, 784, 1046].forEach((f, i) => setTimeout(() => playTone(f, 0.12, 'triangle'), i * 80));
+}
 
-      /* =========================================================================
-       * 3. LOCAL STORAGE STATS
-       * ========================================================================= */
-      const STORAGE_KEY = 'neon_brain_arcade_stats_v1';
-      const defaultStats = {
-        g24Wins: 0,
-        g24Streak: 0,
-        gmmWins: 0,
-        gsdWins: 0,
-        g15Wins: 0,
-        g15BestMoves: null,
-        ggobWins: 0,
-        glightWins: 0
-      };
-      let stats = { ...defaultStats };
-      try {
-        const saved = JSON.parse(localStorage.getItem(STORAGE_KEY));
-        if (saved) stats = { ...defaultStats, ...saved };
-      } catch (_) {}
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  clearTimeout(t._timer);
+  t._timer = setTimeout(() => t.classList.remove('show'), 2200);
+}
 
-      function saveStats() {
-        try { localStorage.setItem(STORAGE_KEY, JSON.stringify(stats)); } catch (_) {}
-        updateStatDisplays();
-      }
+/* ==================== NAVIGATION & MODALS ==================== */
+const GAME_META = {
+  g24: {
+    title: '撲克 24 點',
+    rules: `
+      <ul class="rule-list">
+        <li><strong>點數規定：</strong>A = 1，2～10 按牌面計算，<strong>J、Q、K 均算作 10</strong>。</li>
+        <li><strong>合併操作：</strong>依序點選「第一張牌 → 運算符號 → 第二張牌」，兩張牌會自動合併成新數值，最終湊出 <strong>24</strong> 即過關（支援分數運算）。</li>
+        <li><strong>無解也是一種答案：</strong>隨機抽牌約有 20% 機率無解；若確認無解，直接按「🚫 判定無解」同樣算勝出！</li>
+      </ul>
+      <div class="rule-example">
+        <strong>範例：</strong>抽到 <code>3, 3, 8, 8</code><br>
+        先算 <code>8 ÷ 3 = 8/3</code>，再算 <code>3 − 8/3 = 1/3</code>，最後 <code>8 ÷ (1/3) = 24</code>。
+      </div>`
+  },
+  gmm: {
+    title: '四位密碼破譯',
+    rules: `
+      <ul class="rule-list">
+        <li><strong>密碼規則：</strong>系統隨機生成 4 位數字（0–9），<strong>允許重複數字</strong>（例如 <code>1128</code>），你有 8 次破譯機會。</li>
+        <li><strong>燈號意義：</strong><span style="color:var(--status-green);font-weight:700;">綠燈</span>＝數字與位置全對；<span style="color:var(--status-yellow);font-weight:700;">黃燈</span>＝密碼含此數字但位置錯；<span style="color:var(--status-red);font-weight:700;">紅燈</span>＝不存在。</li>
+        <li><strong>筆記模式：</strong>開啟「✏️ 筆記模式」後點擊鍵盤，可在「正常 → 手動排除 ✕ → 重點標記 ★」間切換。</li>
+      </ul>
+      <div class="rule-example">
+        <strong>重複數字範例：</strong>假設正確密碼為 <code>1520</code>（只有一個 1），你猜 <code>1109</code>：
+        <div class="demo-pills">
+          <div class="demo-pill" style="background:var(--status-green);">1</div>
+          <div class="demo-pill" style="background:var(--status-red);">1</div>
+          <div class="demo-pill" style="background:var(--status-yellow);">0</div>
+          <div class="demo-pill" style="background:var(--status-red);">9</div>
+        </div>
+        第 1 個 <code>1</code> 位置正確亮綠燈；第 2 個 <code>1</code> 因密碼無多餘的 1 而亮紅燈。
+      </div>`
+  },
+  gsdk: {
+    title: '迷你 6×6 數獨',
+    rules: `
+      <ul class="rule-list">
+        <li><strong>基本規則：</strong>在 6×6 格子內填入 <strong>1 至 6</strong>，使<strong>每一橫行、每一直列、每個 2×3 粗線宮格</strong>內數字均不重複。</li>
+        <li><strong>智能高亮：</strong>點選任一數字格，盤面會自動標示同行/列/宮格與所有相同數字，方便快速推理。</li>
+        <li><strong>草稿筆記：</strong>開啟「📝 草稿筆記」可在單格內記錄多個候選小數字。</li>
+      </ul>`
+  },
+  gpz: {
+    title: '數字華容道',
+    rules: `
+      <ul class="rule-list">
+        <li><strong>過關目標：</strong>將打亂的 1 至 15 方塊依序排列，空格留在右下角。</li>
+        <li><strong>單手操作：</strong>直接在棋盤上<strong>上下左右滑動</strong>將方塊推入空格，或直接<strong>點擊與空格同行/列的方塊</strong>一次推動整排。</li>
+      </ul>`
+  },
+  ggb: {
+    title: '吞噬井字棋',
+    rules: `
+      <ul class="rule-list">
+        <li><strong>獲勝條件：</strong>率先將己方 3 枚棋子連成橫、直或斜線即勝。</li>
+        <li><strong>大小覆蓋規則：</strong>雙方各有大(3)、中(2)、小(1) 各 2 枚棋子。<strong>大棋可直接蓋掉（吞噬）對方的中/小棋</strong>，中棋可蓋掉小棋；同尺寸不可互蓋。</li>
+        <li><strong>移動規則：</strong>除了從下方棋庫放新棋，也可點擊棋盤上己方最上層的棋子移動到新位置（注意：移開後下方被蓋住的棋子會重新顯現！）。</li>
+      </ul>`
+  },
+  glt: {
+    title: '燈光全滅 5×5',
+    rules: `
+      <ul class="rule-list">
+        <li><strong>連動開關：</strong>點擊 5×5 矩陣中的任一盞燈，<strong>該燈與其上下左右相鄰的燈</strong>都會同時反轉狀態（亮變暗、暗變亮）。</li>
+        <li><strong>過關目標：</strong>將盤面上所有黃色亮燈全部熄滅。卡關時可按「💡 提示最佳一步」顯示精確解題點位。</li>
+      </ul>`
+  }
+};
 
-      function updateStatDisplays() {
-        document.getElementById('g24-streak').textContent = stats.g24Streak;
-        document.getElementById('g24-wins').textContent = stats.g24Wins;
-        document.getElementById('gmm-wins').textContent = stats.gmmWins;
-        document.getElementById('gsd-wins').textContent = stats.gsdWins;
-        document.getElementById('g15-best').textContent = stats.g15BestMoves ?? '-';
-        document.getElementById('ggob-wins').textContent = stats.ggobWins;
-        document.getElementById('glight-wins').textContent = stats.glightWins;
-      }
+let activeGame = null;
 
-      /* =========================================================================
-       * 4. NAVIGATION & HEADER CONTROLS
-       * ========================================================================= */
-      const navPills = document.querySelectorAll('.nav-pill');
-      const gameViews = document.querySelectorAll('.game-view');
+function updateHubBadges() {
+  const total = stats.g24Wins + stats.gmmWins + stats.gsdkWins + stats.gpzWins + stats.ggbWins + stats.gltWins;
+  document.getElementById('totalWinsBadge').textContent = `總通關：${total}`;
+  document.getElementById('badge-g24').textContent = `連勝 ${stats.g24Streak}`;
+  document.getElementById('badge-gmm').textContent = `通關 ${stats.gmmWins}`;
+  document.getElementById('badge-gsdk').textContent = `通關 ${stats.gsdkWins}`;
+  document.getElementById('badge-gpz').textContent = stats.gpzBest ? `最佳 ${stats.gpzBest}步` : '最佳 --';
+  document.getElementById('badge-ggb').textContent = `勝場 ${stats.ggbWins}`;
+  document.getElementById('badge-glt').textContent = `通關 ${stats.gltWins}`;
+}
 
-      navPills.forEach(pill => {
-        pill.addEventListener('click', () => {
-          sfx.tap();
-          const target = pill.dataset.game;
-          navPills.forEach(p => p.classList.toggle('active', p === pill));
-          gameViews.forEach(v => v.classList.toggle('active', v.id === `view-${target}`));
-          pill.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
-        });
-      });
+function goHome() {
+  activeGame = null;
+  document.getElementById('hubView').style.display = 'flex';
+  document.getElementById('gameView').style.display = 'none';
+  document.getElementById('hubHeaderLeft').style.display = 'flex';
+  document.getElementById('gameHeaderLeft').style.display = 'none';
+  document.getElementById('helpBtn').style.display = 'none';
+  updateHubBadges();
+  playTone(380, 0.05);
+}
 
-      const btnSound = document.getElementById('btn-sound');
-      btnSound.addEventListener('click', () => {
-        soundEnabled = !soundEnabled;
-        btnSound.classList.toggle('active', soundEnabled);
-        btnSound.innerHTML = soundEnabled
-          ? `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon><path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path><path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path></svg>`
-          : `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon><line x1="23" y1="9" x2="17" y2="15"></line><line x1="17" y1="9" x2="23" y2="15"></line></svg>`;
-        if (soundEnabled) sfx.tap();
-      });
+function launchGame(id) {
+  activeGame = id;
+  document.getElementById('hubView').style.display = 'none';
+  document.getElementById('gameView').style.display = 'flex';
+  document.getElementById('hubHeaderLeft').style.display = 'none';
+  document.getElementById('gameHeaderLeft').style.display = 'flex';
+  document.getElementById('helpBtn').style.display = 'inline-flex';
+  document.getElementById('currentGameTitle').textContent = GAME_META[id].title;
 
-      const statsModal = document.getElementById('stats-modal');
-      document.getElementById('btn-stats').addEventListener('click', () => {
-        sfx.tap();
-        const rows = [
-          { title: '🎴 撲克 24 點', sub: `目前連勝：${stats.g24Streak} 局`, val: `${stats.g24Wins} 勝` },
-          { title: '🔐 四位密碼破譯', sub: '0–9 可重複密碼', val: `${stats.gmmWins} 勝` },
-          { title: '🔢 迷你 6×6 數獨', sub: '2×3 宮格邏輯推理', val: `${stats.gsdWins} 勝` },
-          { title: '🧩 數字華容道', sub: `最佳步數：${stats.g15BestMoves ?? '尚無紀錄'}`, val: `${stats.g15Wins} 勝` },
-          { title: '⭕ 吞噬井字棋', sub: '戰勝智能 AI 紀錄', val: `${stats.ggobWins} 勝` },
-          { title: '💡 燈光全滅 5×5', sub: '矩陣關燈挑戰', val: `${stats.glightWins} 勝` }
+  document.querySelectorAll('.qs-pill').forEach(p => {
+    p.classList.toggle('active', p.dataset.game === id);
+    if (p.dataset.game === id) p.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
+  });
+  document.querySelectorAll('.game-panel').forEach(panel => {
+    panel.classList.toggle('active', panel.id === 'panel-' + id);
+  });
+  playTone(500, 0.05);
+}
+
+function openRules() {
+  if (!activeGame) return;
+  document.getElementById('rulesTitle').textContent = GAME_META[activeGame].title + ' · 玩法說明';
+  document.getElementById('rulesBody').innerHTML = GAME_META[activeGame].rules;
+  document.getElementById('rulesModal').classList.add('show');
+}
+function closeRules() {
+  document.getElementById('rulesModal').classList.remove('show');
+}
+
+function showVictory(emoji, title, sub, statPairs, nextCallback) {
+  playWinSound();
+  document.getElementById('vicEmoji').textContent = emoji;
+  document.getElementById('vicTitle').textContent = title;
+  document.getElementById('vicSub').textContent = sub;
+  document.getElementById('vicStats').innerHTML = statPairs.map(s => `
+    <div class="v-stat-box">
+      <div class="v-stat-val">${s[0]}</div>
+      <div class="v-stat-lbl">${s[1]}</div>
+    </div>
+  `).join('');
+  const btn = document.getElementById('vicNextBtn');
+  btn.onclick = () => { closeVictory(); nextCallback(); };
+  document.getElementById('victoryModal').classList.add('show');
+}
+function closeVictory() {
+  document.getElementById('victoryModal').classList.remove('show');
+}
+
+/* ==================== GAME 1: 24 POINT ENGINE ==================== */
+function gcd(a, b) { return b === 0 ? Math.abs(a) : gcd(b, a % b); }
+class Frac {
+  constructor(n, d = 1) {
+    if (d < 0) { n = -n; d = -d; }
+    const g = gcd(n, d);
+    this.n = n / g;
+    this.d = d / g;
+  }
+  add(o) { return new Frac(this.n * o.d + o.n * this.d, this.d * o.d); }
+  sub(o) { return new Frac(this.n * o.d - o.n * this.d, this.d * o.d); }
+  mul(o) { return new Frac(this.n * o.n, this.d * o.d); }
+  div(o) { return o.n === 0 ? null : new Frac(this.n * o.d, this.d * o.n); }
+  eq(val) { return this.d === 1 && this.n === val; }
+  str() { return this.d === 1 ? `${this.n}` : `${this.n}/${this.d}`; }
+}
+
+function solve24(nums) {
+  const items = nums.map(v => ({ f: new Frac(v), expr: `${v}` }));
+  function dfs(arr) {
+    if (arr.length === 1) return arr[0].f.eq(24) ? arr[0].expr : null;
+    for (let i = 0; i < arr.length; i++) {
+      for (let j = 0; j < arr.length; j++) {
+        if (i === j) continue;
+        const rest = arr.filter((_, idx) => idx !== i && idx !== j);
+        const a = arr[i], b = arr[j];
+        const ops = [
+          { f: a.f.add(b.f), e: `(${a.expr} + ${b.expr})` },
+          { f: a.f.sub(b.f), e: `(${a.expr} − ${b.expr})` },
+          { f: a.f.mul(b.f), e: `(${a.expr} × ${b.expr})` },
+          { f: a.f.div(b.f), e: `(${a.expr} ÷ ${b.expr})` }
         ];
-        document.getElementById('stats-list').innerHTML = rows.map(r => `
-          <div class="stat-row">
-            <div>
-              <div class="stat-row-title">${r.title}</div>
-              <div class="stat-row-sub">${r.sub}</div>
-            </div>
-            <div class="stat-row-num">${r.val}</div>
-          </div>
-        `).join('');
-        statsModal.classList.add('open');
-      });
-
-      document.getElementById('btn-close-modal').addEventListener('click', () => {
-        sfx.tap();
-        statsModal.classList.remove('open');
-      });
-      statsModal.addEventListener('click', (e) => {
-        if (e.target === statsModal) statsModal.classList.remove('open');
-      });
-
-      /* =========================================================================
-       * GAME 1: 撲克 24 點 (A=1, J/Q/K=10, EXACT RATIONAL SOLVER & NO SOLUTION)
-       * ========================================================================= */
-      const Game24 = (() => {
-        const SUITS = [
-          { sym: '♠', red: false },
-          { sym: '♥', red: true },
-          { sym: '♦', red: true },
-          { sym: '♣', red: false }
-        ];
-        const RANKS = [
-          { label: 'A', val: 1 },
-          { label: '2', val: 2 },
-          { label: '3', val: 3 },
-          { label: '4', val: 4 },
-          { label: '5', val: 5 },
-          { label: '6', val: 6 },
-          { label: '7', val: 7 },
-          { label: '8', val: 8 },
-          { label: '9', val: 9 },
-          { label: '10', val: 10 },
-          { label: 'J', val: 10 },
-          { label: 'Q', val: 10 },
-          { label: 'K', val: 10 }
-        ];
-
-        // Exact Rational Arithmetic Helpers
-        function gcd(a, b) {
-          a = Math.abs(a); b = Math.abs(b);
-          while (b !== 0) { const t = b; b = a % b; a = t; }
-          return a || 1;
+        for (const op of ops) {
+          if (!op.f) continue;
+          const res = dfs([...rest, { f: op.f, expr: op.e }]);
+          if (res) return res;
         }
-        function makeFrac(n, d = 1) {
-          if (d === 0) return null;
-          if (d < 0) { n = -n; d = -d; }
-          if (n === 0) return { n: 0, d: 1 };
-          const g = gcd(n, d);
-          return { n: n / g, d: d / g };
-        }
-        function fracToStr(f) {
-          return f.d === 1 ? `${f.n}` : `${f.n}/${f.d}`;
-        }
-        function calcFrac(a, b, op) {
-          switch (op) {
-            case '+': return makeFrac(a.n * b.d + b.n * a.d, a.d * b.d);
-            case '-': return makeFrac(a.n * b.d - b.n * a.d, a.d * b.d);
-            case '*': return makeFrac(a.n * b.n, a.d * b.d);
-            case '/': return b.n === 0 ? null : makeFrac(a.n * b.d, a.d * b.n);
-          }
-          return null;
-        }
+      }
+    }
+    return null;
+  }
+  return dfs(items);
+}
 
-        // Recursive exact solver returning one valid solution string or null
-        function solve24(items) {
-          if (items.length === 1) {
-            return (items[0].frac.d === 1 && items[0].frac.n === 24) ? items[0].expr : null;
-          }
-          const ops = ['+', '-', '*', '/'];
-          const opDisp = { '+': '+', '-': '−', '*': '×', '/': '÷' };
-          for (let i = 0; i < items.length; i++) {
-            for (let j = 0; j < items.length; j++) {
-              if (i === j) continue;
-              const rest = items.filter((_, idx) => idx !== i && idx !== j);
-              for (const op of ops) {
-                // Skip commutative duplicates
-                if ((op === '+' || op === '*') && i > j) continue;
-                const res = calcFrac(items[i].frac, items[j].frac, op);
-                if (!res) continue;
-                const nextExpr = items.length === 2
-                  ? `${items[i].expr} ${opDisp[op]} ${items[j].expr}`
-                  : `(${items[i].expr} ${opDisp[op]} ${items[j].expr})`;
-                const sol = solve24([...rest, { frac: res, expr: nextExpr }]);
-                if (sol) return sol;
-              }
-            }
-          }
-          return null;
-        }
+const SUITS = [
+  { sym: '♠', red: false }, { sym: '♥', red: true },
+  { sym: '♣', red: false }, { sym: '♦', red: true }
+];
+const RANKS = [
+  { label: 'A', val: 1 }, { label: '2', val: 2 }, { label: '3', val: 3 },
+  { label: '4', val: 4 }, { label: '5', val: 5 }, { label: '6', val: 6 },
+  { label: '7', val: 7 }, { label: '8', val: 8 }, { label: '9', val: 9 },
+  { label: '10', val: 10 }, { label: 'J', val: 10 }, { label: 'Q', val: 10 }, { label: 'K', val: 10 }
+];
 
-        let initialDeckCards = [];
-        let cards = [];
-        let history = [];
-        let selectedIdx = null;
-        let selectedOp = null;
-        let cachedSolution = null;
-        let roundOver = false;
+let g24Initial = [], g24History = [], g24SelIdx = null, g24SelOp = null, g24Solution = null;
 
-        const cardsEl = document.getElementById('g24-cards');
-        const bannerEl = document.getElementById('g24-banner');
-        const opBtns = document.querySelectorAll('#g24-ops .op-btn');
+function g24New() {
+  const deck = [];
+  SUITS.forEach(s => RANKS.forEach(r => deck.push({ ...r, suit: s.sym, red: s.red })));
+  for (let i = deck.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [deck[i], deck[j]] = [deck[j], deck[i]];
+  }
+  const picked = deck.slice(0, 4);
+  g24Initial = picked.map((c, idx) => ({
+    id: idx, f: new Frac(c.val), label: c.label, suit: c.suit, red: c.red, merged: false, expr: c.label
+  }));
+  g24Solution = solve24(picked.map(c => c.val));
+  g24Reset(true);
+}
 
-        function setBanner(text, type = '') {
-          bannerEl.textContent = text;
-          bannerEl.className = `banner ${type}`;
-        }
+function g24Reset(silent = false) {
+  g24History = [g24Initial.map(c => ({ ...c }))];
+  g24SelIdx = null;
+  g24SelOp = null;
+  document.getElementById('g24-hint').style.display = 'none';
+  if (!silent) playTone(400, 0.05);
+  g24Render();
+}
 
-        function dealNew() {
-          // Build 52-card deck
-          const deck = [];
-          for (const s of SUITS) {
-            for (const r of RANKS) {
-              deck.push({ suit: s.sym, red: s.red, label: r.label, val: r.val });
-            }
-          }
-          for (let i = deck.length - 1; i > 0; i--) {
-            const j = Math.floor(Math.random() * (i + 1));
-            [deck[i], deck[j]] = [deck[j], deck[i]];
-          }
-          initialDeckCards = deck.slice(0, 4).map((c, idx) => ({
-            id: idx,
-            ...c,
-            frac: makeFrac(c.val, 1),
-            expr: `${c.val}`,
-            merged: false,
-            used: false
-          }));
-          cachedSolution = solve24(initialDeckCards.map(c => ({ frac: c.frac, expr: c.expr })));
-          resetHand(false);
-        }
+function g24Undo() {
+  if (g24History.length <= 1) return showToast('已經是初始牌面');
+  g24History.pop();
+  g24SelIdx = null;
+  g24SelOp = null;
+  playTone(360, 0.05);
+  g24Render();
+}
 
-        function resetHand(playSound = true) {
-          if (playSound) sfx.tap();
-          cards = initialDeckCards.map(c => ({ ...c }));
-          history = [];
-          selectedIdx = null;
-          selectedOp = null;
-          roundOver = false;
-          setBanner('點選一張牌 → 選運算符 → 點另一張牌合併');
-          render();
-        }
+function g24SelectCard(idx) {
+  const curr = g24History[g24History.length - 1];
+  if (g24SelIdx === null) {
+    g24SelIdx = idx;
+    playTone(520, 0.04);
+  } else if (g24SelIdx === idx) {
+    g24SelIdx = null;
+    g24SelOp = null;
+    playTone(380, 0.04);
+  } else if (g24SelOp === null) {
+    g24SelIdx = idx;
+    playTone(520, 0.04);
+  } else {
+    const a = curr[g24SelIdx], b = curr[idx];
+    let resF = null;
+    const opSym = { '+': '+', '-': '−', '*': '×', '/': '÷' }[g24SelOp];
+    if (g24SelOp === '+') resF = a.f.add(b.f);
+    if (g24SelOp === '-') resF = a.f.sub(b.f);
+    if (g24SelOp === '*') resF = a.f.mul(b.f);
+    if (g24SelOp === '/') resF = a.f.div(b.f);
+    if (!resF) { showToast('不能除以 0！'); return; }
 
-        function render() {
-          opBtns.forEach(b => b.classList.toggle('active', b.dataset.op === selectedOp));
-          cardsEl.innerHTML = cards.map((c, idx) => {
-            const isSel = selectedIdx === idx;
-            const is24 = !c.used && cards.filter(x => !x.used).length === 1 && c.frac.d === 1 && c.frac.n === 24;
-            const classes = [
-              'poker-card',
-              c.used ? 'used' : '',
-              isSel ? 'selected' : '',
-              c.merged ? 'merged' : '',
-              is24 ? 'goal-24' : ''
-            ].join(' ');
-
-            if (!c.merged) {
-              const suitCls = c.red ? 'suit-red' : 'suit-black';
-              return `
-                <div class="${classes}" data-idx="${idx}">
-                  <div class="card-corner ${suitCls}">${c.label}<br>${c.suit}</div>
-                  <div class="card-center-val ${suitCls}">${c.val}</div>
-                  <div class="card-corner-br ${suitCls}">${c.label}<br>${c.suit}</div>
-                </div>
-              `;
-            } else {
-              return `
-                <div class="${classes}" data-idx="${idx}">
-                  <div class="card-center-val" style="color:#e9d5ff;">${fracToStr(c.frac)}</div>
-                  <div class="card-sub-badge">${c.expr}</div>
-                </div>
-              `;
-            }
-          }).join('');
-
-          cardsEl.querySelectorAll('.poker-card').forEach(el => {
-            el.addEventListener('click', () => onCardClick(Number(el.dataset.idx)));
-          });
-        }
-
-        function onCardClick(idx) {
-          if (roundOver || cards[idx].used) return;
-          if (selectedIdx === null) {
-            sfx.tap();
-            selectedIdx = idx;
-            render();
-            return;
-          }
-          if (selectedIdx === idx) {
-            sfx.tap();
-            selectedIdx = null;
-            selectedOp = null;
-            render();
-            return;
-          }
-          if (!selectedOp) {
-            sfx.tap();
-            selectedIdx = idx;
-            render();
-            return;
-          }
-
-          // Perform merge: cards[selectedIdx] (op) cards[idx]
-          const a = cards[selectedIdx];
-          const b = cards[idx];
-          const res = calcFrac(a.frac, b.frac, selectedOp);
-          if (!res) {
-            sfx.err();
-            setBanner('不能除以 0！請重新選擇運算', 'warn');
-            selectedOp = null;
-            render();
-            return;
-          }
-
-          history.push(cards.map(c => ({ ...c })));
-          const opDisp = { '+': '+', '-': '−', '*': '×', '/': '÷' }[selectedOp];
-          cards[selectedIdx].used = true;
-          cards[idx] = {
-            ...b,
-            frac: res,
-            expr: `${a.expr}${opDisp}${b.expr}`,
-            merged: true
-          };
-          selectedIdx = idx;
-          selectedOp = null;
-          sfx.pop();
-
-          const remaining = cards.filter(c => !c.used);
-          if (remaining.length === 1) {
-            const final = remaining[0].frac;
-            if (final.d === 1 && final.n === 24) {
-              roundOver = true;
-              stats.g24Wins++;
-              stats.g24Streak++;
-              saveStats();
-              sfx.win();
-              setBanner(`🎉 漂亮！成功算出 24：${remaining[0].expr} = 24`, 'win');
-            } else {
-              sfx.err();
-              setBanner(`結果為 ${fracToStr(final)}，不是 24，按「退一步」或「重置」再試！`, 'warn');
-            }
-          } else {
-            setBanner(`已合併為 ${fracToStr(res)}，繼續運算！`);
-          }
-          render();
-        }
-
-        opBtns.forEach(btn => {
-          btn.addEventListener('click', () => {
-            if (roundOver) return;
-            if (selectedIdx === null) {
-              // Auto-select first available card if none selected
-              const firstAvail = cards.findIndex(c => !c.used);
-              if (firstAvail !== -1) selectedIdx = firstAvail;
-            }
-            sfx.tap();
-            selectedOp = btn.dataset.op;
-            render();
-          });
+    const next = [];
+    curr.forEach((c, i) => {
+      if (i === g24SelIdx) {
+        next.push({
+          id: Date.now(), f: resF, label: resF.str(), suit: '', red: false,
+          merged: true, expr: `(${a.expr}${opSym}${b.expr})`
         });
-
-        document.getElementById('g24-undo').addEventListener('click', () => {
-          if (history.length === 0 || roundOver) return;
-          sfx.tap();
-          cards = history.pop();
-          selectedIdx = null;
-          selectedOp = null;
-          setBanner('已退回上一步');
-          render();
-        });
-
-        document.getElementById('g24-reset').addEventListener('click', () => resetHand(true));
-
-        document.getElementById('g24-new').addEventListener('click', () => {
-          sfx.tap();
-          dealNew();
-        });
-
-        document.getElementById('g24-nosol').addEventListener('click', () => {
-          if (roundOver) return;
-          roundOver = true;
-          if (!cachedSolution) {
-            stats.g24Wins++;
-            stats.g24Streak++;
-            saveStats();
-            sfx.win();
-            setBanner('🎯 判斷完全正確！這組牌確實「無解」(+1 連勝)', 'win');
-          } else {
-            stats.g24Streak = 0;
-            saveStats();
-            sfx.err();
-            setBanner(`❌ 其實有解喔！參考解法：${cachedSolution} = 24`, 'lose');
-          }
-          render();
-        });
-
-        document.getElementById('g24-hint').addEventListener('click', () => {
-          sfx.tap();
-          if (!cachedSolution) {
-            setBanner('💡 提示：這組牌無論怎麼排列組合都湊不出 24 喔！', 'warn');
-          } else {
-            setBanner(`💡 參考解法：${cachedSolution} = 24`, 'win');
-          }
-        });
-
-        dealNew();
-      })();
-
-      /* =========================================================================
-       * GAME 2: 四位密碼破譯 (0-9 REPEATING ALLOWED, EXACT WORDLE MULTI-COUNT)
-       * ========================================================================= */
-      const GameMastermind = (() => {
-        const MAX_ROWS = 8;
-        let secret = [];
-        let guesses = []; // [{ digits: [], states: ['green'|'yellow'|'red'] }]
-        let currentInput = [];
-        let gameOver = false;
-        let noteMode = false;
-        let manualMarks = {}; // { '0': 'crossed' | 'pinned' }
-        let autoStates = {};  // { '0': 'green' | 'yellow' | 'red' }
-
-        const boardEl = document.getElementById('gmm-board');
-        const keypadEl = document.getElementById('gmm-keypad');
-        const bannerEl = document.getElementById('gmm-banner');
-        const leftEl = document.getElementById('gmm-left');
-        const noteBtn = document.getElementById('gmm-note-toggle');
-
-        function setBanner(text, type = '') {
-          bannerEl.textContent = text;
-          bannerEl.className = `banner ${type}`;
-        }
-
-        function newGame() {
-          secret = Array.from({ length: 4 }, () => Math.floor(Math.random() * 10));
-          guesses = [];
-          currentInput = [];
-          gameOver = false;
-          manualMarks = {};
-          autoStates = {};
-          leftEl.textContent = MAX_ROWS;
-          setBanner('0–9 可重複 · 🟢位置數字全對 🟡位置錯 🔴不存在');
-          render();
-        }
-
-        // Exact multi-count evaluation (handles duplicate digits accurately)
-        function evaluateGuess(guessDigits, targetDigits) {
-          const states = Array(4).fill('red');
-          const targetUsed = Array(4).fill(false);
-          const guessUsed = Array(4).fill(false);
-
-          // Pass 1: Greens
-          for (let i = 0; i < 4; i++) {
-            if (guessDigits[i] === targetDigits[i]) {
-              states[i] = 'green';
-              targetUsed[i] = true;
-              guessUsed[i] = true;
-            }
-          }
-          // Pass 2: Yellows
-          for (let i = 0; i < 4; i++) {
-            if (guessUsed[i]) continue;
-            for (let j = 0; j < 4; j++) {
-              if (!targetUsed[j] && guessDigits[i] === targetDigits[j]) {
-                states[i] = 'yellow';
-                targetUsed[j] = true;
-                break;
-              }
-            }
-          }
-          return states;
-        }
-
-        function updateAutoStates() {
-          autoStates = {};
-          for (const g of guesses) {
-            g.digits.forEach((d, idx) => {
-              const st = g.states[idx];
-              const prev = autoStates[d];
-              if (st === 'green') autoStates[d] = 'green';
-              else if (st === 'yellow' && prev !== 'green') autoStates[d] = 'yellow';
-              else if (st === 'red' && !prev) autoStates[d] = 'red';
-            });
-          }
-        }
-
-        function submitGuess() {
-          if (gameOver) return;
-          if (currentInput.length < 4) {
-            sfx.err();
-            setBanner('請輸入滿 4 個數字再送出！', 'warn');
-            return;
-          }
-          const states = evaluateGuess(currentInput, secret);
-          guesses.push({ digits: [...currentInput], states });
-          currentInput = [];
-          updateAutoStates();
-
-          const isWin = states.every(s => s === 'green');
-          const remaining = Math.max(0, MAX_ROWS - guesses.length);
-          leftEl.textContent = remaining;
-
-          if (isWin) {
-            gameOver = true;
-            stats.gmmWins++;
-            saveStats();
-            sfx.win();
-            setBanner(`🎉 破譯成功！密碼正是 ${secret.join('')}（共用了 ${guesses.length} 步）`, 'win');
-          } else if (guesses.length >= MAX_ROWS) {
-            gameOver = true;
-            sfx.err();
-            setBanner(`💥 次數用盡！正確密碼是 ${secret.join('')}（按「重玩」開新局）`, 'lose');
-          } else {
-            sfx.pop();
-            const gCount = states.filter(s => s === 'green').length;
-            const yCount = states.filter(s => s === 'yellow').length;
-            setBanner(`第 ${guesses.length} 步結果：🟢 ${gCount} 綠燈 · 🟡 ${yCount} 黃燈`);
-          }
-          render();
-        }
-
-        function render() {
-          const totalRows = Math.max(MAX_ROWS, guesses.length + (gameOver ? 0 : 1));
-          let html = '';
-          for (let r = 0; r < totalRows; r++) {
-            const isPast = r < guesses.length;
-            const isCurrent = !gameOver && r === guesses.length;
-            html += `<div class="mm-row"><span class="mm-idx">${r + 1}</span>`;
-            for (let c = 0; c < 4; c++) {
-              if (isPast) {
-                const d = guesses[r].digits[c];
-                const st = guesses[r].states[c];
-                html += `<div class="mm-tile ${st}">${d}</div>`;
-              } else if (isCurrent) {
-                const d = currentInput[c];
-                const hasVal = d !== undefined;
-                html += `<div class="mm-tile active-row ${hasVal ? 'filled' : ''}">${hasVal ? d : ''}</div>`;
-              } else {
-                html += `<div class="mm-tile"></div>`;
-              }
-            }
-            // Mini summary dots
-            html += `<div class="mm-dots">`;
-            if (isPast) {
-              // Sort dots: green first, then yellow, then red
-              const order = { green: 0, yellow: 1, red: 2 };
-              const sorted = [...guesses[r].states].sort((a, b) => order[a] - order[b]);
-              sorted.forEach(st => { html += `<span class="mm-dot ${st}"></span>`; });
-            } else {
-              html += `<span class="mm-dot"></span><span class="mm-dot"></span><span class="mm-dot"></span><span class="mm-dot"></span>`;
-            }
-            html += `</div></div>`;
-          }
-          boardEl.innerHTML = html;
-          boardEl.scrollTop = boardEl.scrollHeight;
-
-          // Keypad: 1 2 3 4 5 [DEL] / 6 7 8 9 0 [OK/NEW]
-          const keys = [1, 2, 3, 4, 5, 'DEL', 6, 7, 8, 9, 0, gameOver ? 'NEW' : 'OK'];
-          keypadEl.innerHTML = keys.map(k => {
-            if (typeof k === 'number') {
-              const auto = autoStates[k] ? `state-${autoStates[k]}` : '';
-              const mark = manualMarks[k] ? `manual-${manualMarks[k]}` : '';
-              return `<button class="key-btn ${auto} ${mark}" data-key="${k}">${k}</button>`;
-            } else if (k === 'DEL') {
-              return `<button class="key-btn" data-key="DEL" style="font-size:15px;">⌫</button>`;
-            } else if (k === 'OK') {
-              return `<button class="key-btn btn-primary" data-key="OK" style="font-size:14px;">確定</button>`;
-            } else {
-              return `<button class="key-btn btn-success" data-key="NEW" style="font-size:14px;">重玩</button>`;
-            }
-          }).join('');
-
-          keypadEl.querySelectorAll('.key-btn').forEach(btn => {
-            btn.addEventListener('click', () => {
-              const k = btn.dataset.key;
-              if (k === 'NEW') { sfx.tap(); newGame(); return; }
-              if (k === 'DEL') {
-                if (!gameOver && currentInput.length > 0) {
-                  sfx.tap();
-                  currentInput.pop();
-                  render();
-                }
-                return;
-              }
-              if (k === 'OK') { submitGuess(); return; }
-
-              const num = Number(k);
-              if (noteMode) {
-                sfx.tap();
-                if (!manualMarks[num]) manualMarks[num] = 'crossed';
-                else if (manualMarks[num] === 'crossed') manualMarks[num] = 'pinned';
-                else delete manualMarks[num];
-                render();
-                return;
-              }
-              if (!gameOver && currentInput.length < 4) {
-                sfx.tap();
-                currentInput.push(num);
-                render();
-              }
-            });
-          });
-        }
-
-        noteBtn.addEventListener('click', () => {
-          sfx.tap();
-          noteMode = !noteMode;
-          noteBtn.textContent = noteMode ? '✏️ 標記排除: 開' : '✏️ 標記排除: 關';
-          noteBtn.classList.toggle('btn-amber', noteMode);
-          setBanner(noteMode ? '點擊下方數字可手動劃掉(紅)或鎖定(藍)作筆記' : '已切回正常輸入模式');
-        });
-
-        newGame();
-      })();
-
-      /* =========================================================================
-       * GAME 3: 迷你 6x6 數獨 (2x3 BOXES, UNIQUE SOLUTION GENERATOR)
-       * ========================================================================= */
-      const GameSudoku = (() => {
-        let difficulty = 'easy';
-        let solution = [];
-        let puzzle = [];
-        let board = [];
-        let notes = [];
-        let selected = null; // { r, c }
-        let noteMode = false;
-        let completed = false;
-        let seconds = 0;
-        let timerId = null;
-
-        const boardEl = document.getElementById('gsd-board');
-        const padEl = document.getElementById('gsd-pad');
-        const bannerEl = document.getElementById('gsd-banner');
-        const timerEl = document.getElementById('gsd-timer');
-        const noteBtn = document.getElementById('gsd-note');
-
-        function setBanner(text, type = '') {
-          bannerEl.textContent = text;
-          bannerEl.className = `banner ${type}`;
-        }
-
-        function formatTime(s) {
-          const m = String(Math.floor(s / 60)).padStart(2, '0');
-          const sec = String(s % 60).padStart(2, '0');
-          return `${m}:${sec}`;
-        }
-
-        function startTimer() {
-          clearInterval(timerId);
-          seconds = 0;
-          timerEl.textContent = '00:00';
-          timerId = setInterval(() => {
-            if (!completed && document.getElementById('view-gsd').classList.contains('active')) {
-              seconds++;
-              timerEl.textContent = formatTime(seconds);
-            }
-          }, 1000);
-        }
-
-        function isValid(grid, r, c, val) {
-          for (let i = 0; i < 6; i++) {
-            if (grid[r][i] === val && i !== c) return false;
-            if (grid[i][c] === val && i !== r) return false;
-          }
-          const br = Math.floor(r / 2) * 2;
-          const bc = Math.floor(c / 3) * 3;
-          for (let i = br; i < br + 2; i++) {
-            for (let j = bc; j < bc + 3; j++) {
-              if (grid[i][j] === val && (i !== r || j !== c)) return false;
-            }
-          }
-          return true;
-        }
-
-        function generateFullBoard() {
-          const grid = Array.from({ length: 6 }, () => Array(6).fill(0));
-          function fill(pos) {
-            if (pos === 36) return true;
-            const r = Math.floor(pos / 6);
-            const c = pos % 6;
-            const nums = [1, 2, 3, 4, 5, 6].sort(() => Math.random() - 0.5);
-            for (const n of nums) {
-              if (isValid(grid, r, c, n)) {
-                grid[r][c] = n;
-                if (fill(pos + 1)) return true;
-                grid[r][c] = 0;
-              }
-            }
-            return false;
-          }
-          fill(0);
-          return grid;
-        }
-
-        function countSolutions(grid, limit = 2) {
-          let count = 0;
-          function solve(pos) {
-            if (count >= limit) return;
-            if (pos === 36) { count++; return; }
-            const r = Math.floor(pos / 6);
-            const c = pos % 6;
-            if (grid[r][c] !== 0) { solve(pos + 1); return; }
-            for (let n = 1; n <= 6; n++) {
-              if (isValid(grid, r, c, n)) {
-                grid[r][c] = n;
-                solve(pos + 1);
-                grid[r][c] = 0;
-              }
-            }
-          }
-          solve(0);
-          return count;
-        }
-
-        function newGame() {
-          solution = generateFullBoard();
-          puzzle = solution.map(row => [...row]);
-          const coords = [];
-          for (let r = 0; r < 6; r++) for (let c = 0; c < 6; c++) coords.push([r, c]);
-          coords.sort(() => Math.random() - 0.5);
-
-          const targetRemove = difficulty === 'easy' ? 16 : 21;
-          let removed = 0;
-          for (const [r, c] of coords) {
-            if (removed >= targetRemove) break;
-            const backup = puzzle[r][c];
-            puzzle[r][c] = 0;
-            const testCopy = puzzle.map(row => [...row]);
-            if (countSolutions(testCopy, 2) === 1) {
-              removed++;
-            } else {
-              puzzle[r][c] = backup;
-            }
-          }
-
-          board = puzzle.map(row => [...row]);
-          notes = Array.from({ length: 6 }, () => Array.from({ length: 6 }, () => new Set()));
-          selected = null;
-          completed = false;
-          setBanner('每行、每列、每個 2×3 宮格填入 1–6 不重複');
-          startTimer();
-          render();
-        }
-
-        function render() {
-          const selVal = selected ? board[selected.r][selected.c] : 0;
-          let html = '';
-          for (let r = 0; r < 6; r++) {
-            for (let c = 0; c < 6; c++) {
-              const val = board[r][c];
-              const isGiven = puzzle[r][c] !== 0;
-              const isSel = selected && selected.r === r && selected.c === c;
-              const isPeer = selected && !isSel && (
-                selected.r === r || selected.c === c ||
-                (Math.floor(selected.r / 2) === Math.floor(r / 2) && Math.floor(selected.c / 3) === Math.floor(c / 3))
-              );
-              const isSame = val !== 0 && selVal === val && !isSel;
-              const isErr = val !== 0 && !isGiven && !isValid(board, r, c, val);
-
-              const cls = [
-                'sd-cell',
-                isGiven ? 'given' : 'user-val',
-                isPeer ? 'peer' : '',
-                isSame ? 'same-num' : '',
-                isSel ? 'selected' : '',
-                isErr ? 'error' : ''
-              ].join(' ');
-
-              let inner = '';
-              if (val !== 0) {
-                inner = val;
-              } else if (notes[r][c].size > 0) {
-                inner = `<div class="sd-notes">${[1,2,3,4,5,6].map(n => `<span>${notes[r][c].has(n) ? n : ''}</span>`).join('')}</div>`;
-              }
-              html += `<div class="${cls}" data-r="${r}" data-c="${c}">${inner}</div>`;
-            }
-          }
-          boardEl.innerHTML = html;
-          boardEl.querySelectorAll('.sd-cell').forEach(cell => {
-            cell.addEventListener('click', () => {
-              sfx.tap();
-              selected = { r: Number(cell.dataset.r), c: Number(cell.dataset.c) };
-              render();
-            });
-          });
-
-          // Render 1-6 keypad with remaining counts
-          const counts = Array(7).fill(0);
-          for (let r = 0; r < 6; r++) for (let c = 0; c < 6; c++) counts[board[r][c]]++;
-
-          padEl.innerHTML = [1, 2, 3, 4, 5, 6].map(n => {
-            const rem = Math.max(0, 6 - counts[n]);
-            return `
-              <button class="sd-num-btn ${rem === 0 ? 'completed' : ''}" data-num="${n}">
-                <span>${n}</span>
-                <span>剩 ${rem}</span>
-              </button>
-            `;
-          }).join('');
-
-          padEl.querySelectorAll('.sd-num-btn').forEach(btn => {
-            btn.addEventListener('click', () => inputNumber(Number(btn.dataset.num)));
-          });
-        }
-
-        function inputNumber(num) {
-          if (completed || !selected) return;
-          const { r, c } = selected;
-          if (puzzle[r][c] !== 0) {
-            sfx.err();
-            return;
-          }
-          if (noteMode) {
-            sfx.tap();
-            board[r][c] = 0;
-            if (notes[r][c].has(num)) notes[r][c].delete(num);
-            else notes[r][c].add(num);
-            render();
-            return;
-          }
-
-          board[r][c] = num;
-          notes[r][c].clear();
-
-          if (!isValid(board, r, c, num)) {
-            sfx.err();
-            setBanner('數字與同行、同列或同宮格衝突！', 'warn');
-          } else {
-            sfx.pop();
-            // Clear peer notes for convenience
-            for (let i = 0; i < 6; i++) {
-              notes[r][i].delete(num);
-              notes[i][c].delete(num);
-            }
-            setBanner('填入正確，繼續加油！');
-          }
-
-          // Check win
-          let allFilled = true;
-          let allValid = true;
-          for (let i = 0; i < 6; i++) {
-            for (let j = 0; j < 6; j++) {
-              if (board[i][j] === 0) allFilled = false;
-              else if (!isValid(board, i, j, board[i][j])) allValid = false;
-            }
-          }
-          if (allFilled && allValid) {
-            completed = true;
-            stats.gsdWins++;
-            saveStats();
-            sfx.win();
-            setBanner(`🎉 恭喜完成 6×6 數獨！用時 ${formatTime(seconds)}`, 'win');
-          }
-          render();
-        }
-
-        document.getElementById('gsd-note').addEventListener('click', () => {
-          sfx.tap();
-          noteMode = !noteMode;
-          noteBtn.textContent = noteMode ? '✏️ 筆記: 開' : '✏️ 筆記: 關';
-          noteBtn.classList.toggle('btn-amber', noteMode);
-        });
-
-        document.getElementById('gsd-erase').addEventListener('click', () => {
-          if (completed || !selected) return;
-          const { r, c } = selected;
-          if (puzzle[r][c] !== 0) return;
-          sfx.tap();
-          board[r][c] = 0;
-          notes[r][c].clear();
-          render();
-        });
-
-        document.getElementById('gsd-new').addEventListener('click', () => {
-          sfx.tap();
-          newGame();
-        });
-
-        document.querySelectorAll('#gsd-diff .pill-opt').forEach(opt => {
-          opt.addEventListener('click', () => {
-            sfx.tap();
-            difficulty = opt.dataset.diff;
-            document.querySelectorAll('#gsd-diff .pill-opt').forEach(o => o.classList.toggle('active', o === opt));
-            newGame();
-          });
-        });
-
-        newGame();
-      })();
-
-      /* =========================================================================
-       * GAME 4: 數字華容道 (15-PUZZLE SLIDING TILES, SOLVABLE + SWIPE/MULTI-SLIDE)
-       * ========================================================================= */
-      const Game15 = (() => {
-        let tiles = []; // 1..15 and 0 for empty
-        let moves = 0;
-        let seconds = 0;
-        let timerId = null;
-        let solved = false;
-        let started = false;
-
-        const boardEl = document.getElementById('g15-board');
-        const movesEl = document.getElementById('g15-moves');
-        const timerEl = document.getElementById('g15-timer');
-        const bannerEl = document.getElementById('g15-banner');
-
-        function setBanner(text, type = '') {
-          bannerEl.textContent = text;
-          bannerEl.className = `banner ${type}`;
-        }
-
-        function formatTime(s) {
-          return `${String(Math.floor(s / 60)).padStart(2, '0')}:${String(s % 60).padStart(2, '0')}`;
-        }
-
-        function isSolvable(arr) {
-          let inversions = 0;
-          for (let i = 0; i < 16; i++) {
-            for (let j = i + 1; j < 16; j++) {
-              if (arr[i] && arr[j] && arr[i] > arr[j]) inversions++;
-            }
-          }
-          const emptyRowFromBottom = 4 - Math.floor(arr.indexOf(0) / 4);
-          if (emptyRowFromBottom % 2 === 0) return inversions % 2 === 1;
-          return inversions % 2 === 0;
-        }
-
-        function isGoal(arr) {
-          for (let i = 0; i < 15; i++) if (arr[i] !== i + 1) return false;
-          return arr[15] === 0;
-        }
-
-        function shuffleBoard() {
-          clearInterval(timerId);
-          moves = 0;
-          seconds = 0;
-          solved = false;
-          started = false;
-          movesEl.textContent = '0';
-          timerEl.textContent = '00:00';
-          setBanner('點擊方塊或滑動手指，將 1–15 按順序排好');
-
-          do {
-            tiles = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 0];
-            for (let i = 15; i > 0; i--) {
-              const j = Math.floor(Math.random() * (i + 1));
-              [tiles[i], tiles[j]] = [tiles[j], tiles[i]];
-            }
-          } while (!isSolvable(tiles) || isGoal(tiles));
-
-          render();
-        }
-
-        function ensureTimer() {
-          if (started) return;
-          started = true;
-          timerId = setInterval(() => {
-            if (!solved && document.getElementById('view-g15').classList.contains('active')) {
-              seconds++;
-              timerEl.textContent = formatTime(seconds);
-            }
-          }, 1000);
-        }
-
-        // Slide single or multiple tiles in same row/col toward empty space
-        function slideAt(idx) {
-          if (solved) return;
-          const emptyIdx = tiles.indexOf(0);
-          if (idx === emptyIdx) return;
-
-          const r = Math.floor(idx / 4), c = idx % 4;
-          const er = Math.floor(emptyIdx / 4), ec = emptyIdx % 4;
-          if (r !== er && c !== ec) return;
-
-          ensureTimer();
-          if (r === er) {
-            const step = c < ec ? 1 : -1;
-            for (let col = ec; col !== c; col -= step) {
-              tiles[r * 4 + col] = tiles[r * 4 + (col - step)];
-            }
-            tiles[idx] = 0;
-          } else {
-            const step = r < er ? 1 : -1;
-            for (let row = er; row !== r; row -= step) {
-              tiles[row * 4 + c] = tiles[(row - step) * 4 + c];
-            }
-            tiles[idx] = 0;
-          }
-
-          moves++;
-          movesEl.textContent = moves;
-          sfx.tap();
-
-          if (isGoal(tiles)) {
-            solved = true;
-            clearInterval(timerId);
-            stats.g15Wins++;
-            if (!stats.g15BestMoves || moves < stats.g15BestMoves) {
-              stats.g15BestMoves = moves;
-            }
-            saveStats();
-            sfx.win();
-            setBanner(`🎉 華容道通關！共 ${moves} 步 · 用時 ${formatTime(seconds)}`, 'win');
-          }
-          render();
-        }
-
-        // Touch swipe support on board
-        let touchStartX = 0, touchStartY = 0;
-        boardEl.addEventListener('touchstart', (e) => {
-          if (e.touches.length === 1) {
-            touchStartX = e.touches[0].clientX;
-            touchStartY = e.touches[0].clientY;
-          }
-        }, { passive: true });
-
-        boardEl.addEventListener('touchend', (e) => {
-          if (solved || e.changedTouches.length !== 1) return;
-          const dx = e.changedTouches[0].clientX - touchStartX;
-          const dy = e.changedTouches[0].clientY - touchStartY;
-          if (Math.max(Math.abs(dx), Math.abs(dy)) < 24) return;
-
-          const emptyIdx = tiles.indexOf(0);
-          const er = Math.floor(emptyIdx / 4);
-          const ec = emptyIdx % 4;
-          let targetIdx = -1;
-
-          if (Math.abs(dx) > Math.abs(dy)) {
-            if (dx > 0 && ec > 0) targetIdx = er * 4 + (ec - 1);      // Swipe right moves left tile into empty
-            else if (dx < 0 && ec < 3) targetIdx = er * 4 + (ec + 1); // Swipe left moves right tile into empty
-          } else {
-            if (dy > 0 && er > 0) targetIdx = (er - 1) * 4 + ec;      // Swipe down moves top tile into empty
-            else if (dy < 0 && er < 3) targetIdx = (er + 1) * 4 + ec; // Swipe up moves bottom tile into empty
-          }
-          if (targetIdx !== -1) slideAt(targetIdx);
-        }, { passive: true });
-
-        function render() {
-          boardEl.innerHTML = tiles.map((val, idx) => {
-            if (val === 0) return `<div class="p15-tile empty"></div>`;
-            const isCorrect = val === idx + 1;
-            return `<div class="p15-tile ${isCorrect ? 'correct' : ''}" data-idx="${idx}">${val}</div>`;
-          }).join('');
-
-          boardEl.querySelectorAll('.p15-tile:not(.empty)').forEach(el => {
-            el.addEventListener('click', () => slideAt(Number(el.dataset.idx)));
-          });
-        }
-
-        document.getElementById('g15-new').addEventListener('click', () => {
-          sfx.tap();
-          shuffleBoard();
-        });
-
-        shuffleBoard();
-      })();
-
-      /* =========================================================================
-       * GAME 5: 吞噬井字棋 (GOBBLET GOBBLERS 3x3 vs MINIMAX AI)
-       * ========================================================================= */
-      const GameGobblet = (() => {
-        // Player 1 = Human (Cyan), Player 2 = AI (Rose)
-        // Sizes: 3 = 大, 2 = 中, 1 = 小
-        let difficulty = 'easy';
-        let stacks = []; // Array of 9 arrays: [{ p: 1|2, size: 1|2|3 }]
-        let reserves = { 1: [], 2: [] };
-        let selectedSource = null; // { type: 'tray', idx } or { type: 'board', cellIdx }
-        let turn = 1;
-        let gameOver = false;
-        let winLine = [];
-
-        const boardEl = document.getElementById('ggob-board');
-        const pTrayEl = document.getElementById('ggob-player-tray');
-        const aiTrayEl = document.getElementById('ggob-ai-tray');
-        const bannerEl = document.getElementById('ggob-banner');
-
-        const SIZE_LABEL = { 3: '大', 2: '中', 1: '小' };
-        const LINES = [
-          [0,1,2], [3,4,5], [6,7,8],
-          [0,3,6], [1,4,7], [2,5,8],
-          [0,4,8], [2,4,6]
-        ];
-
-        function setBanner(text, type = '') {
-          bannerEl.textContent = text;
-          bannerEl.className = `banner ${type}`;
-        }
-
-        function newGame() {
-          stacks = Array.from({ length: 9 }, () => []);
-          reserves = {
-            1: [3, 3, 2, 2, 1, 1],
-            2: [3, 3, 2, 2, 1, 1]
-          };
-          selectedSource = null;
-          turn = 1;
-          gameOver = false;
-          winLine = [];
-          setBanner('藍方先手：大棋可蓋掉任何小棋，亦可移動場上己方棋子');
-          render();
-        }
-
-        function topPiece(st, cellIdx) {
-          const arr = st[cellIdx];
-          return arr.length ? arr[arr.length - 1] : null;
-        }
-
-        function checkWinner(st) {
-          let p1Win = null, p2Win = null;
-          for (const line of LINES) {
-            const a = topPiece(st, line[0]);
-            const b = topPiece(st, line[1]);
-            const c = topPiece(st, line[2]);
-            if (a && b && c && a.p === b.p && b.p === c.p) {
-              if (a.p === 1) p1Win = line;
-              if (a.p === 2) p2Win = line;
-            }
-          }
-          if (p1Win) return { winner: 1, line: p1Win };
-          if (p2Win) return { winner: 2, line: p2Win };
-          return null;
-        }
-
-        function canPlace(st, size, targetIdx) {
-          const top = topPiece(st, targetIdx);
-          return !top || size > top.size;
-        }
-
-        function getSelectedSize() {
-          if (!selectedSource) return 0;
-          if (selectedSource.type === 'tray') return reserves[1][selectedSource.idx] || 0;
-          const top = topPiece(stacks, selectedSource.cellIdx);
-          return top ? top.size : 0;
-        }
-
-        function handlePlayerMove(targetIdx) {
-          if (gameOver || turn !== 1 || !selectedSource) return;
-          if (selectedSource.type === 'board' && selectedSource.cellIdx === targetIdx) {
-            selectedSource = null;
-            sfx.tap();
-            render();
-            return;
-          }
-
-          const size = getSelectedSize();
-          if (!canPlace(stacks, size, targetIdx)) {
-            sfx.err();
-            setBanner('只能放在空格上，或覆蓋比它小的棋子！', 'warn');
-            return;
-          }
-
-          if (selectedSource.type === 'tray') {
-            reserves[1].splice(selectedSource.idx, 1);
-          } else {
-            stacks[selectedSource.cellIdx].pop();
-          }
-          stacks[targetIdx].push({ p: 1, size });
-          selectedSource = null;
-          sfx.pop();
-
-          const res = checkWinner(stacks);
-          if (res) {
-            finishGame(res);
-            return;
-          }
-
-          turn = 2;
-          setBanner('AI 思考中...');
-          render();
-          setTimeout(aiTurn, 360);
-        }
-
-        function getAllMoves(st, resv, player) {
-          const moves = [];
-          const seenSizes = new Set();
-          resv[player].forEach((size, idx) => {
-            if (seenSizes.has(size)) return;
-            seenSizes.add(size);
-            for (let to = 0; to < 9; to++) {
-              if (canPlace(st, size, to)) {
-                moves.push({ type: 'tray', idx, size, to });
-              }
-            }
-          });
-          for (let from = 0; from < 9; from++) {
-            const top = topPiece(st, from);
-            if (top && top.p === player) {
-              for (let to = 0; to < 9; to++) {
-                if (from !== to && canPlace(st, top.size, to)) {
-                  moves.push({ type: 'board', from, size: top.size, to });
-                }
-              }
-            }
-          }
-          return moves;
-        }
-
-        function applyMoveClone(st, resv, player, move) {
-          const nextSt = st.map(arr => arr.map(x => ({ ...x })));
-          const nextResv = { 1: [...resv[1]], 2: [...resv[2]] };
-          if (move.type === 'tray') {
-            nextResv[player].splice(move.idx, 1);
-          } else {
-            nextSt[move.from].pop();
-          }
-          nextSt[move.to].push({ p: player, size: move.size });
-          return { st: nextSt, resv: nextResv };
-        }
-
-        function evaluateBoard(st) {
-          const w = checkWinner(st);
-          if (w) return w.winner === 2 ? 1000 : -1000;
-          let score = 0;
-          for (let i = 0; i < 9; i++) {
-            const top = topPiece(st, i);
-            if (!top) continue;
-            const centerBonus = (i === 4) ? 6 : ([0,2,6,8].includes(i) ? 3 : 1);
-            const val = top.size * 5 + centerBonus;
-            score += top.p === 2 ? val : -val;
-          }
-          for (const line of LINES) {
-            let c2 = 0, c1 = 0;
-            for (const idx of line) {
-              const t = topPiece(st, idx);
-              if (t && t.p === 2) c2++;
-              if (t && t.p === 1) c1++;
-            }
-            if (c2 === 2 && c1 === 0) score += 25;
-            if (c1 === 2 && c2 === 0) score -= 28;
-          }
-          return score;
-        }
-
-        function minimax(st, resv, depth, alpha, beta, maximizing) {
-          const w = checkWinner(st);
-          if (w || depth === 0) return evaluateBoard(st);
-          const player = maximizing ? 2 : 1;
-          const moves = getAllMoves(st, resv, player);
-          if (moves.length === 0) return 0;
-
-          if (maximizing) {
-            let maxEval = -Infinity;
-            for (const m of moves) {
-              const next = applyMoveClone(st, resv, 2, m);
-              const ev = minimax(next.st, next.resv, depth - 1, alpha, beta, false);
-              maxEval = Math.max(maxEval, ev);
-              alpha = Math.max(alpha, ev);
-              if (beta <= alpha) break;
-            }
-            return maxEval;
-          } else {
-            let minEval = Infinity;
-            for (const m of moves) {
-              const next = applyMoveClone(st, resv, 1, m);
-              const ev = minimax(next.st, next.resv, depth - 1, alpha, beta, true);
-              minEval = Math.min(minEval, ev);
-              beta = Math.min(beta, ev);
-              if (beta <= alpha) break;
-            }
-            return minEval;
-          }
-        }
-
-        function aiTurn() {
-          if (gameOver) return;
-          const moves = getAllMoves(stacks, reserves, 2);
-          if (moves.length === 0) {
-            turn = 1;
-            setBanner('AI 無步可走，輪到你！');
-            render();
-            return;
-          }
-
-          let chosen = moves[0];
-          if (difficulty === 'easy') {
-            // Check immediate win or block, else random
-            const winMove = moves.find(m => checkWinner(applyMoveClone(stacks, reserves, 2, m).st)?.winner === 2);
-            if (winMove) chosen = winMove;
-            else chosen = moves[Math.floor(Math.random() * moves.length)];
-          } else {
-            let bestScore = -Infinity;
-            const shuffled = moves.sort(() => Math.random() - 0.5);
-            for (const m of shuffled) {
-              const next = applyMoveClone(stacks, reserves, 2, m);
-              const score = minimax(next.st, next.resv, 2, -Infinity, Infinity, false);
-              if (score > bestScore) {
-                bestScore = score;
-                chosen = m;
-              }
-            }
-          }
-
-          if (chosen.type === 'tray') {
-            reserves[2].splice(chosen.idx, 1);
-          } else {
-            stacks[chosen.from].pop();
-          }
-          stacks[chosen.to].push({ p: 2, size: chosen.size });
-          sfx.pop();
-
-          const res = checkWinner(stacks);
-          if (res) {
-            finishGame(res);
-            return;
-          }
-          turn = 1;
-          setBanner('輪到你（藍方）出棋！');
-          render();
-        }
-
-        function finishGame(res) {
-          gameOver = true;
-          winLine = res.line;
-          if (res.winner === 1) {
-            stats.ggobWins++;
-            saveStats();
-            sfx.win();
-            setBanner('🎉 恭喜！藍方連成一線擊敗 AI！', 'win');
-          } else {
-            sfx.err();
-            setBanner('💥 AI（紅方）連成一線獲勝！按「新對局」再戰', 'lose');
-          }
-          render();
-        }
-
-        function render() {
-          const selSize = getSelectedSize();
-          // AI Tray
-          aiTrayEl.innerHTML = [0,1,2,3,4,5].map(idx => {
-            const size = reserves[2][idx];
-            if (!size) return `<div class="tray-slot empty"></div>`;
-            return `<div class="tray-slot"><div class="gob-piece p2 size-${size}">${SIZE_LABEL[size]}</div></div>`;
-          }).join('');
-
-          // Player Tray
-          pTrayEl.innerHTML = [0,1,2,3,4,5].map(idx => {
-            const size = reserves[1][idx];
-            if (!size) return `<div class="tray-slot empty"></div>`;
-            const isSel = selectedSource && selectedSource.type === 'tray' && selectedSource.idx === idx;
-            return `
-              <div class="tray-slot ${isSel ? 'selected' : ''}" data-tidx="${idx}">
-                <div class="gob-piece p1 size-${size}">${SIZE_LABEL[size]}</div>
-              </div>
-            `;
-          }).join('');
-
-          pTrayEl.querySelectorAll('.tray-slot:not(.empty)').forEach(slot => {
-            slot.addEventListener('click', () => {
-              if (gameOver || turn !== 1) return;
-              const idx = Number(slot.dataset.tidx);
-              sfx.tap();
-              if (selectedSource && selectedSource.type === 'tray' && selectedSource.idx === idx) {
-                selectedSource = null;
-              } else {
-                selectedSource = { type: 'tray', idx };
-              }
-              render();
-            });
-          });
-
-          // 3x3 Board
-          boardEl.innerHTML = stacks.map((arr, idx) => {
-            const top = arr.length ? arr[arr.length - 1] : null;
-            const isSrc = selectedSource && selectedSource.type === 'board' && selectedSource.cellIdx === idx;
-            const isValidTarget = !gameOver && turn === 1 && selectedSource && !isSrc && canPlace(stacks, selSize, idx);
-            const isWinCell = winLine.includes(idx);
-
-            const cls = [
-              'gob-cell',
-              isSrc ? 'selected-src' : '',
-              isValidTarget ? 'valid-target' : '',
-              isWinCell ? 'win-cell' : ''
-            ].join(' ');
-
-            return `
-              <div class="${cls}" data-cidx="${idx}">
-                ${arr.length > 1 ? `<span class="gob-stack-badge">疊${arr.length}</span>` : ''}
-                ${top ? `<div class="gob-piece p${top.p} size-${top.size}">${SIZE_LABEL[top.size]}</div>` : ''}
-              </div>
-            `;
-          }).join('');
-
-          boardEl.querySelectorAll('.gob-cell').forEach(cell => {
-            cell.addEventListener('click', () => {
-              if (gameOver || turn !== 1) return;
-              const idx = Number(cell.dataset.cidx);
-              const top = topPiece(stacks, idx);
-              if (!selectedSource) {
-                if (top && top.p === 1) {
-                  sfx.tap();
-                  selectedSource = { type: 'board', cellIdx: idx };
-                  render();
-                }
-              } else {
-                handlePlayerMove(idx);
-              }
-            });
-          });
-        }
-
-        document.querySelectorAll('#ggob-diff .pill-opt').forEach(opt => {
-          opt.addEventListener('click', () => {
-            sfx.tap();
-            difficulty = opt.dataset.diff;
-            document.querySelectorAll('#ggob-diff .pill-opt').forEach(o => o.classList.toggle('active', o === opt));
-            newGame();
-          });
-        });
-
-        document.getElementById('ggob-new').addEventListener('click', () => {
-          sfx.tap();
-          newGame();
-        });
-
-        newGame();
-      })();
-
-      /* =========================================================================
-       * GAME 6: 燈光全滅 5x5 (LIGHTS OUT WITH REVERSE-TOGGLE & OPTIMAL HINT)
-       * ========================================================================= */
-      const GameLights = (() => {
-        let parSteps = 5;
-        let initialGrid = [];
-        let grid = [];
-        let moves = 0;
-        let hintCell = null;
-        let solved = false;
-        // Track odd-parity taps needed to reach all-off (GF(2) exact hint!)
-        let solutionTaps = new Set();
-
-        const boardEl = document.getElementById('glight-board');
-        const movesEl = document.getElementById('glight-moves');
-        const bannerEl = document.getElementById('glight-banner');
-
-        function setBanner(text, type = '') {
-          bannerEl.textContent = text;
-          bannerEl.className = `banner ${type}`;
-        }
-
-        function toggleAt(arr, r, c) {
-          const dirs = [[0,0], [-1,0], [1,0], [0,-1], [0,1]];
-          for (const [dr, dc] of dirs) {
-            const nr = r + dr, nc = c + dc;
-            if (nr >= 0 && nr < 5 && nc >= 0 && nc < 5) {
-              arr[nr * 5 + nc] = !arr[nr * 5 + nc];
-            }
-          }
-        }
-
-        function newGame() {
-          const g = Array(25).fill(false);
-          const chosen = new Set();
-          while (chosen.size < parSteps) {
-            chosen.add(Math.floor(Math.random() * 25));
-          }
-          for (const idx of chosen) {
-            toggleAt(g, Math.floor(idx / 5), idx % 5);
-          }
-          // Ensure at least one light is on
-          if (!g.some(Boolean)) {
-            toggleAt(g, 2, 2);
-            chosen.add(12);
-          }
-
-          initialGrid = [...g];
-          initialTapsBackup = new Set(chosen);
-          resetLevel(false);
-        }
-
-        let initialTapsBackup = new Set();
-
-        function resetLevel(playSound = true) {
-          if (playSound) sfx.tap();
-          grid = [...initialGrid];
-          solutionTaps = new Set(initialTapsBackup);
-          moves = 0;
-          hintCell = null;
-          solved = false;
-          movesEl.textContent = `0 / ${parSteps}`;
-          setBanner('點擊燈泡會切換自身與上下左右，將所有燈熄滅');
-          render();
-        }
-
-        function onCellClick(idx) {
-          if (solved) return;
-          const r = Math.floor(idx / 5), c = idx % 5;
-          toggleAt(grid, r, c);
-          moves++;
-          hintCell = null;
-
-          // Update GF(2) solution tap set
-          if (solutionTaps.has(idx)) solutionTaps.delete(idx);
-          else solutionTaps.add(idx);
-
-          movesEl.textContent = `${moves} / ${parSteps}`;
-          sfx.pop();
-
-          if (grid.every(v => !v)) {
-            solved = true;
-            stats.glightWins++;
-            saveStats();
-            sfx.win();
-            setBanner(`🎉 全燈熄滅！共用 ${moves} 步（最佳目標 ${parSteps} 步）`, 'win');
-          }
-          render();
-        }
-
-        function render() {
-          boardEl.innerHTML = grid.map((isOn, idx) => `
-            <div class="light-cell ${isOn ? 'on' : ''} ${hintCell === idx ? 'hint' : ''}" data-idx="${idx}"></div>
-          `).join('');
-
-          boardEl.querySelectorAll('.light-cell').forEach(cell => {
-            cell.addEventListener('click', () => onCellClick(Number(cell.dataset.idx)));
-          });
-        }
-
-        document.querySelectorAll('#glight-diff .pill-opt').forEach(opt => {
-          opt.addEventListener('click', () => {
-            sfx.tap();
-            parSteps = Number(opt.dataset.steps);
-            document.querySelectorAll('#glight-diff .pill-opt').forEach(o => o.classList.toggle('active', o === opt));
-            newGame();
-          });
-        });
-
-        document.getElementById('glight-reset').addEventListener('click', () => resetLevel(true));
-        document.getElementById('glight-new').addEventListener('click', () => {
-          sfx.tap();
-          newGame();
-        });
-        document.getElementById('glight-hint').addEventListener('click', () => {
-          if (solved || solutionTaps.size === 0) return;
-          sfx.tap();
-          hintCell = [...solutionTaps][0];
-          setBanner(`💡 已用黃色虛線標出最佳下一步（還需 ${solutionTaps.size} 步）`, 'warn');
-          render();
-        });
-
-        newGame();
-      })();
-
-      /* =========================================================================
-       * INIT ALL
-       * ========================================================================= */
-      initAppIconAndManifest();
-      updateStatDisplays();
-    })();
-  </script>
+      } else if (i !== idx) {
+        next.push(c);
+      }
+    });
+    g24History.push(next);
+    g24SelIdx = null;
+    g24SelOp = null;
+    playTone(660, 0.06);
+    g24Render();
+
+    if (next.length === 1) {
+      if (next[0].f.eq(24)) {
+        stats.g24Streak++;
+        stats.g24Wins++;
+        saveStats();
+        showVictory('🃏', '成功湊出 24！', `算式：${next[0].expr}`, [
+          [stats.g24Streak, '目前連勝'], [stats.g24Wins, '總通關數']
+        ], g24New);
+      } else {
+        showToast(`結果為 ${next[0].f.str()}，不等於 24，按退回重試！`);
+      }
+    }
+    return;
+  }
+  g24Render();
+}
+
+function g24SelectOp(op) {
+  if (g24SelIdx === null) return showToast('請先點選第一張牌');
+  g24SelOp = g24SelOp === op ? null : op;
+  playTone(580, 0.04);
+  g24Render();
+}
+
+function g24Hint() {
+  const box = document.getElementById('g24-hint');
+  box.style.display = 'block';
+  if (!g24Solution) {
+    box.textContent = '💡 提示：這組牌看起來非常棘手，或許根本無解？';
+  } else {
+    const clean = g24Solution.slice(1, -1);
+    box.textContent = `💡 參考解法：${clean} = 24`;
+  }
+}
+
+function g24DeclareNoSol() {
+  if (!g24Solution) {
+    stats.g24Streak++;
+    stats.g24Wins++;
+    saveStats();
+    showVictory('🎯', '無解判斷精準！', '這 4 張牌確實無法湊出 24 點', [
+      [stats.g24Streak, '目前連勝'], [stats.g24Wins, '總通關數']
+    ], g24New);
+  } else {
+    stats.g24Streak = 0;
+    saveStats();
+    document.getElementById('g24-streak').textContent = '0';
+    const clean = g24Solution.slice(1, -1);
+    showToast(`判定錯誤！其實有解：${clean} = 24`);
+    playTone(200, 0.2, 'sawtooth');
+  }
+}
+
+function g24Render() {
+  document.getElementById('g24-streak').textContent = stats.g24Streak;
+  const curr = g24History[g24History.length - 1];
+  const preview = document.getElementById('g24-preview');
+  if (g24SelIdx === null) {
+    preview.textContent = '點選第一張牌開始計算';
+  } else {
+    const opStr = g24SelOp ? { '+': '+', '-': '−', '*': '×', '/': '÷' }[g24SelOp] : '[請選運算符]';
+    preview.textContent = `已選：${curr[g24SelIdx].f.str()}  ${opStr}  ${g24SelOp ? '[請選第二張牌]' : ''}`;
+  }
+
+  document.querySelectorAll('.op-btn').forEach(b => b.classList.toggle('active', b.dataset.op === g24SelOp));
+  document.getElementById('g24-cards').innerHTML = curr.map((c, idx) => `
+    <div class="poker-card ${c.red ? 'red' : ''} ${c.merged ? 'merged' : ''} ${g24SelIdx === idx ? 'selected' : ''}" onclick="g24SelectCard(${idx})">
+      ${!c.merged ? `<div class="card-corner">${c.label}<br>${c.suit}</div>` : ''}
+      <div class="card-main-val">${c.f.str()}</div>
+      <div class="card-sub-val">${c.merged ? c.expr : `數值 ${c.f.n}`}</div>
+    </div>
+  `).join('');
+}
+
+/* ==================== GAME 2: MASTERMIND ENGINE ==================== */
+let gmmSecret = [], gmmGuesses = [], gmmCurrent = [], gmmMax = 8, gmmOver = false;
+let gmmAutoStatus = {}, gmmNoteStatus = {}, gmmNoteMode = false;
+
+function gmmNew() {
+  gmmSecret = Array.from({ length: 4 }, () => Math.floor(Math.random() * 10));
+  gmmGuesses = [];
+  gmmCurrent = [];
+  gmmOver = false;
+  gmmAutoStatus = {};
+  gmmNoteStatus = {};
+  gmmRender();
+}
+
+function gmmToggleNoteMode() {
+  gmmNoteMode = !gmmNoteMode;
+  const btn = document.getElementById('gmm-note-toggle');
+  btn.textContent = gmmNoteMode ? '✏️ 筆記模式：開' : '✏️ 筆記模式：關';
+  btn.style.borderColor = gmmNoteMode ? 'var(--accent-cyan)' : 'var(--border-color)';
+  document.getElementById('gmm-note-label').textContent = gmmNoteMode
+    ? '點擊數字切換：正常 → 排除✕ → 標記★'
+    : '點擊輸入數字（自動同步排除紅燈）';
+}
+
+function gmmPressKey(d) {
+  if (gmmOver) return;
+  if (gmmNoteMode) {
+    const cur = gmmNoteStatus[d] || 'none';
+    gmmNoteStatus[d] = cur === 'none' ? 'elim' : (cur === 'elim' ? 'star' : 'none');
+    playTone(480, 0.04);
+    gmmRenderKeypad();
+    return;
+  }
+  if (gmmCurrent.length < 4) {
+    gmmCurrent.push(d);
+    playTone(540, 0.04);
+    gmmRenderBoard();
+  }
+}
+
+function gmmBackspace() {
+  if (gmmOver || gmmCurrent.length === 0) return;
+  gmmCurrent.pop();
+  playTone(380, 0.04);
+  gmmRenderBoard();
+}
+
+function gmmSubmit() {
+  if (gmmOver) return;
+  if (gmmCurrent.length < 4) return showToast('請輸入滿 4 位數字');
+
+  const guess = [...gmmCurrent];
+  const res = Array(4).fill('red');
+  const secUsed = Array(4).fill(false);
+  const gusUsed = Array(4).fill(false);
+
+  // Pass 1: Green
+  for (let i = 0; i < 4; i++) {
+    if (guess[i] === gmmSecret[i]) {
+      res[i] = 'green';
+      secUsed[i] = true;
+      gusUsed[i] = true;
+    }
+  }
+  // Pass 2: Yellow
+  for (let i = 0; i < 4; i++) {
+    if (gusUsed[i]) continue;
+    for (let j = 0; j < 4; j++) {
+      if (!secUsed[j] && guess[i] === gmmSecret[j]) {
+        res[i] = 'yellow';
+        secUsed[j] = true;
+        break;
+      }
+    }
+  }
+
+  // Update auto keyboard status
+  for (let i = 0; i < 4; i++) {
+    const d = guess[i];
+    const st = res[i];
+    const prev = gmmAutoStatus[d];
+    if (st === 'green') gmmAutoStatus[d] = 'green';
+    else if (st === 'yellow' && prev !== 'green') gmmAutoStatus[d] = 'yellow';
+    else if (st === 'red' && !prev) gmmAutoStatus[d] = 'red';
+  }
+
+  gmmGuesses.push({ digits: guess, colors: res });
+  gmmCurrent = [];
+  playTone(620, 0.06);
+  gmmRender();
+
+  const b = document.getElementById('gmm-board');
+  b.scrollTop = b.scrollHeight;
+
+  if (res.every(c => c === 'green')) {
+    gmmOver = true;
+    stats.gmmWins++;
+    saveStats();
+    showVictory('🔐', '密碼破譯成功！', `正確密碼：${gmmSecret.join('')}`, [
+      [`${gmmGuesses.length} 次`, '本局步數'], [stats.gmmWins, '累計破譯']
+    ], gmmNew);
+  } else if (gmmGuesses.length >= gmmMax) {
+    gmmOver = true;
+    showToast(`機會用盡！正確密碼是 ${gmmSecret.join('')}`);
+    playTone(200, 0.25, 'sawtooth');
+  }
+}
+
+function gmmRenderBoard() {
+  const board = document.getElementById('gmm-board');
+  let html = '';
+  for (let r = 0; r < gmmMax; r++) {
+    html += `<div class="mm-row"><div class="mm-idx">#${r + 1}</div>`;
+    if (r < gmmGuesses.length) {
+      const g = gmmGuesses[r];
+      for (let c = 0; c < 4; c++) {
+        html += `<div class="mm-cell ${g.colors[c]}">${g.digits[c]}</div>`;
+      }
+    } else if (r === gmmGuesses.length && !gmmOver) {
+      for (let c = 0; c < 4; c++) {
+        const val = gmmCurrent[c] !== undefined ? gmmCurrent[c] : '';
+        html += `<div class="mm-cell ${val !== '' ? 'active-input' : ''}">${val}</div>`;
+      }
+    } else {
+      for (let c = 0; c < 4; c++) html += `<div class="mm-cell"></div>`;
+    }
+    html += `</div>`;
+  }
+  board.innerHTML = html;
+  document.getElementById('gmm-left').textContent = Math.max(0, gmmMax - gmmGuesses.length);
+}
+
+function gmmRenderKeypad() {
+  const kp = document.getElementById('gmm-keypad');
+  let html = '';
+  for (let d = 0; d <= 9; d++) {
+    const auto = gmmAutoStatus[d] ? `auto-${gmmAutoStatus[d]}` : '';
+    const note = gmmNoteStatus[d] && gmmNoteStatus[d] !== 'none' ? `note-${gmmNoteStatus[d]}` : '';
+    html += `<button class="mm-key ${auto} ${note}" onclick="gmmPressKey(${d})">${d}</button>`;
+  }
+  html += `<button class="mm-key" onclick="gmmBackspace()">⌫</button>`;
+  html += `<button class="mm-key" style="background:var(--accent-cyan);color:#fff;border-color:var(--accent-cyan);" onclick="gmmSubmit()">確認</button>`;
+  kp.innerHTML = html;
+}
+
+function gmmRender() {
+  gmmRenderBoard();
+  gmmRenderKeypad();
+}
+
+/* ==================== GAME 3: 6x6 SUDOKU ENGINE ==================== */
+let gsdkSol = [], gsdkBoard = [], gsdkGiven = [], gsdkNotes = [], gsdkSel = null, gsdkNoteMode = false, gsdkCheckConflict = true;
+
+function gsdkGenerate() {
+  // Base valid 6x6 solution (2x3 boxes)
+  const base = [
+    [1,2,3,4,5,6],
+    [4,5,6,1,2,3],
+    [2,3,1,5,6,4],
+    [5,6,4,2,3,1],
+    [3,1,2,6,4,5],
+    [6,4,5,3,1,2]
+  ];
+  // Shuffle digits 1..6
+  const map = [1,2,3,4,5,6].sort(() => Math.random() - 0.5);
+  let grid = base.map(r => r.map(v => map[v - 1]));
+  // Swap rows within bands
+  const bands = [[0,1], [2,3], [4,5]];
+  bands.forEach(([r1, r2]) => { if (Math.random() > 0.5) [grid[r1], grid[r2]] = [grid[r2], grid[r1]]; });
+  // Shuffle band order
+  bands.sort(() => Math.random() - 0.5);
+  grid = bands.flat().map(r => grid[r]);
+  // Swap cols within stacks (0..2 and 3..5)
+  const s1 = [0,1,2].sort(() => Math.random() - 0.5);
+  const s2 = [3,4,5].sort(() => Math.random() - 0.5);
+  const colOrder = Math.random() > 0.5 ? [...s1, ...s2] : [...s2, ...s1];
+  return grid.map(r => colOrder.map(c => r[c]));
+}
+
+function gsdkNew() {
+  gsdkSol = gsdkGenerate();
+  const diff = document.getElementById('gsdk-diff').value;
+  const blanks = diff === 'easy' ? 16 : 21;
+  gsdkBoard = gsdkSol.map(r => [...r]);
+  gsdkGiven = Array.from({ length: 6 }, () => Array(6).fill(true));
+  gsdkNotes = Array.from({ length: 6 }, () => Array.from({ length: 6 }, () => new Set()));
+
+  const coords = [];
+  for (let r = 0; r < 6; r++) for (let c = 0; c < 6; c++) coords.push([r, c]);
+  coords.sort(() => Math.random() - 0.5);
+  for (let i = 0; i < blanks; i++) {
+    const [r, c] = coords[i];
+    gsdkBoard[r][c] = 0;
+    gsdkGiven[r][c] = false;
+  }
+  gsdkSel = null;
+  gsdkRender();
+}
+
+function gsdkToggleNote() {
+  gsdkNoteMode = !gsdkNoteMode;
+  const btn = document.getElementById('gsdk-note-btn');
+  btn.textContent = gsdkNoteMode ? '📝 草稿筆記：開' : '📝 草稿筆記：關';
+  btn.style.borderColor = gsdkNoteMode ? 'var(--accent-cyan)' : 'var(--border-color)';
+}
+
+function gsdkToggleConflict() {
+  gsdkCheckConflict = !gsdkCheckConflict;
+  document.getElementById('gsdk-conflict-btn').textContent = gsdkCheckConflict ? '衝突檢查：開' : '衝突檢查：關';
+  gsdkRender();
+}
+
+function gsdkInput(num) {
+  if (!gsdkSel) return showToast('請先點選空白格子');
+  const [r, c] = gsdkSel;
+  if (gsdkGiven[r][c]) return showToast('題目預設數字不可修改');
+
+  if (gsdkNoteMode) {
+    gsdkBoard[r][c] = 0;
+    if (gsdkNotes[r][c].has(num)) gsdkNotes[r][c].delete(num);
+    else gsdkNotes[r][c].add(num);
+    playTone(460, 0.04);
+  } else {
+    gsdkNotes[r][c].clear();
+    gsdkBoard[r][c] = gsdkBoard[r][c] === num ? 0 : num;
+    playTone(560, 0.05);
+  }
+  gsdkRender();
+
+  // Check completion
+  let full = true, valid = true;
+  for (let i = 0; i < 6; i++) {
+    for (let j = 0; j < 6; j++) {
+      if (gsdkBoard[i][j] === 0) full = false;
+      else if (gsdkHasConflict(i, j)) valid = false;
+    }
+  }
+  if (full && valid) {
+    stats.gsdkWins++;
+    saveStats();
+    showVictory('🔢', '6×6 數獨完成！', '邏輯嚴密，全部數字正確無誤！', [
+      [stats.gsdkWins, '數獨通關數'], [document.getElementById('gsdk-diff').value === 'easy' ? '入門' : '進階', '本局難度']
+    ], gsdkNew);
+  }
+}
+
+function gsdkErase() {
+  if (!gsdkSel) return;
+  const [r, c] = gsdkSel;
+  if (gsdkGiven[r][c]) return;
+  gsdkBoard[r][c] = 0;
+  gsdkNotes[r][c].clear();
+  playTone(360, 0.04);
+  gsdkRender();
+}
+
+function gsdkHasConflict(r, c) {
+  const v = gsdkBoard[r][c];
+  if (!v) return false;
+  for (let i = 0; i < 6; i++) {
+    if (i !== c && gsdkBoard[r][i] === v) return true;
+    if (i !== r && gsdkBoard[i][c] === v) return true;
+  }
+  const br = Math.floor(r / 2) * 2, bc = Math.floor(c / 3) * 3;
+  for (let i = br; i < br + 2; i++) {
+    for (let j = bc; j < bc + 3; j++) {
+      if ((i !== r || j !== c) && gsdkBoard[i][j] === v) return true;
+    }
+  }
+  return false;
+}
+
+function gsdkRender() {
+  const gridEl = document.getElementById('gsdk-grid');
+  const selVal = gsdkSel ? gsdkBoard[gsdkSel[0]][gsdkSel[1]] : 0;
+  let html = '';
+  for (let r = 0; r < 6; r++) {
+    for (let c = 0; c < 6; c++) {
+      const v = gsdkBoard[r][c];
+      const isSel = gsdkSel && gsdkSel[0] === r && gsdkSel[1] === c;
+      const isPeer = gsdkSel && !isSel && (
+        gsdkSel[0] === r || gsdkSel[1] === c ||
+        (Math.floor(gsdkSel[0] / 2) === Math.floor(r / 2) && Math.floor(gsdkSel[1] / 3) === Math.floor(c / 3))
+      );
+      const isSame = selVal > 0 && v === selVal && !isSel;
+      const isConf = gsdkCheckConflict && !gsdkGiven[r][c] && gsdkHasConflict(r, c);
+
+      let cls = 'sdk-cell';
+      if (gsdkGiven[r][c]) cls += ' given';
+      if (isPeer) cls += ' peer';
+      if (isSame) cls += ' same-num';
+      if (isSel) cls += ' selected';
+      if (isConf) cls += ' conflict';
+
+      let inner = '';
+      if (v > 0) {
+        inner = v;
+      } else if (gsdkNotes[r][c].size > 0) {
+        inner = '<div class="sdk-notes">' + [1,2,3,4,5,6].map(n => `<span>${gsdkNotes[r][c].has(n) ? n : ''}</span>`).join('') + '</div>';
+      }
+      html += `<div class="${cls}" onclick="gsdkSel=[${r},${c}];playTone(440,0.03);gsdkRender();">${inner}</div>`;
+    }
+  }
+  gridEl.innerHTML = html;
+
+  const counts = Array(7).fill(0);
+  gsdkBoard.forEach(r => r.forEach(v => { if (v > 0) counts[v]++; }));
+  document.getElementById('gsdk-pad').innerHTML = [1,2,3,4,5,6].map(n => `
+    <button class="sdk-num-btn" onclick="gsdkInput(${n})">
+      ${n}<span>剩 ${Math.max(0, 6 - counts[n])}</span>
+    </button>
+  `).join('');
+}
+
+/* ==================== GAME 4: 15 PUZZLE ENGINE ==================== */
+let gpzTiles = [], gpzMoves = 0, gpzSec = 0, gpzTimer = null, gpzWon = false;
+
+function gpzNew() {
+  clearInterval(gpzTimer);
+  gpzMoves = 0;
+  gpzSec = 0;
+  gpzWon = false;
+  document.getElementById('gpz-moves').textContent = '0';
+  document.getElementById('gpz-time').textContent = '0s';
+
+  // Generate solvable permutation via valid random moves from solved state
+  gpzTiles = [1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,0];
+  let emptyIdx = 15, lastIdx = -1;
+  for (let step = 0; step < 160; step++) {
+    const r = Math.floor(emptyIdx / 4), c = emptyIdx % 4;
+    const neighbors = [];
+    if (r > 0) neighbors.push(emptyIdx - 4);
+    if (r < 3) neighbors.push(emptyIdx + 4);
+    if (c > 0) neighbors.push(emptyIdx - 1);
+    if (c < 3) neighbors.push(emptyIdx + 1);
+    const choices = neighbors.filter(n => n !== lastIdx);
+    const pick = choices[Math.floor(Math.random() * choices.length)];
+    [gpzTiles[emptyIdx], gpzTiles[pick]] = [gpzTiles[pick], gpzTiles[emptyIdx]];
+    lastIdx = emptyIdx;
+    emptyIdx = pick;
+  }
+
+  gpzTimer = setInterval(() => {
+    if (activeGame === 'gpz' && !gpzWon) {
+      gpzSec++;
+      document.getElementById('gpz-time').textContent = `${gpzSec}s`;
+    }
+  }, 1000);
+  gpzRender();
+}
+
+function gpzClickTile(idx) {
+  if (gpzWon) return;
+  const emptyIdx = gpzTiles.indexOf(0);
+  const r1 = Math.floor(idx / 4), c1 = idx % 4;
+  const r2 = Math.floor(emptyIdx / 4), c2 = emptyIdx % 4;
+  if (r1 !== r2 && c1 !== c2) return;
+
+  if (r1 === r2) {
+    const step = c1 < c2 ? -1 : 1;
+    for (let c = c2; c !== c1; c += step) {
+      gpzTiles[r1 * 4 + c] = gpzTiles[r1 * 4 + c + step];
+    }
+    gpzTiles[idx] = 0;
+  } else {
+    const step = r1 < r2 ? -1 : 1;
+    for (let r = r2; r !== r1; r += step) {
+      gpzTiles[r * 4 + c1] = gpzTiles[(r + step) * 4 + c1];
+    }
+    gpzTiles[idx] = 0;
+  }
+  gpzMoves++;
+  document.getElementById('gpz-moves').textContent = gpzMoves;
+  playTone(540, 0.04);
+  gpzRender();
+  gpzCheckWin();
+}
+
+function gpzSwipe(dir) {
+  if (gpzWon) return;
+  const emptyIdx = gpzTiles.indexOf(0);
+  const r = Math.floor(emptyIdx / 4), c = emptyIdx % 4;
+  let target = -1;
+  if (dir === 'up' && r < 3) target = emptyIdx + 4;
+  if (dir === 'down' && r > 0) target = emptyIdx - 4;
+  if (dir === 'left' && c < 3) target = emptyIdx + 1;
+  if (dir === 'right' && c > 0) target = emptyIdx - 1;
+  if (target !== -1) gpzClickTile(target);
+}
+
+function gpzCheckWin() {
+  for (let i = 0; i < 15; i++) {
+    if (gpzTiles[i] !== i + 1) return;
+  }
+  gpzWon = true;
+  clearInterval(gpzTimer);
+  stats.gpzWins++;
+  if (!stats.gpzBest || gpzMoves < stats.gpzBest) stats.gpzBest = gpzMoves;
+  saveStats();
+  showVictory('🧩', '華容道還原成功！', '手速與空間感滿分！', [
+    [`${gpzMoves} 步`, '本局步數'], [`${gpzSec} 秒`, '花費時間']
+  ], gpzNew);
+}
+
+function gpzRender() {
+  document.getElementById('gpz-board').innerHTML = gpzTiles.map((v, idx) => {
+    if (v === 0) return `<div class="pz-tile empty"></div>`;
+    return `<div class="pz-tile ${v === idx + 1 ? 'correct' : ''}" onclick="gpzClickTile(${idx})">${v}</div>`;
+  }).join('');
+}
+
+// Touch swipe support for 15 Puzzle
+let touchStartX = 0, touchStartY = 0;
+const pzBoardEl = document.getElementById('gpz-board');
+pzBoardEl.addEventListener('touchstart', e => {
+  touchStartX = e.touches[0].clientX;
+  touchStartY = e.touches[0].clientY;
+}, { passive: true });
+pzBoardEl.addEventListener('touchend', e => {
+  const dx = e.changedTouches[0].clientX - touchStartX;
+  const dy = e.changedTouches[0].clientY - touchStartY;
+  if (Math.max(Math.abs(dx), Math.abs(dy)) < 24) return;
+  if (Math.abs(dx) > Math.abs(dy)) gpzSwipe(dx > 0 ? 'right' : 'left');
+  else gpzSwipe(dy > 0 ? 'down' : 'up');
+}, { passive: true });
+
+/* ==================== GAME 5: GOBBLET TIC-TAC-TOE ==================== */
+// Each cell is a stack of { p: 1|2, s: 1|2|3 }
+let ggbCells = [], ggbReserves = {}, ggbTurn = 1, ggbSelDock = null, ggbSelCell = null, ggbOver = false;
+
+function ggbNew() {
+  ggbCells = Array.from({ length: 9 }, () => []);
+  ggbReserves = { 1: [2, 2, 2], 2: [2, 2, 2] }; // index 0->size1, 1->size2, 2->size3
+  ggbTurn = 1;
+  ggbSelDock = null;
+  ggbSelCell = null;
+  ggbOver = false;
+  document.getElementById('ggb-turn').textContent = '輪到你（藍方）';
+  document.getElementById('ggb-turn').style.color = 'var(--accent-cyan)';
+  ggbRender();
+}
+
+function ggbTop(cell) {
+  return cell.length ? cell[cell.length - 1] : null;
+}
+
+function ggbCheckWinner(cells) {
+  const lines = [[0,1,2],[3,4,5],[6,7,8],[0,3,6],[1,4,7],[2,5,8],[0,4,8],[2,4,6]];
+  let p1Win = false, p2Win = false;
+  for (const [a, b, c] of lines) {
+    const ta = ggbTop(cells[a]), tb = ggbTop(cells[b]), tc = ggbTop(cells[c]);
+    if (ta && tb && tc && ta.p === tb.p && tb.p === tc.p) {
+      if (ta.p === 1) p1Win = true;
+      if (ta.p === 2) p2Win = true;
+    }
+  }
+  if (p1Win) return 1;
+  if (p2Win) return 2;
+  return 0;
+}
+
+function ggbSelectDock(size) {
+  if (ggbTurn !== 1 || ggbOver) return;
+  if (ggbReserves[1][size - 1] <= 0) return;
+  ggbSelCell = null;
+  ggbSelDock = ggbSelDock === size ? null : size;
+  playTone(500, 0.04);
+  ggbRender();
+}
+
+function ggbClickCell(idx) {
+  if (ggbTurn !== 1 || ggbOver) return;
+  const top = ggbTop(ggbCells[idx]);
+
+  // Case A: Placing from dock
+  if (ggbSelDock !== null) {
+    if (!top || ggbSelDock > top.s) {
+      ggbCells[idx].push({ p: 1, s: ggbSelDock });
+      ggbReserves[1][ggbSelDock - 1]--;
+      ggbSelDock = null;
+      playTone(620, 0.06);
+      ggbAfterMove();
+    } else {
+      showToast('只能放在空格或比它小的棋子上！');
+    }
+    return;
+  }
+
+  // Case B: Moving an existing board piece
+  if (ggbSelCell !== null) {
+    if (ggbSelCell === idx) {
+      ggbSelCell = null;
+      ggbRender();
+      return;
+    }
+    const movingPiece = ggbTop(ggbCells[ggbSelCell]);
+    if (!top || movingPiece.s > top.s) {
+      ggbCells[ggbSelCell].pop();
+      ggbCells[idx].push(movingPiece);
+      ggbSelCell = null;
+      playTone(620, 0.06);
+      ggbAfterMove();
+    } else {
+      showToast('目標格子的棋子太大，無法覆蓋！');
+    }
+    return;
+  }
+
+  // Case C: Select own piece on board to move
+  if (top && top.p === 1) {
+    ggbSelCell = idx;
+    playTone(480, 0.04);
+    ggbRender();
+  } else {
+    showToast('請先點選下方棋子尺寸，或點選己方棋子移動');
+  }
+}
+
+function ggbAfterMove() {
+  ggbRender();
+  const w = ggbCheckWinner(ggbCells);
+  if (w) return ggbFinish(w);
+
+  ggbTurn = 2;
+  document.getElementById('ggb-turn').textContent = 'AI 思考中...';
+  document.getElementById('ggb-turn').style.color = 'var(--accent-rose)';
+  setTimeout(ggbAiMove, 260);
+}
+
+function ggbGetMoves(cells, reserves, player) {
+  const moves = [];
+  // Dock placements (prioritize larger pieces and center)
+  for (let s = 3; s >= 1; s--) {
+    if (reserves[player][s - 1] > 0) {
+      for (let i = 0; i < 9; i++) {
+        const t = ggbTop(cells[i]);
+        if (!t || s > t.s) moves.push({ type: 'dock', size: s, to: i });
+      }
+    }
+  }
+  // Board moves
+  for (let from = 0; from < 9; from++) {
+    const tFrom = ggbTop(cells[from]);
+    if (tFrom && tFrom.p === player) {
+      for (let to = 0; to < 9; to++) {
+        if (from === to) continue;
+        const tTo = ggbTop(cells[to]);
+        if (!tTo || tFrom.s > tTo.s) moves.push({ type: 'move', from, to });
+      }
+    }
+  }
+  return moves;
+}
+
+function ggbApplySim(cells, reserves, player, m) {
+  const nc = cells.map(st => st.map(x => ({ ...x })));
+  const nr = { 1: [...reserves[1]], 2: [...reserves[2]] };
+  if (m.type === 'dock') {
+    nc[m.to].push({ p: player, s: m.size });
+    nr[player][m.size - 1]--;
+  } else {
+    const piece = nc[m.from].pop();
+    nc[m.to].push(piece);
+  }
+  return { nc, nr };
+}
+
+function ggbEval(cells) {
+  const w = ggbCheckWinner(cells);
+  if (w === 2) return 1000;
+  if (w === 1) return -1000;
+  let score = 0;
+  const weights = [3, 2, 3, 2, 5, 2, 3, 2, 3];
+  for (let i = 0; i < 9; i++) {
+    const t = ggbTop(cells[i]);
+    if (t) score += (t.p === 2 ? 1 : -1) * t.s * weights[i];
+  }
+  return score;
+}
+
+function ggbMinimax(cells, reserves, depth, isMax, alpha, beta) {
+  const w = ggbCheckWinner(cells);
+  if (w === 2) return 1000 + depth * 10;
+  if (w === 1) return -1000 - depth * 10;
+  if (depth === 0) return ggbEval(cells);
+
+  const player = isMax ? 2 : 1;
+  const moves = ggbGetMoves(cells, reserves, player);
+  if (moves.length === 0) return 0;
+
+  if (isMax) {
+    let best = -Infinity;
+    for (const m of moves) {
+      const { nc, nr } = ggbApplySim(cells, reserves, 2, m);
+      best = Math.max(best, ggbMinimax(nc, nr, depth - 1, false, alpha, beta));
+      alpha = Math.max(alpha, best);
+      if (beta <= alpha) break;
+    }
+    return best;
+  } else {
+    let best = Infinity;
+    for (const m of moves) {
+      const { nc, nr } = ggbApplySim(cells, reserves, 1, m);
+      best = Math.min(best, ggbMinimax(nc, nr, depth - 1, true, alpha, beta));
+      beta = Math.min(beta, best);
+      if (beta <= alpha) break;
+    }
+    return best;
+  }
+}
+
+function ggbAiMove() {
+  if (ggbOver) return;
+  const moves = ggbGetMoves(ggbCells, ggbReserves, 2);
+  if (moves.length === 0) return ggbFinish(1);
+
+  const diff = document.getElementById('ggb-ai').value;
+  let chosen = moves[Math.floor(Math.random() * moves.length)];
+
+  if (diff === 'hard') {
+    let bestVal = -Infinity;
+    // Shuffle moves slightly for variety among equal scores
+    moves.sort(() => Math.random() - 0.5);
+    for (const m of moves) {
+      const { nc, nr } = ggbApplySim(ggbCells, ggbReserves, 2, m);
+      const val = ggbMinimax(nc, nr, 2, false, -Infinity, Infinity);
+      if (val > bestVal) {
+        bestVal = val;
+        chosen = m;
+      }
+    }
+  }
+
+  if (chosen.type === 'dock') {
+    ggbCells[chosen.to].push({ p: 2, s: chosen.size });
+    ggbReserves[2][chosen.size - 1]--;
+  } else {
+    const piece = ggbCells[chosen.from].pop();
+    ggbCells[chosen.to].push(piece);
+  }
+  playTone(420, 0.06);
+  ggbRender();
+
+  const w = ggbCheckWinner(ggbCells);
+  if (w) return ggbFinish(w);
+
+  ggbTurn = 1;
+  document.getElementById('ggb-turn').textContent = '輪到你（藍方）';
+  document.getElementById('ggb-turn').style.color = 'var(--accent-cyan)';
+}
+
+function ggbFinish(winner) {
+  ggbOver = true;
+  if (winner === 1) {
+    stats.ggbWins++;
+    saveStats();
+    showVictory('⭕', '你擊敗了 AI！', '精妙的大小覆蓋戰術！', [
+      [stats.ggbWins, '吞噬棋勝場'], [document.getElementById('ggb-ai').value === 'hard' ? '大師 AI' : '入門 AI', '對手等級']
+    ], ggbNew);
+  } else {
+    document.getElementById('ggb-turn').textContent = 'AI 獲勝！';
+    showToast('AI 連成一線！按「重開」再戰一局');
+    playTone(220, 0.25, 'sawtooth');
+  }
+}
+
+function ggbRender() {
+  document.getElementById('ggb-board').innerHTML = ggbCells.map((stack, idx) => {
+    const top = ggbTop(stack);
+    const isSel = ggbSelCell === idx;
+    let pieceHtml = '';
+    if (top) {
+      const lbl = top.s === 3 ? '大' : (top.s === 2 ? '中' : '小');
+      pieceHtml = `<div class="gb-piece p${top.p} gb-size-${top.s}" style="${isSel ? 'outline:3px solid #facc15;transform:scale(1.08);' : ''}">${lbl}</div>`;
+    }
+    return `<div class="gb-cell" onclick="ggbClickCell(${idx})">${pieceHtml}</div>`;
+  }).join('');
+
+  const names = ['小棋', '中棋', '大棋'];
+  document.getElementById('ggb-dock').innerHTML = [1, 2, 3].map(s => {
+    const cnt = ggbReserves[1][s - 1];
+    return `
+      <div class="gb-dock-item ${ggbSelDock === s ? 'selected' : ''} ${cnt === 0 ? 'disabled' : ''}" onclick="ggbSelectDock(${s})">
+        <div class="gb-piece p1 gb-size-${s}" style="width:${22 + s * 10}px;height:${22 + s * 10}px;font-size:11px;">${s === 3 ? '大' : (s === 2 ? '中' : '小')}</div>
+        <span style="font-size:12px;font-weight:700;">${names[s - 1]} ×${cnt}</span>
+      </div>
+    `;
+  }).join('');
+}
+
+/* ==================== GAME 6: LIGHTS OUT ENGINE ==================== */
+let gltGrid = [], gltInitGrid = [], gltMoves = 0, gltHintCell = null, gltWon = false;
+
+function gltToggleRaw(grid, r, c) {
+  [[0,0],[-1,0],[1,0],[0,-1],[0,1]].forEach(([dr, dc]) => {
+    const nr = r + dr, nc = c + dc;
+    if (nr >= 0 && nr < 5 && nc >= 0 && nc < 5) grid[nr][nc] ^= 1;
+  });
+}
+
+function gltNew() {
+  const steps = parseInt(document.getElementById('glt-diff').value, 10);
+  const g = Array.from({ length: 5 }, () => Array(5).fill(0));
+  const picked = new Set();
+  while (picked.size < steps) {
+    const idx = Math.floor(Math.random() * 25);
+    if (!picked.has(idx)) {
+      picked.add(idx);
+      gltToggleRaw(g, Math.floor(idx / 5), idx % 5);
+    }
+  }
+  gltInitGrid = g.map(r => [...r]);
+  gltReset(true);
+}
+
+function gltReset(silent = false) {
+  gltGrid = gltInitGrid.map(r => [...r]);
+  gltMoves = 0;
+  gltHintCell = null;
+  gltWon = false;
+  document.getElementById('glt-moves').textContent = '0';
+  if (!silent) playTone(400, 0.05);
+  gltRender();
+}
+
+function gltClick(r, c) {
+  if (gltWon) return;
+  gltToggleRaw(gltGrid, r, c);
+  gltMoves++;
+  gltHintCell = null;
+  document.getElementById('glt-moves').textContent = gltMoves;
+  playTone(580, 0.04);
+  gltRender();
+
+  if (gltGrid.every(row => row.every(v => v === 0))) {
+    gltWon = true;
+    stats.gltWins++;
+    saveStats();
+    showVictory('💡', '全部燈光已熄滅！', '完美解開十字連動矩陣！', [
+      [`${gltMoves} 步`, '本局步數'], [stats.gltWins, '關燈通關數']
+    ], gltNew);
+  }
+}
+
+// Exact GF(2) Gaussian Elimination solver for 5x5 Lights Out
+function gltHint() {
+  if (gltWon) return;
+  const A = [];
+  for (let i = 0; i < 25; i++) {
+    const row = Array(26).fill(0);
+    const r = Math.floor(i / 5), c = i % 5;
+    [[0,0],[-1,0],[1,0],[0,-1],[0,1]].forEach(([dr, dc]) => {
+      const nr = r + dr, nc = c + dc;
+      if (nr >= 0 && nr < 5 && nc >= 0 && nc < 5) row[nr * 5 + nc] = 1;
+    });
+    row[25] = gltGrid[r][c];
+    A.push(row);
+  }
+  let pivRow = 0;
+  const pivCols = [];
+  for (let col = 0; col < 25 && pivRow < 25; col++) {
+    let sel = -1;
+    for (let r = pivRow; r < 25; r++) if (A[r][col] === 1) { sel = r; break; }
+    if (sel === -1) continue;
+    [A[pivRow], A[sel]] = [A[sel], A[pivRow]];
+    for (let r = 0; r < 25; r++) {
+      if (r !== pivRow && A[r][col] === 1) {
+        for (let k = col; k <= 25; k++) A[r][k] ^= A[pivRow][k];
+      }
+    }
+    pivCols.push({ r: pivRow, c: col });
+    pivRow++;
+  }
+  const sol = Array(25).fill(0);
+  for (let i = pivCols.length - 1; i >= 0; i--) {
+    const { r, c } = pivCols[i];
+    let sum = A[r][25];
+    for (let k = c + 1; k < 25; k++) sum ^= (A[r][k] & sol[k]);
+    sol[c] = sum;
+  }
+  const firstStep = sol.indexOf(1);
+  if (firstStep !== -1) {
+    gltHintCell = firstStep;
+    gltRender();
+    showToast(`請點擊藍色圓圈標記的燈泡（第 ${Math.floor(firstStep/5)+1} 行第 ${(firstStep%5)+1} 列）`);
+  }
+}
+
+function gltRender() {
+  let html = '';
+  for (let r = 0; r < 5; r++) {
+    for (let c = 0; c < 5; c++) {
+      const idx = r * 5 + c;
+      const isOn = gltGrid[r][c] === 1;
+      const isHint = gltHintCell === idx;
+      html += `<div class="light-cell ${isOn ? 'on' : ''} ${isHint ? 'hint-target' : ''}" onclick="gltClick(${r},${c})"></div>`;
+    }
+  }
+  document.getElementById('glt-grid').innerHTML = html;
+}
+
+/* ==================== INITIALIZATION ==================== */
+applyTheme();
+document.getElementById('soundBtn').textContent = soundOn ? '🔊' : '🔇';
+updateHubBadges();
+g24New();
+gmmNew();
+gsdkNew();
+gpzNew();
+ggbNew();
+gltNew();
+</script>
 </body>
 </html>
