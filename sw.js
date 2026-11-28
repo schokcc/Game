@@ -1,4 +1,4 @@
-const CACHE_NAME = 'neon-arcade-v7';
+const CACHE_NAME = 'neon-arcade-v8';
 const ASSETS = ['./', './index.html'];
 
 self.addEventListener('install', (e) => {
