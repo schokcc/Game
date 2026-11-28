@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-status-bar-style" content="black" id="appleStatusBar">
 <meta name="apple-mobile-web-app-title" content="腦力霓虹館">
 <meta name="theme-color" content="#0b1120" id="metaThemeColor">
 <title>腦力霓虹館 Neon Brain Arcade</title>
@@ -27,9 +27,9 @@
     --accent-amber: #f59e0b;
     --accent-emerald: #10b981;
     --accent-rose: #f43f5e;
-    --status-green: #16a34a;
-    --status-yellow: #d97706;
-    --status-red: #dc2626;
+    --status-green: #00e676;
+    --status-yellow: #ffd600;
+    --status-red: #ff1744;
     --card-face: #f8fafc;
     --card-text: #0f172a;
     --card-red: #e11d48;
@@ -54,9 +54,9 @@
     --accent-amber: #d97706;
     --accent-emerald: #059669;
     --accent-rose: #e11d48;
-    --status-green: #15803d;
-    --status-yellow: #b45309;
-    --status-red: #b91c1c;
+    --status-green: #00c853;
+    --status-yellow: #ffab00;
+    --status-red: #ff1744;
     --card-face: #ffffff;
     --card-text: #0f172a;
     --card-red: #dc2626;
@@ -73,6 +73,10 @@
     user-select: none;
   }
 
+  html {
+    background-color: var(--bg-main);
+  }
+
   body {
     font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "PingFang HK", "Helvetica Neue", Arial, sans-serif;
     background-color: var(--bg-main);
@@ -82,8 +86,22 @@
     flex-direction: column;
     overflow-x: hidden;
     transition: background-color 0.22s ease, color 0.22s ease;
-    padding-top: max(14px, env(safe-area-inset-top));
+    padding-top: calc(env(safe-area-inset-top) + 10px);
     padding-bottom: max(20px, env(safe-area-inset-bottom));
+  }
+
+  /* Solid opaque safe-area top shield to eliminate iOS Safari/PWA translucent top haze */
+  body::before {
+    content: "";
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: env(safe-area-inset-top);
+    background-color: var(--bg-main);
+    z-index: 9999;
+    pointer-events: none;
+    transition: background-color 0.22s ease;
   }
 
   .app-container {
@@ -821,10 +839,10 @@
   .mm-cell.active-input { border-color: var(--accent-cyan); background: var(--accent-cyan-bg); }
   .mm-cell.submitted { background: var(--bg-elevated); border-color: var(--border-strong); }
   .mm-pegs { height: 42px; background: var(--bg-card); border: 1.5px solid var(--border-color); border-radius: 9px; display: grid; grid-template-columns: repeat(2, 1fr); gap: 4px; padding: 6px 14px; align-items: center; justify-items: center; }
-  .mm-peg { width: 11px; height: 11px; border-radius: 50%; background: var(--bg-subtle); border: 1px solid var(--border-color); }
-  .mm-peg.green { background: var(--status-green); border-color: #4ade80; }
-  .mm-peg.yellow { background: var(--status-yellow); border-color: #facc15; }
-  .mm-peg.red { background: var(--status-red); border-color: #f87171; opacity: 0.75; }
+  .mm-peg { width: 13px; height: 13px; border-radius: 50%; background: var(--bg-subtle); border: 1px solid var(--border-color); }
+  .mm-peg.green { background: #00e676; border-color: #00c853; box-shadow: 0 0 6px rgba(0, 230, 118, 0.75); }
+  .mm-peg.yellow { background: #ffd600; border-color: #ffab00; box-shadow: 0 0 6px rgba(255, 214, 0, 0.75); }
+  .mm-peg.red { background: #ff1744; border-color: #d50000; box-shadow: 0 0 6px rgba(255, 23, 68, 0.75); }
   .mm-tools { display: flex; justify-content: space-between; align-items: center; margin-bottom: 7px; font-size: 11.5px; color: var(--text-secondary); }
   .mm-keypad { display: grid; grid-template-columns: repeat(6, 1fr); gap: 6px; }
   .mm-key { height: 44px; border-radius: 9px; background: var(--bg-card); border: 1.5px solid var(--border-color); color: var(--text-primary); font-size: 17px; font-weight: 800; cursor: pointer; position: relative; }
@@ -1418,8 +1436,8 @@ function safeSet(k, v) {
 
 function createDefaultStats() {
   return {
-    gbig2:   { played: 0, wins: 0, streak: 0, maxStreak: 0 },
-    ghearts: { played: 0, wins: 0, streak: 0, maxStreak: 0, totalScore: 0, bestScore: null, moonShots: 0 },
+    gbig2:   { played: 0, wins: 0, streak: 0, maxStreak: 0, special5Wins: 0 },
+    ghearts: { played: 0, wins: 0, streak: 0, maxStreak: 0, totalScore: 0, bestScore: null, moonShots: 0, zeroRound: false },
     gsol:    { played: 0, wins: 0, totalMoves: 0, bestMoves: null, draw3Wins: 0 },
     gfish:   { played: 0, wins: 0, totalMoves: 0, bestMoves: null, win52: false },
     g24:     { played: 0, wins: 0, streak: 0, maxStreak: 0, noSolWins: 0 },
@@ -1427,7 +1445,7 @@ function createDefaultStats() {
     gmm:     { played: 0, wins: 0, totalSteps: 0, bestSteps: null },
     gsdk:    { played: 0, wins: 0, hardWins: 0 },
     gpz:     { played: 0, wins: 0, totalMoves: 0, bestMoves: null, bestSec: null },
-    ggb:     { played: 0, wins: 0, streak: 0, maxStreak: 0 }
+    ggb:     { played: 0, wins: 0, streak: 0, maxStreak: 0, hardWins: 0 }
   };
 }
 
@@ -1465,6 +1483,8 @@ function recordResult(gameId, won, extra = {}) {
     if (extra.win52) s.win52 = true;
     if (extra.medMine) s.medWins++;
     if (extra.hardSdk) s.hardWins++;
+    if (extra.hardGgb) s.hardWins++;
+    if (extra.zeroRound) s.zeroRound = true;
   } else {
     if ('streak' in s) s.streak = 0;
   }
@@ -1498,7 +1518,15 @@ const ACHIEVEMENTS = [
   { id: 'g24_nosol3', icon: '🦅', title: '火眼金睛', desc: '成功識破 3 鋪「無解」24 點', check: s => s.g24.noSolWins >= 3 },
   { id: 'mine_med', icon: '💣', title: '拆彈專家', desc: '完成中級 10×10 踩地雷', check: s => s.gmine.medWins >= 1 },
   { id: 'mm_4steps', icon: '🔐', title: '密碼破譯者', desc: '4 步或以內估中四位密碼', check: s => s.gmm.bestSteps !== null && s.gmm.bestSteps <= 4 },
-  { id: 'pz_fast', icon: '🚀', title: '神速華容道', desc: '70 步內還原數字華容道', check: s => s.gpz.bestMoves !== null && s.gpz.bestMoves <= 70 }
+  { id: 'pz_fast', icon: '🚀', title: '神速華容道', desc: '70 步內還原數字華容道', check: s => s.gpz.bestMoves !== null && s.gpz.bestMoves <= 70 },
+  { id: 'big2_bomb', icon: '🧨', title: '大牌轟炸機', desc: '喺鋤大D 打出過四條或同花順', check: s => s.gbig2.special5Wins >= 1 },
+  { id: 'hearts_zero', icon: '🕊️', title: '片葉不沾身', desc: '傷心小棧單局 0 分完美過關', check: s => s.ghearts.zeroRound },
+  { id: 'sol_5wins', icon: '🃏', title: '接龍老手', desc: '紙牌接龍累計過關 5 次', check: s => s.gsol.wins >= 5 },
+  { id: 'g24_streak10', icon: '🧠', title: '人間計算機', desc: '撲克 24 點達成 10 連勝', check: s => s.g24.maxStreak >= 10 },
+  { id: 'sdk_hard3', icon: '🔢', title: '數獨達人', desc: '完成 3 局「燒腦版」6×6 數獨', check: s => s.gsdk.hardWins >= 3 },
+  { id: 'ggb_hard3', icon: '⭕', title: '吞噬棋宗師', desc: '擊敗「高手 AI」累計 3 次', check: s => s.ggb.hardWins >= 3 },
+  { id: 'pz_30s', icon: '⏱️', title: '閃電摩打手', desc: '30 秒內還原數字華容道', check: s => s.gpz.bestSec !== null && s.gpz.bestSec <= 30 },
+  { id: 'legend_150', icon: '🏆', title: '霓虹館傳奇', desc: '全館累計遊玩滿 150 局', check: s => Object.values(s).reduce((a, g) => a + g.played, 0) >= 150 }
 ];
 
 function renderStatsView() {
@@ -1561,8 +1589,12 @@ let soundOn = safeGet('nba_sound', true);
 
 function applyTheme() {
   document.documentElement.setAttribute('data-theme', currentTheme);
+  const bg = currentTheme === 'dark' ? '#0b1120' : '#f1f5f9';
+  document.documentElement.style.backgroundColor = bg;
   document.getElementById('themeBtn').textContent = currentTheme === 'dark' ? '🌙' : '☀️';
-  document.getElementById('metaThemeColor').setAttribute('content', currentTheme === 'dark' ? '#0b1120' : '#f1f5f9');
+  document.getElementById('metaThemeColor').setAttribute('content', bg);
+  const sb = document.getElementById('appleStatusBar');
+  if (sb) sb.setAttribute('content', currentTheme === 'dark' ? 'black' : 'default');
 }
 function toggleTheme() {
   currentTheme = currentTheme === 'dark' ? 'light' : 'dark';
@@ -1855,9 +1887,13 @@ function b2FindValidPlays(hand, target, mustIncludeD3) {
   if (!target || target.len === 2) Object.values(byRank).forEach(idxs => { if (idxs.length >= 2) { const pair = [idxs[idxs.length - 1], idxs[idxs.length - 2]]; const ev = b2EvalCombo(pair.map(i => hand[i])); if (b2CanBeat(ev, target)) results.push({ indices: pair, ev }); } });
   if (!target || target.len === 3) Object.values(byRank).forEach(idxs => { if (idxs.length >= 3) { const tri = idxs.slice(-3); const ev = b2EvalCombo(tri.map(i => hand[i])); if (b2CanBeat(ev, target)) results.push({ indices: tri, ev }); } });
   if (!target || target.len === 5) {
-    for (let start = 0; start <= 8; start++) {
+    const straightPatterns = [
+      [0,1,2,3,4],[1,2,3,4,5],[2,3,4,5,6],[3,4,5,6,7],[4,5,6,7,8],[5,6,7,8,9],[6,7,8,9,10],[7,8,9,10,11],
+      [11,12,0,1,2],[12,0,1,2,3]
+    ];
+    for (const pat of straightPatterns) {
       const seq = [];
-      for (let r = start; r < start + 5; r++) if (byRank[r] && byRank[r].length) seq.push(byRank[r][byRank[r].length - 1]);
+      for (const r of pat) if (byRank[r] && byRank[r].length) seq.push(byRank[r][byRank[r].length - 1]);
       if (seq.length === 5) { const ev = b2EvalCombo(seq.map(i => hand[i])); if (b2CanBeat(ev, target)) results.push({ indices: seq, ev }); }
     }
     const bySuit = {}; hand.forEach((c, i) => { (bySuit[c.suit] = bySuit[c.suit] || []).push(i); });
@@ -1896,7 +1932,7 @@ function big2Pass() {
 function b2CommitPlay(player, idxs, cards, ev) {
   const removeSet = new Set(idxs);
   b2Hands[player] = b2Hands[player].filter((_, i) => !removeSet.has(i));
-  b2LastPlay = { ...ev, cards }; b2LastPlayer = player; b2FirstTurn = false;
+  b2LastPlay = { ...ev, cards }; b2LastPlayer = player; b2FirstTurn = false; if (player === 0 && ev.rank5 >= 4) { stats.gbig2.special5Wins++; saveStats(); }
   if (player === 0) b2Sel.clear();
   playTone(620, 0.06); b2Render();
 
@@ -1930,6 +1966,7 @@ function b2AiStep() {
 let b2SwipeMode = null, b2SwipedIdxs = new Set();
 function b2ToggleCard(idx) { if (b2Sel.has(idx)) b2Sel.delete(idx); else b2Sel.add(idx); playTone(480, 0.03); b2Render(); }
 function b2Render() {
+  const passBtn = document.getElementById('big2-pass-btn'); if (passBtn) passBtn.disabled = (b2Turn !== 0 || b2Over || b2FirstTurn || b2LastPlayer === 0 || b2LastPlayer === -1);
   document.getElementById('big2-status').textContent = b2Over ? '本局結束' : (b2Turn === 0 ? (b2FirstTurn ? '你揸♦3先出' : (b2LastPlayer === 0 ? '三家PASS，你話事' : '到你出牌')) : `${SEAT_NAMES[b2Turn]} 思考中...`);
   document.getElementById('big2-opps').innerHTML = [1, 2, 3].map(p => `<div class="opp-box ${b2Turn === p ? 'active-turn' : ''}"><div class="opp-name">${SEAT_NAMES[p]}</div><div class="opp-info">剩 ${b2Hands[p].length} 張</div></div>`).join('');
   if (b2LastPlay) {
@@ -2053,7 +2090,7 @@ function htResolveTrick() {
       recordResult('ghearts', youWon, { heartScore: htTotalScores[0], moon: moonPlayer === 0 });
       showVictory(youWon ? '♥️' : '💔', youWon ? '傷心小棧總冠軍！' : '今場分數過百啦！', `最終分數：你 ${htTotalScores[0]} 分（最低分勝）`, [[`${htTotalScores[0]} 分`, '你嘅總分'], [`${minScore} 分`, '全場最低分']], htNewMatch);
     } else {
-      if (moonPlayer === 0) { stats.ghearts.moonShots++; saveStats(); }
+      if (moonPlayer === 0) { stats.ghearts.moonShots++; saveStats(); } if (htRoundScores[0] === 0) { stats.ghearts.zeroRound = true; saveStats(); }
       showToast(`第 ${htRoundNum} 局完！本局你得 ${htRoundScores[0]} 分，進入下一局`);
       htRoundNum++; setTimeout(htStartRound, 1200);
     }
@@ -2121,7 +2158,7 @@ function solClickFound(fIdx) {
   if (!moving || moving.length !== 1) { solSel = null; solRender(); return; }
   const card = moving[0], pile = solFound[fIdx];
   const canPlace = pile.length === 0 ? (card.rank === 0 && card.suit === fIdx) : (card.suit === fIdx && card.rank === pile[pile.length - 1].rank + 1);
-  if (canPlace) {
+  if (canPlace) { solMarkStarted();
     solRemoveSelected(); pile.push(card); solMoves++; playTone(640, 0.05); solSel = null; solRender(); solCheckAutoFinish(); return;
   } else showToast('只可以按同花色由 A 到 K 順序放上去！');
   solSel = null; solRender();
@@ -2467,7 +2504,7 @@ function mineRender() {
     const cell = mineGrid[r][c]; let cls = 'mine-cell', txt = '';
     if (cell.open) { cls += cell.boom ? ' boom' : ' open'; if (cell.mine) txt = '💣'; else if (cell.count > 0) { txt = cell.count; cls += ` m-c${Math.min(cell.count, 5)}`; } }
     else if (cell.flag) txt = '🚩';
-    html += `<div class="${cls}" onclick="mineOpen(${r},${c})" ontouchstart="minePressTimer=setTimeout(()=>mineToggleFlag(${r},${c}),320)" ontouchend="clearTimeout(minePressTimer)" ontouchmove="clearTimeout(minePressTimer)">${txt}</div>`;
+    html += `<div class="${cls}" oncontextmenu="event.preventDefault();mineToggleFlag(${r},${c});" onclick="mineOpen(${r},${c})" ontouchstart="minePressTimer=setTimeout(()=>mineToggleFlag(${r},${c}),320)" ontouchend="clearTimeout(minePressTimer)" ontouchmove="clearTimeout(minePressTimer)">${txt}</div>`;
   }
   gridEl.innerHTML = html;
 }
@@ -2526,7 +2563,7 @@ function gmmRenderBoard() {
     if (r < gmmGuesses.length) {
       const g = gmmGuesses[r];
       for (let c = 0; c < 4; c++) {
-        const st = showPos ? `background:var(--status-${g.exactColors[c]});border-color:var(--status-${g.exactColors[c]});color:#fff;` : '';
+        const st = showPos ? `background:var(--status-${g.exactColors[c]});border-color:var(--status-${g.exactColors[c]});color:${g.exactColors[c]==='yellow'?'#0f172a':'#fff'};` : '';
         html += `<div class="mm-cell submitted" style="${st}">${g.digits[c]}</div>`;
       }
       html += `<div class="mm-pegs">` + g.pegs.map(p => `<div class="mm-peg ${p}"></div>`).join('') + `</div>`;
@@ -2662,7 +2699,7 @@ function gpzNew() {
     [gpzTiles[emptyIdx], gpzTiles[pick]] = [gpzTiles[pick], gpzTiles[emptyIdx]];
     lastIdx = emptyIdx; emptyIdx = pick;
   }
-  gpzTimer = setInterval(() => { if (activeGame === 'gpz' && !gpzWon) { gpzSec++; document.getElementById('gpz-time').textContent = `${gpzSec}s`; } }, 1000);
+  gpzTimer = setInterval(() => { if (activeGame === 'gpz' && !gpzWon && !document.hidden) { gpzSec++; document.getElementById('gpz-time').textContent = `${gpzSec}s`; } }, 1000);
   gpzRender();
 }
 function gpzClickTile(idx) {
@@ -2811,7 +2848,7 @@ function ggbAiMove() {
 function ggbFinish(w) {
   ggbOver = true;
   const youWon = w === 1;
-  recordResult('ggb', youWon);
+  recordResult('ggb', youWon, { hardGgb: document.getElementById('ggb-ai').value === 'hard' });
   if (youWon) {
     showVictory('⭕', '贏咗電腦 AI！', '大食細戰術用得相當漂亮！', [[`${stats.ggb.wins} 場`, '吞噬棋勝場'], [`${stats.ggb.streak} 連勝`, '目前連勝']], ggbNew);
   } else {
