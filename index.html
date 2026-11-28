@@ -832,20 +832,22 @@
   .actions-row-24 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 8px; }
   .hint-box { background: var(--bg-subtle); border: 1px solid var(--border-color); border-radius: 10px; padding: 8px 10px; font-size: 12.5px; color: var(--accent-amber); text-align: center; font-weight: 600; display: none; }
 
-  .mm-board { flex: 1; overflow-y: auto; display: flex; flex-direction: column; gap: 6px; margin-bottom: 8px; max-height: 300px; }
+  #panel-gmm { justify-content: space-between; }
+  .mm-board { flex: 1; overflow-y: auto; display: flex; flex-direction: column; justify-content: flex-start; gap: 6px; margin-bottom: 10px; }
   .mm-row { display: grid; grid-template-columns: 24px repeat(4, 1fr) 88px; gap: 6px; align-items: center; }
   .mm-idx { font-size: 11px; font-weight: 700; color: var(--text-muted); text-align: center; }
-  .mm-cell { height: 42px; border-radius: 9px; background: var(--bg-card); border: 2px solid var(--border-color); display: flex; align-items: center; justify-content: center; font-size: 19px; font-weight: 800; }
+  .mm-cell { height: 44px; border-radius: 10px; background: var(--bg-card); border: 2px solid var(--border-color); display: flex; align-items: center; justify-content: center; font-size: 20px; font-weight: 800; }
   .mm-cell.active-input { border-color: var(--accent-cyan); background: var(--accent-cyan-bg); }
   .mm-cell.submitted { background: var(--bg-elevated); border-color: var(--border-strong); }
-  .mm-pegs { height: 42px; background: var(--bg-elevated); border: 1.5px solid var(--border-strong); border-radius: 9px; display: grid; grid-template-columns: repeat(2, 1fr); gap: 4px; padding: 5px 14px; align-items: center; justify-items: center; }
+  .mm-pegs { height: 44px; background: var(--bg-elevated); border: 1.5px solid var(--border-strong); border-radius: 10px; display: grid; grid-template-columns: repeat(2, 1fr); gap: 4px; padding: 5px 14px; align-items: center; justify-items: center; }
   .mm-peg { width: 14px; height: 14px; border-radius: 50%; background: var(--bg-card); border: 1.5px solid var(--border-strong); }
   .mm-peg.green { background: #16a34a; border: 2px solid #065f46; }
   .mm-peg.yellow { background: #eab308; border: 2px solid #854d0e; }
   .mm-peg.red { background: #dc2626; border: 2px solid #7f1d1d; }
-  .mm-tools { display: flex; justify-content: space-between; align-items: center; margin-bottom: 7px; font-size: 11.5px; color: var(--text-secondary); }
-  .mm-keypad { display: grid; grid-template-columns: repeat(6, 1fr); gap: 6px; }
-  .mm-key { height: 44px; border-radius: 9px; background: var(--bg-card); border: 1.5px solid var(--border-color); color: var(--text-primary); font-size: 17px; font-weight: 800; cursor: pointer; position: relative; }
+  .mm-bottom-dock { margin-top: auto; padding-top: 6px; }
+  .mm-tools { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; font-size: 11.5px; color: var(--text-secondary); }
+  .mm-keypad { display: grid; grid-template-columns: repeat(6, 1fr); gap: 7px; }
+  .mm-key { height: 48px; border-radius: 10px; background: var(--bg-card); border: 1.5px solid var(--border-color); color: var(--text-primary); font-size: 18px; font-weight: 800; cursor: pointer; position: relative; }
   .mm-key.note-elim { opacity: 0.3; text-decoration: line-through; border-color: var(--status-red); }
   .mm-key.note-maybe { border-color: var(--status-yellow); background: rgba(217, 119, 6, 0.14); }
   .mm-key.note-maybe::after { content: "?"; position: absolute; top: 2px; right: 4px; font-size: 9px; color: var(--status-yellow); }
@@ -1013,7 +1015,7 @@
           <div class="hub-icon" style="background:rgba(244,63,94,0.16); color:var(--accent-rose);">♦2</div>
           <h2>鋤大D</h2>
         </div>
-        <p>♦3 先出，鬥快清晒手牌</p>
+        <p>經典四人攀爬類撲克，壓制對手搶先出清手牌</p>
       </div>
 
       <div class="hub-card" data-cat="poker" onclick="launchGame('ghearts')">
@@ -1021,7 +1023,7 @@
           <div class="hub-icon" style="background:rgba(236,72,153,0.16); color:#ec4899;">♥Q</div>
           <h2>傷心小棧</h2>
         </div>
-        <p>避開紅心同豬王，守住低分</p>
+        <p>經典吃墩避分撲克，閃避紅心與黑桃皇后</p>
       </div>
 
       <div class="hub-card" data-cat="poker" onclick="launchGame('gsol')">
@@ -1029,7 +1031,7 @@
           <div class="hub-icon" style="background:rgba(16,185,129,0.16); color:var(--accent-emerald);">♠K</div>
           <h2>紙牌接龍</h2>
         </div>
-        <p>紅黑間竹疊牌，由 A 排到 K</p>
+        <p>傳統單人 Klondike 接龍，依序歸位四花色</p>
       </div>
 
       <div class="hub-card" data-cat="poker" onclick="launchGame('gfish')">
@@ -1037,7 +1039,7 @@
           <div class="hub-icon" style="background:rgba(168,85,247,0.16); color:var(--accent-purple);">🎣</div>
           <h2>撲克釣魚</h2>
         </div>
-        <p>翻牌記位，配對相同點數</p>
+        <p>考驗瞬間記憶力，翻開並配對成雙撲克牌</p>
       </div>
 
       <div class="hub-card" data-cat="poker" onclick="launchGame('g24')">
@@ -1045,7 +1047,7 @@
           <div class="hub-icon" style="background:rgba(56,189,248,0.16); color:var(--accent-cyan);">24</div>
           <h2>撲克 24 點</h2>
         </div>
-        <p>加減乘除計出 24，無解都算</p>
+        <p>經典數學益智牌戲，運用四則運算湊出 24</p>
       </div>
 
       <div class="hub-card" data-cat="logic" onclick="launchGame('gmine')">
@@ -1053,7 +1055,7 @@
           <div class="hub-icon" style="background:rgba(239,68,68,0.16); color:#ef4444;">💣</div>
           <h2>經典踩地雷</h2>
         </div>
-        <p>靠數字線索排雷，掘晒安全格</p>
+        <p>依周圍數字線索推理，標記並避開所有地雷</p>
       </div>
 
       <div class="hub-card" data-cat="logic" onclick="launchGame('gmm')">
@@ -1061,7 +1063,7 @@
           <div class="hub-icon" style="background:rgba(139,92,246,0.16); color:#8b5cf6;">🔐</div>
           <h2>四位密碼破譯</h2>
         </div>
-        <p>按燈號數量推理 4 位密碼</p>
+        <p>經典 Mastermind 珠璣妙算，邏輯推演密碼</p>
       </div>
 
       <div class="hub-card" data-cat="logic" onclick="launchGame('gsdk')">
@@ -1069,7 +1071,7 @@
           <div class="hub-icon" style="background:rgba(245,158,11,0.16); color:var(--accent-amber);">6×6</div>
           <h2>迷你 6×6 數獨</h2>
         </div>
-        <p>行、列、宮格填 1–6 唔重複</p>
+        <p>精簡六宮格邏輯填數，每行每列每區不重複</p>
       </div>
 
       <div class="hub-card" data-cat="logic" onclick="launchGame('gpz')">
@@ -1077,7 +1079,7 @@
           <div class="hub-icon" style="background:rgba(20,184,166,0.16); color:#14b8a6;">15</div>
           <h2>數字華容道</h2>
         </div>
-        <p>推郁方塊，1 至 15 排返整齊</p>
+        <p>經典 15-Puzzle 滑動拼圖，還原 1 至 15 順序</p>
       </div>
 
       <div class="hub-card" data-cat="logic" onclick="launchGame('ggb')">
@@ -1085,26 +1087,30 @@
           <div class="hub-icon" style="background:rgba(249,115,22,0.16); color:#f97316;">⭕</div>
           <h2>吞噬井字棋</h2>
         </div>
-        <p>大棋蓋細棋，率先連成一線</p>
+        <p>Gobblet 進階策略棋，大棋覆蓋小棋連成三線</p>
       </div>
     </div>
   </main>
 
-  <!-- ==================== STATS & ACHIEVEMENTS VIEW ==================== -->
+  <!-- ==================== STATS & ACHIEVEMENTS VIEW (2 SUB-PAGES) ==================== -->
   <section id="statsView">
-    <div class="stats-summary-grid" id="statsOverallGrid"></div>
-
-    <div class="sec-heading">
-      <span>🎖️ 成就徽章牆</span>
-      <span id="achCountLabel" style="font-size:12px; color:var(--accent-amber);">0 / 12 已解鎖</span>
+    <div class="filter-tabs" style="grid-template-columns: repeat(2, 1fr); margin-bottom: 4px;">
+      <button class="filter-tab active" id="subtab-ach-btn" onclick="switchStatsSubTab('ach')">🎖️ 成就徽章 (<span id="achTabCount">0/36</span>)</button>
+      <button class="filter-tab" id="subtab-data-btn" onclick="switchStatsSubTab('data')">📊 數據統計</button>
     </div>
-    <div class="ach-grid" id="achGrid"></div>
 
-    <div class="sec-heading" style="margin-top:4px;">
-      <span>📊 各遊戲深度統計</span>
-      <button class="btn btn-danger btn-sm" onclick="confirmResetStats()">清零所有紀錄</button>
+    <div id="statsSubAch" style="display:flex; flex-direction:column; gap:10px;">
+      <div class="ach-grid" id="achGrid"></div>
     </div>
-    <div class="game-stat-list" id="gameStatList"></div>
+
+    <div id="statsSubData" style="display:none; flex-direction:column; gap:12px;">
+      <div class="stats-summary-grid" id="statsOverallGrid"></div>
+      <div class="sec-heading">
+        <span>各遊戲詳細數據</span>
+        <button class="btn btn-danger btn-sm" onclick="confirmResetStats()">清零所有紀錄</button>
+      </div>
+      <div class="game-stat-list" id="gameStatList"></div>
+    </div>
   </section>
 
   <!-- ==================== GAME VIEW ==================== -->
@@ -1260,11 +1266,13 @@
         <button class="btn btn-secondary btn-sm" onclick="gmmNew()">換新密碼</button>
       </div>
       <div class="mm-board" id="gmm-board"></div>
-      <div class="mm-tools">
-        <span id="gmm-note-label">撳數字輸入（右邊淨係話你知幾多粒綠/黃/紅）</span>
-        <button class="btn btn-secondary btn-sm" id="gmm-note-toggle" onclick="gmmToggleNoteMode()">✏️ 記號筆：關</button>
+      <div class="mm-bottom-dock">
+        <div class="mm-tools">
+          <span id="gmm-note-label">撳數字輸入（右邊淨係話你知幾多粒綠/黃/紅）</span>
+          <button class="btn btn-secondary btn-sm" id="gmm-note-toggle" onclick="gmmToggleNoteMode()">✏️ 記號筆：關</button>
+        </div>
+        <div class="mm-keypad" id="gmm-keypad"></div>
       </div>
-      <div class="mm-keypad" id="gmm-keypad"></div>
     </div>
 
     <!-- 8. 6x6 SUDOKU -->
@@ -1439,10 +1447,10 @@ function createDefaultStats() {
     gbig2:   { played: 0, wins: 0, streak: 0, maxStreak: 0, special5Wins: 0 },
     ghearts: { played: 0, wins: 0, streak: 0, maxStreak: 0, totalScore: 0, bestScore: null, moonShots: 0, zeroRound: false },
     gsol:    { played: 0, wins: 0, totalMoves: 0, bestMoves: null, draw3Wins: 0 },
-    gfish:   { played: 0, wins: 0, totalMoves: 0, bestMoves: null, win52: false },
+    gfish:   { played: 0, wins: 0, totalMoves: 0, bestMoves: null, win52: false, noPeekWin: false },
     g24:     { played: 0, wins: 0, streak: 0, maxStreak: 0, noSolWins: 0 },
     gmine:   { played: 0, wins: 0, streak: 0, maxStreak: 0, medWins: 0 },
-    gmm:     { played: 0, wins: 0, totalSteps: 0, bestSteps: null },
+    gmm:     { played: 0, wins: 0, totalSteps: 0, bestSteps: null, pureWins: 0 },
     gsdk:    { played: 0, wins: 0, hardWins: 0 },
     gpz:     { played: 0, wins: 0, totalMoves: 0, bestMoves: null, bestSec: null },
     ggb:     { played: 0, wins: 0, streak: 0, maxStreak: 0, hardWins: 0 }
@@ -1507,6 +1515,7 @@ function confirmResetStats() {
 
 /* ==================== ACHIEVEMENTS & STATS RENDERER ==================== */
 const ACHIEVEMENTS = [
+  // Original 20 (unchanged)
   { id: 'first_win', icon: '🌱', title: '初試啼聲', desc: '贏出任意 1 局遊戲', check: s => Object.values(s).some(g => g.wins >= 1) },
   { id: 'all_rounder', icon: '👑', title: '全能玩家', desc: '10 款遊戲全部至少贏過 1 次', check: s => Object.values(s).every(g => g.wins >= 1) },
   { id: 'veteran_50', icon: '🔥', title: '身經百戰', desc: '全館累計遊玩滿 50 局', check: s => Object.values(s).reduce((a, g) => a + g.played, 0) >= 50 },
@@ -1526,7 +1535,24 @@ const ACHIEVEMENTS = [
   { id: 'sdk_hard3', icon: '🔢', title: '數獨達人', desc: '完成 3 局「燒腦版」6×6 數獨', check: s => s.gsdk.hardWins >= 3 },
   { id: 'ggb_hard3', icon: '⭕', title: '吞噬棋宗師', desc: '擊敗「高手 AI」累計 3 次', check: s => s.ggb.hardWins >= 3 },
   { id: 'pz_30s', icon: '⏱️', title: '閃電摩打手', desc: '30 秒內還原數字華容道', check: s => s.gpz.bestSec !== null && s.gpz.bestSec <= 30 },
-  { id: 'legend_150', icon: '🏆', title: '霓虹館傳奇', desc: '全館累計遊玩滿 150 局', check: s => Object.values(s).reduce((a, g) => a + g.played, 0) >= 150 }
+  { id: 'legend_150', icon: '🏆', title: '霓虹館傳奇', desc: '全館累計遊玩滿 150 局', check: s => Object.values(s).reduce((a, g) => a + g.played, 0) >= 150 },
+  // 16 New Achievements (Total 36)
+  { id: 'poker_all', icon: '🎰', title: '撲克全滿貫', desc: '5 款撲克牌桌遊戲全部贏過至少 1 次', check: s => s.gbig2.wins >= 1 && s.ghearts.wins >= 1 && s.gsol.wins >= 1 && s.gfish.wins >= 1 && s.g24.wins >= 1 },
+  { id: 'logic_all', icon: '🧩', title: '邏輯全滿貫', desc: '5 款邏輯益智遊戲全部贏過至少 1 次', check: s => s.gmine.wins >= 1 && s.gmm.wins >= 1 && s.gsdk.wins >= 1 && s.gpz.wins >= 1 && s.ggb.wins >= 1 },
+  { id: 'wins_25', icon: '🥉', title: '銅牌常勝軍', desc: '全館累計總勝場達 25 場', check: s => Object.values(s).reduce((a, g) => a + g.wins, 0) >= 25 },
+  { id: 'wins_100', icon: '🥇', title: '金牌大滿貫', desc: '全館累計總勝場達 100 場', check: s => Object.values(s).reduce((a, g) => a + g.wins, 0) >= 100 },
+  { id: 'big2_streak3', icon: '🔥', title: '鋤大D 三連霸', desc: '鋤大D 達成 3 連勝', check: s => s.gbig2.maxStreak >= 3 },
+  { id: 'big2_20wins', icon: '👑', title: '牌桌霸主', desc: '鋤大D 累計贏出 20 局', check: s => s.gbig2.wins >= 20 },
+  { id: 'hearts_moon', icon: '🌕', title: '豬羊變色傳說', desc: '喺傷心小棧成功達成豬羊變色', check: s => s.ghearts.moonShots >= 1 },
+  { id: 'hearts_5wins', icon: '💖', title: '避分大師', desc: '傷心小棧累計贏出 5 場總冠軍', check: s => s.ghearts.wins >= 5 },
+  { id: 'sol_fast', icon: '⚡', title: '極速接龍', desc: '110 步內完成一局紙牌接龍', check: s => s.gsol.bestMoves !== null && s.gsol.bestMoves <= 110 },
+  { id: 'fish_nopeek', icon: '👁️', title: '過目不忘', desc: '唔用偷瞄功能完成一局撲克釣魚', check: s => s.gfish.noPeekWin },
+  { id: 'fish_10wins', icon: '🎣', title: '深海釣魚王', desc: '撲克釣魚累計過關 10 次', check: s => s.gfish.wins >= 10 },
+  { id: 'g24_nosol10', icon: '🔮', title: '無解先知', desc: '成功識破 10 鋪「無解」24 點', check: s => s.g24.noSolWins >= 10 },
+  { id: 'mine_streak5', icon: '🛡️', title: '零失誤工兵', desc: '踩地雷達成 5 連勝', check: s => s.gmine.maxStreak >= 5 },
+  { id: 'mm_pure5', icon: '🕵️', title: '純推理神探', desc: '純推理模式下累計破譯 5 次密碼', check: s => s.gmm.pureWins >= 5 },
+  { id: 'sdk_15wins', icon: '📐', title: '六宮格宗師', desc: '迷你 6×6 數獨累計完成 15 局', check: s => s.gsdk.wins >= 15 },
+  { id: 'ggb_streak5', icon: '🌀', title: '吞噬無敵手', desc: '吞噬井字棋達成 5 連勝', check: s => s.ggb.maxStreak >= 5 }
 ];
 
 function renderStatsView() {
@@ -1542,7 +1568,7 @@ function renderStatsView() {
     <div class="sum-box"><div class="sum-val" style="color:var(--accent-amber);">${unlockedCount} / ${ACHIEVEMENTS.length}</div><div class="sum-lbl">已解鎖成就</div></div>
   `;
 
-  document.getElementById('achCountLabel').textContent = `${unlockedCount} / ${ACHIEVEMENTS.length} 已解鎖`;
+  document.getElementById('achTabCount').textContent = `${unlockedCount}/${ACHIEVEMENTS.length}`;
   document.getElementById('achGrid').innerHTML = ACHIEVEMENTS.map(a => {
     const ok = a.check(stats);
     return `
@@ -1644,72 +1670,86 @@ const GAME_META = {
   gbig2: {
     title: '鋤大D',
     rules: `<ul class="rule-list">
-      <li><strong>點數與花色大細：</strong>點數 <code>2 > A > K > Q > J > 10 > ... > 3</code>；花色 <code>♠ > ♥ > ♣ > ♦</code>。</li>
-      <li><strong>合法牌型：</strong>支援 <strong>1 隻、2 隻（一對）、3 隻（三條）</strong>同埋 <strong>5 隻牌</strong>（<code>同花順 > 四條 > 夫佬 > 同花 > 蛇</code>）。</li>
-      <li><strong>開局與重洗：</strong>揸 <strong>♦3（階磚 3）</strong> 嘅玩家先出，第一手牌必須包含 ♦3。若開局手牌符合「雙公無 A、2」（即無 A 無 2 且 J/Q/K 最多兩隻），頂部會出現重洗制可自選重派。</li>
-      <li><strong>單手掃選：</strong>除咗逐隻撳，亦可以用手指喺手牌上面橫向掃過連續選牌。</li>
+      <li><strong>獲勝目標：</strong>四人對戰，鬥快將手上 13 張牌全部打出即勝。</li>
+      <li><strong>點數與花色大細：</strong>點數 <code>2 > A > K > Q > J > 10 > 9 > 8 > 7 > 6 > 5 > 4 > 3</code>；花色 <code>♠ > ♥ > ♣ > ♦</code>（點數相同先比花色）。</li>
+      <li><strong>合法牌型：</strong>支援 <strong>1 隻、2 隻（一對）、3 隻（三條）</strong>同 <strong>5 隻牌</strong>（<code>同花順 > 四條+1 > 夫佬 > 同花 > 蛇</code>）。三家均 PASS 時，最後出牌者可隨意領出新牌型。</li>
+      <li><strong>開局與重洗：</strong>揸 <strong>♦3</strong> 者先出，第一手必須包含 ♦3。若開局無 A、無 2 且 J/Q/K 最多兩隻（「雙公無 A、2」），頂部會出現重洗制可自選重派。</li>
+      <li><strong>單手操作：</strong>可逐隻點選，亦可用手指喺手牌上橫向掃過連續選牌；點桌面空白處可一鍵取消已選。</li>
     </ul>`
   },
   ghearts: {
     title: '傷心小棧',
     rules: `<ul class="rule-list">
-      <li><strong>計分規則（愈低分愈好）：</strong>每隻紅心 ♥ 扣 1 分，<strong>♠Q（豬王）扣 13 分</strong>；有人累計滿 100 分即結束，最低分者勝。</li>
-      <li><strong>出牌規則：</strong>揸 <strong>♣2</strong> 先出；每圈必須跟出第一隻牌嘅花色，無該花色先可以墊其他牌。紅心未破冰前唔可以主動出紅心。</li>
-      <li><strong>豬羊變色：</strong>如果單局食晒全部 13 隻紅心同 ♠Q（共 26 分），自己變 0 分，其餘三家各加 26 分！</li>
+      <li><strong>基本流程（吃墩避分）：</strong>每圈四家各出 1 隻牌，<strong>跟出首家花色且點數最大者（A 最大，2 最小）會「食墩」拿走呢 4 張牌</strong>，並由佢領出下一圈。</li>
+      <li><strong>扣分規則（愈低分愈好）：</strong>拿走嘅牌入面，每隻紅心 ♥ 計 <strong>1 分</strong>，<strong>♠Q（豬王）計 13 分</strong>，其餘牌 0 分。有玩家累計滿 100 分時結束，<strong>總分最低者勝</strong>。</li>
+      <li><strong>跟牌與破冰限制：</strong>首圈由揸 <strong>♣2</strong> 者先出（首圈唔可以墊紅心或 ♠Q）；每圈必須跟出第一隻牌嘅花色，無該花色先可以墊其他牌。紅心未有人墊出（破冰）前，唔可以主動領出紅心。</li>
+      <li><strong>傳牌與豬羊變色：</strong>每 4 局循環「傳下家 → 傳上家 → 傳對家 → 唔傳」各 3 張牌。若單局一人食晒全部 13 隻紅心同 ♠Q（共 26 分），該玩家變 0 分，其餘三家各加 26 分！</li>
     </ul>`
   },
   gsol: {
     title: '紙牌接龍',
     rules: `<ul class="rule-list">
-      <li><strong>操作方式：</strong>點選一張牌（或一疊已翻開嘅牌）高亮，再點選目標位置移動；<strong>再撳多一下已選中嘅單張牌</strong>會自動飛去右上花色區。</li>
-      <li><strong>排列規則：</strong>下方 7 棟牌必須<strong>紅黑花色梅花間竹、由大到小（K 到 A）</strong>疊落去，空位只可以放 K；右上 4 個花色區由 <strong>A 到 K</strong> 同花色順序疊上。</li>
+      <li><strong>過關目標：</strong>將全部 52 張牌按花色由 <strong>A → 2 → ... → K</strong> 依序疊入右上角 4 個基礎花色區。</li>
+      <li><strong>下方牌疊規則：</strong>7 棟牌必須<strong>紅黑花色梅花間竹、點數由大到小（K 到 A）</strong>向下疊放；空棟只可以放 <strong>K</strong>（或以 K 為首嘅整疊牌）。</li>
+      <li><strong>快捷操作：</strong>點選牌張高亮後再點目標位置移動；<strong>連續點兩下已翻開嘅單張牌</strong>會自動飛上右上花色區，亦可用「⚡ 自動收牌」一鍵整理。</li>
     </ul>`
   },
   gfish: {
     title: '撲克釣魚',
     rules: `<ul class="rule-list">
-      <li><strong>玩法目標：</strong>每次翻開兩張牌，只要<strong>點數相同</strong>（例如 ♠7 配 ♥7）就算成功釣到一對並鎖定。</li>
-      <li><strong>三種規模：</strong>支援 16 張（8 對）、24 張（12 對）同 52 張全副撲克（26 對），每局提供一次「👁️ 偷瞄」機會助你記憶。</li>
+      <li><strong>過關目標：</strong>翻開蓋住嘅撲克牌，用最少步數搵出所有成對組合並清空牌桌。</li>
+      <li><strong>配對規則：</strong>每回合翻開兩張牌，只要<strong>點數相同</strong>（例如 ♠7 配 ♥7，唔計花色）即算釣到一對並鎖定；點數唔同則會蓋返埋。</li>
+      <li><strong>輔助功能：</strong>提供 16 張（8 對）、24 張（12 對）同 52 張全副撲克（26 對），每局有一次「👁️ 偷瞄」機會可暫時偷睇 2 秒。</li>
     </ul>`
   },
   g24: {
     title: '撲克 24 點',
     rules: `<ul class="rule-list">
-      <li><strong>點數規定：</strong>A 當 1，2～10 按牌面計，<strong>J、Q、K 全部當 10</strong>。</li>
-      <li><strong>自動連續計算：</strong>合併兩張牌後，系統會自動揀定新計出嚟嗰張牌，直接撳加減乘除即可繼續。</li>
-      <li><strong>無解判定：</strong>若肯定計唔到 24，直接撳「🚫 呢鋪無解」一樣算贏！</li>
+      <li><strong>過關目標：</strong>運用加減乘除（<code>+ − × ÷</code>）將 4 張撲克牌合併計算，最終得出 <strong>24</strong> 即勝。</li>
+      <li><strong>點數規定：</strong>A 當 1，2～10 按牌面計，<strong>J、Q、K 全部當 10</strong>，支援分數運算（例如 <code>8 ÷ (3 − 8 ÷ 3) = 24</code>）。</li>
+      <li><strong>連續操作與無解：</strong>合併兩張牌後會自動選中新結果牌，直接撳運算符即可繼續；約兩成牌局無解，若確認計唔到 24，直接撳「🚫 呢鋪無解」同樣算贏！</li>
     </ul>`
   },
   gmine: {
     title: '經典踩地雷',
     rules: `<ul class="rule-list">
-      <li><strong>數字意義：</strong>打開安全格後顯示嘅數字，代表佢<strong>上下左右及斜角共 8 格</strong>入面藏有幾多粒地雷。</li>
-      <li><strong>單手操作：</strong>可切換底部「掘地 / 插旗」模式，亦可以直接<strong>長按格仔 0.3 秒插旗</strong>。點選已打開嘅數字格，若周圍旗仔數已滿會自動開晒剩餘安全格。</li>
+      <li><strong>過關目標：</strong>在不引爆任何地雷嘅前提下，打開棋盤上所有安全格。</li>
+      <li><strong>數字線索：</strong>打開安全格後顯示嘅數字，代表佢<strong>上下左右及斜角共 8 格</strong>入面藏有幾多粒地雷；若周圍無雷則會自動連鎖展開大片安全區。</li>
+      <li><strong>單手操控技巧：</strong>可切換底部「⛏️ 掘地 / 🚩 插旗」模式，亦可以直接<strong>長按格仔 0.3 秒插旗</strong>。點選已打開嘅數字格，若周圍旗仔數量已等於該數字，會自動幫你開晒其餘未插旗嘅安全格。</li>
     </ul>`
   },
   gmm: {
     title: '四位密碼破譯',
     rules: `<ul class="rule-list">
-      <li><strong>高難度純推理：</strong>密碼為 4 位數字（0–9，<strong>允許重複</strong>）。右側 4 粒燈<strong>唔會對應具體位置</strong>，僅按「綠 → 黃 → 紅」順序話你知有幾多粒中。</li>
-      <li><strong>記號筆：</strong>開啟「✏️ 記號筆」後點擊鍵盤，可標記 <code>排除✕ / 懷疑? / 鎖定✓</code> 協助推理。</li>
+      <li><strong>過關目標：</strong>系統隨機設定一組 4 位數字密碼（0–9，<strong>允許重複數字</strong>，例如 <code>1128</code>），你要喺 <strong>8 次機會內</strong>完全估中。</li>
+      <li><strong>不對位燈號規則（純推理）：</strong>右側 4 粒指示燈<strong>唔會對應具體格子位置</strong>，只按「綠 → 黃 → 紅」順序告知個數：<br>
+      🟢 <strong>綠燈</strong>：數字同位置完全正確嘅個數<br>
+      🟡 <strong>黃燈</strong>：密碼包含該數字但位置擺錯嘅個數<br>
+      🔴 <strong>紅燈</strong>：密碼中不存在（或多出）嘅數字個數</li>
+      <li><strong>記號筆推理：</strong>開啟「✏️ 記號筆」後點擊下方鍵盤，可循環標記 <code>排除✕ / 懷疑? / 鎖定✓</code> 協助推演。</li>
     </ul>`
   },
   gsdk: {
     title: '迷你 6×6 數獨',
     rules: `<ul class="rule-list">
-      <li><strong>基本規則：</strong>喺 6×6 格仔填入 1 至 6，令每一橫行、每一直棟、每個 2×3 粗線區內數字均不重複。</li>
+      <li><strong>過關目標：</strong>喺 6×6 棋盤所有空格填入數字 <strong>1 至 6</strong>。</li>
+      <li><strong>三大不重複原則：</strong>每一橫行（6 格）、每一直棟（6 格）、以及每個粗黑線圍住嘅 <strong>2×3 宮格</strong>（6 格）內，數字 1 至 6 均不可重複。</li>
+      <li><strong>輔助工具：</strong>點選任一數字會自動高亮同行/棟/宮格及所有相同數字；開啟「📝 草稿筆記」可喺同格記低多個候選數字。</li>
     </ul>`
   },
   gpz: {
     title: '數字華容道',
     rules: `<ul class="rule-list">
-      <li><strong>過關目標：</strong>上下左右撥動或直接點擊方塊，將 1 至 15 依序排好。</li>
+      <li><strong>過關目標：</strong>將打亂嘅 1 至 15 數字方塊由左至右、由上至下順序排好，並將空格留喺最右下角。</li>
+      <li><strong>單手操作：</strong>可喺棋盤上<strong>上下左右撥動</strong>將相鄰方塊推入空格，亦可直接<strong>點擊與空格同行或同棟嘅方塊</strong>一次過推動成排。</li>
     </ul>`
   },
   ggb: {
     title: '吞噬井字棋',
     rules: `<ul class="rule-list">
-      <li><strong>大食細規則：</strong>大棋可直接蓋住對手嘅中/細棋，亦可搬動場上己方最頂層棋子，率先連成一線即勝。</li>
+      <li><strong>過關目標：</strong>率先將己方 3 枚棋子連成橫線、直線或斜線即勝。</li>
+      <li><strong>大食細覆蓋規則：</strong>雙方各有大(3)、中(2)、細(1) 各 2 枚棋子。<strong>大棋可以直接蓋住（吞噬）對手嘅中/細棋</strong>，中棋可蓋住細棋；同尺寸或更細嘅棋唔可以蓋上去。</li>
+      <li><strong>場上移位戰術：</strong>每回合可選擇從下方棋庫放新棋，或者點擊棋盤上己方最頂層棋子搬去另一格（注意：搬開後原本被蓋住喺下面嘅棋子會重新顯現！）。</li>
     </ul>`
   }
 };
@@ -1735,6 +1775,15 @@ function goHome() {
   document.getElementById('statsBtn').style.display = 'inline-flex';
   document.getElementById('updateBtn').style.display = 'inline-flex';
   playTone(380, 0.05);
+}
+
+function switchStatsSubTab(tab) {
+  const isAch = tab === 'ach';
+  document.getElementById('subtab-ach-btn').classList.toggle('active', isAch);
+  document.getElementById('subtab-data-btn').classList.toggle('active', !isAch);
+  document.getElementById('statsSubAch').style.display = isAch ? 'flex' : 'none';
+  document.getElementById('statsSubData').style.display = isAch ? 'none' : 'flex';
+  playTone(460, 0.04);
 }
 
 function openStatsView() {
@@ -2301,7 +2350,7 @@ function fishClick(idx) {
       const totalPairs = fishCards.length / 2;
       if (fishMatchedCount === totalPairs) {
         stats.gfish.played--;
-        recordResult('gfish', true, { moves: fishMoves, win52: fishCards.length === 52 });
+        if (!fishPeekUsed) { stats.gfish.noPeekWin = true; } recordResult('gfish', true, { moves: fishMoves, win52: fishCards.length === 52 });
         showVictory('🎣', '全部撲克釣晒上嚟！', `成功配對 ${totalPairs} 對撲克牌！`, [[`${fishMoves} 步`, '總翻牌次數'], [`${stats.gfish.wins} 局`, '釣魚過關數']], fishNew);
       }
     } else {
@@ -2545,10 +2594,10 @@ function gmmSubmit() {
   const w = { green: 0, yellow: 1, red: 2 };
   gmmGuesses.push({ digits: guess, exactColors: res, pegs: [...res].sort((a, b) => w[a] - w[b]) });
   gmmCurrent = []; playTone(620, 0.06); gmmRender();
-  const b = document.getElementById('gmm-board'); b.scrollTop = b.scrollHeight;
+  // Keep current guess row visible without jumping to row 8
   if (res.every(c => c === 'green')) {
     gmmOver = true;
-    recordResult('gmm', true, { steps: gmmGuesses.length });
+    if (document.getElementById('gmm-mode').value === 'pure') { stats.gmm.pureWins++; } recordResult('gmm', true, { steps: gmmGuesses.length });
     showVictory('🔐', '密碼破解成功！', `正確密碼係：${gmmSecret.join('')}`, [[`${gmmGuesses.length} 次`, '今鋪用咗'], [`${stats.gmm.wins} 次`, '累計破譯']], gmmNew);
   } else if (gmmGuesses.length >= gmmMax) {
     gmmOver = true; recordResult('gmm', false);
