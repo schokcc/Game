@@ -1,30 +1,838 @@
-with open("index.html", "r", encoding="utf-8") as f:
-    code = f.read()
+<!DOCTYPE html>
+<html lang="zh-HK" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black" id="appleStatusBar">
+<meta name="apple-mobile-web-app-title" content="腦力霓虹館">
+<meta name="theme-color" content="#0b1120" id="metaThemeColor">
+<title>腦力霓虹館 Neon Brain Arcade</title>
+<link rel="apple-touch-icon" id="appleTouchIcon" href="">
+<link rel="icon" id="favIcon" type="image/png" href="">
+<style>
+  :root {
+    --bg-main: #0b1120;
+    --bg-card: #131c31;
+    --bg-elevated: #1e293b;
+    --bg-subtle: rgba(255, 255, 255, 0.045);
+    --border-color: rgba(148, 163, 184, 0.16);
+    --border-strong: rgba(148, 163, 184, 0.34);
+    --text-primary: #f8fafc;
+    --text-secondary: #94a3b8;
+    --text-muted: #64748b;
+    --accent-cyan: #38bdf8;
+    --accent-cyan-bg: rgba(56, 189, 248, 0.15);
+    --accent-purple: #a855f7;
+    --accent-amber: #f59e0b;
+    --accent-emerald: #10b981;
+    --accent-rose: #f43f5e;
+    --status-green: #16a34a;
+    --status-yellow: #eab308;
+    --status-red: #dc2626;
+    --card-face: #f8fafc;
+    --card-text: #0f172a;
+    --card-red: #e11d48;
+    --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.32);
+    --shadow-md: 0 8px 24px rgba(0, 0, 0, 0.45);
+    --modal-backdrop: rgba(2, 6, 23, 0.82);
+  }
 
-# 1. Update Mastermind CSS for solid red/yellow/green key states, candidate counter bar, and action row
-old_mm_css_block = """  #panel-gmm { justify-content: space-between; }
-  .mm-board { flex: 1; overflow-y: auto; display: flex; flex-direction: column; justify-content: flex-start; gap: 6px; margin-bottom: 10px; }
-  .mm-row { display: grid; grid-template-columns: 24px repeat(4, 1fr) 88px; gap: 6px; align-items: center; }
-  .mm-idx { font-size: 11px; font-weight: 700; color: var(--text-muted); text-align: center; }
-  .mm-cell { height: 44px; border-radius: 10px; background: var(--bg-card); border: 2px solid var(--border-color); display: flex; align-items: center; justify-content: center; font-size: 20px; font-weight: 800; }
-  .mm-cell.active-input { border-color: var(--accent-cyan); background: var(--accent-cyan-bg); }
-  .mm-cell.submitted { background: var(--bg-elevated); border-color: var(--border-strong); }
-  .mm-pegs { height: 44px; background: var(--bg-elevated); border: 1.5px solid var(--border-strong); border-radius: 10px; display: grid; grid-template-columns: repeat(2, 1fr); gap: 4px; padding: 5px 14px; align-items: center; justify-items: center; }
-  .mm-peg { width: 14px; height: 14px; border-radius: 50%; background: var(--bg-card); border: 1.5px solid var(--border-strong); }
-  .mm-peg.green { background: #16a34a; border: 2px solid #065f46; }
-  .mm-peg.yellow { background: #eab308; border: 2px solid #854d0e; }
-  .mm-peg.red { background: #dc2626; border: 2px solid #7f1d1d; }
-  .mm-bottom-dock { margin-top: auto; padding-top: 6px; }
-  .mm-tools { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; font-size: 11.5px; color: var(--text-secondary); }
-  .mm-keypad { display: grid; grid-template-columns: repeat(6, 1fr); gap: 7px; }
-  .mm-key { height: 48px; border-radius: 10px; background: var(--bg-card); border: 1.5px solid var(--border-color); color: var(--text-primary); font-size: 18px; font-weight: 800; cursor: pointer; position: relative; }
-  .mm-key.note-elim { opacity: 0.3; text-decoration: line-through; border-color: var(--status-red); }
-  .mm-key.note-maybe { border-color: var(--status-yellow); background: rgba(217, 119, 6, 0.14); }
-  .mm-key.note-maybe::after { content: "?"; position: absolute; top: 2px; right: 4px; font-size: 9px; color: var(--status-yellow); }
-  .mm-key.note-lock { border-color: var(--status-green); background: rgba(22, 163, 74, 0.16); }
-  .mm-key.note-lock::after { content: "✓"; position: absolute; top: 2px; right: 4px; font-size: 9px; color: var(--status-green); }"""
+  [data-theme="light"] {
+    --bg-main: #f1f5f9;
+    --bg-card: #ffffff;
+    --bg-elevated: #e2e8f0;
+    --bg-subtle: rgba(15, 23, 42, 0.045);
+    --border-color: rgba(15, 23, 42, 0.12);
+    --border-strong: rgba(15, 23, 42, 0.25);
+    --text-primary: #0f172a;
+    --text-secondary: #475569;
+    --text-muted: #64748b;
+    --accent-cyan: #0284c7;
+    --accent-cyan-bg: rgba(2, 132, 199, 0.12);
+    --accent-purple: #7e22ce;
+    --accent-amber: #d97706;
+    --accent-emerald: #059669;
+    --accent-rose: #e11d48;
+    --status-green: #15803d;
+    --status-yellow: #d97706;
+    --status-red: #b91c1c;
+    --card-face: #ffffff;
+    --card-text: #0f172a;
+    --card-red: #dc2626;
+    --shadow-sm: 0 2px 6px rgba(15, 23, 42, 0.08);
+    --shadow-md: 0 10px 25px rgba(15, 23, 42, 0.12);
+    --modal-backdrop: rgba(15, 23, 42, 0.58);
+  }
 
-new_mm_css_block = """  #panel-gmm { justify-content: space-between; }
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    -webkit-tap-highlight-color: transparent;
+    user-select: none;
+  }
+
+  html {
+    background-color: var(--bg-main);
+  }
+
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "PingFang HK", "Helvetica Neue", Arial, sans-serif;
+    background-color: var(--bg-main);
+    color: var(--text-primary);
+    min-height: 100dvh;
+    display: flex;
+    flex-direction: column;
+    overflow-x: hidden;
+    transition: background-color 0.22s ease, color 0.22s ease;
+    padding-top: calc(env(safe-area-inset-top) + 10px);
+    padding-bottom: max(20px, env(safe-area-inset-bottom));
+  }
+
+  /* Solid opaque safe-area top shield to eliminate iOS Safari/PWA translucent top haze */
+  body::before {
+    content: "";
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: env(safe-area-inset-top);
+    background-color: var(--bg-main);
+    z-index: 9999;
+    pointer-events: none;
+    transition: background-color 0.22s ease;
+  }
+
+  .app-container {
+    width: 100%;
+    max-width: 480px;
+    margin: 0 auto;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    padding: 8px 16px 24px;
+  }
+
+  /* Header */
+  .top-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+    margin-top: 4px;
+    margin-bottom: 14px;
+    min-height: 40px;
+  }
+
+  .brand-title {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    min-width: 0;
+  }
+
+  .app-logo-mini {
+    width: 32px;
+    height: 32px;
+    border-radius: 8px;
+    flex-shrink: 0;
+    box-shadow: var(--shadow-sm);
+  }
+
+  .brand-title h1 {
+    font-size: 17px;
+    font-weight: 800;
+    letter-spacing: -0.3px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .icon-btn {
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    color: var(--text-primary);
+    height: 34px;
+    padding: 0 9px;
+    border-radius: 9px;
+    font-size: 13px;
+    font-weight: 700;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    cursor: pointer;
+    box-shadow: var(--shadow-sm);
+    transition: transform 0.1s ease;
+    flex-shrink: 0;
+  }
+
+  .icon-btn:active { transform: scale(0.94); }
+
+  .top-actions {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    flex-shrink: 0;
+  }
+
+  /* Hub View (Uniform 2x5 Grid + Category Filter) */
+  #hubView {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+  }
+
+  .filter-tabs {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 6px;
+    background: var(--bg-card);
+    padding: 4px;
+    border-radius: 12px;
+    border: 1px solid var(--border-color);
+    margin-bottom: 12px;
+  }
+
+  .filter-tab {
+    border: none;
+    background: transparent;
+    color: var(--text-secondary);
+    font-size: 12.5px;
+    font-weight: 700;
+    padding: 7px 6px;
+    border-radius: 9px;
+    cursor: pointer;
+    transition: all 0.15s ease;
+  }
+
+  .filter-tab.active {
+    background: var(--accent-cyan);
+    color: #ffffff;
+    box-shadow: 0 2px 8px rgba(56, 189, 248, 0.3);
+  }
+
+  .hub-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+    align-content: start;
+  }
+
+  .hub-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: 16px;
+    padding: 13px 12px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    min-height: 104px;
+    cursor: pointer;
+    box-shadow: var(--shadow-sm);
+    transition: transform 0.12s ease, border-color 0.2s;
+  }
+
+  .hub-card:active { transform: scale(0.96); }
+  .hub-card.hidden { display: none; }
+
+  .hub-card-head {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 8px;
+  }
+
+  .hub-icon {
+    width: 38px;
+    height: 38px;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 18px;
+    font-weight: 900;
+    flex-shrink: 0;
+  }
+
+  .hub-card h2 {
+    font-size: 15px;
+    font-weight: 800;
+    line-height: 1.2;
+  }
+
+  .hub-card p {
+    font-size: 11.5px;
+    color: var(--text-secondary);
+    line-height: 1.36;
+  }
+
+  /* ==================== STATS & ACHIEVEMENTS VIEW ==================== */
+  #statsView {
+    display: none;
+    flex-direction: column;
+    flex: 1;
+    gap: 12px;
+  }
+
+  .stats-summary-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 9px;
+  }
+
+  .sum-box {
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: 14px;
+    padding: 12px;
+    box-shadow: var(--shadow-sm);
+  }
+
+  .sum-val {
+    font-size: 22px;
+    font-weight: 900;
+    color: var(--accent-cyan);
+    line-height: 1.15;
+  }
+
+  .sum-lbl {
+    font-size: 11.5px;
+    color: var(--text-secondary);
+    font-weight: 600;
+    margin-top: 3px;
+  }
+
+  .sec-heading {
+    font-size: 13px;
+    font-weight: 800;
+    color: var(--text-primary);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 2px;
+  }
+
+  .ach-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 8px;
+  }
+
+  .ach-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: 13px;
+    padding: 10px;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    opacity: 0.48;
+    transition: all 0.2s;
+  }
+
+  .ach-card.unlocked {
+    opacity: 1;
+    border-color: var(--accent-amber);
+    box-shadow: 0 0 12px rgba(245, 158, 11, 0.16);
+  }
+
+  .ach-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .ach-icon { font-size: 20px; }
+  .ach-status {
+    font-size: 10px;
+    font-weight: 800;
+    padding: 2px 6px;
+    border-radius: 99px;
+    background: var(--bg-subtle);
+    color: var(--text-muted);
+  }
+  .ach-card.unlocked .ach-status {
+    background: rgba(245, 158, 11, 0.18);
+    color: var(--accent-amber);
+  }
+
+  .ach-title { font-size: 13px; font-weight: 800; }
+  .ach-desc { font-size: 11px; color: var(--text-secondary); line-height: 1.3; }
+
+  .game-stat-list {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .gs-row-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: 14px;
+    padding: 11px 13px;
+  }
+
+  .gs-row-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 8px;
+    font-size: 14px;
+    font-weight: 800;
+  }
+
+  .gs-metrics {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 6px;
+    text-align: center;
+  }
+
+  .gs-m-item {
+    background: var(--bg-subtle);
+    border-radius: 8px;
+    padding: 6px 4px;
+  }
+
+  .gs-m-val { font-size: 13.5px; font-weight: 900; color: var(--text-primary); }
+  .gs-m-lbl { font-size: 10px; color: var(--text-secondary); margin-top: 1px; }
+
+  /* Game View & Quick Switcher */
+  #gameView {
+    display: none;
+    flex-direction: column;
+    flex: 1;
+  }
+
+  .quick-switcher {
+    display: flex;
+    gap: 6px;
+    overflow-x: auto;
+    scrollbar-width: none;
+    padding-bottom: 4px;
+    margin-bottom: 10px;
+  }
+
+  .quick-switcher::-webkit-scrollbar { display: none; }
+
+  .qs-pill {
+    flex-shrink: 0;
+    padding: 5px 11px;
+    border-radius: 18px;
+    font-size: 12px;
+    font-weight: 700;
+    background: var(--bg-card);
+    color: var(--text-secondary);
+    border: 1px solid var(--border-color);
+    cursor: pointer;
+  }
+
+  .qs-pill.active {
+    background: var(--accent-cyan);
+    color: #ffffff;
+    border-color: var(--accent-cyan);
+  }
+
+  .game-panel {
+    display: none;
+    flex-direction: column;
+    flex: 1;
+  }
+
+  .game-panel.active { display: flex; }
+
+  .status-strip {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: 11px;
+    padding: 7px 11px;
+    margin-bottom: 10px;
+    font-size: 12.5px;
+    font-weight: 700;
+    gap: 6px;
+  }
+
+  .btn {
+    border: none;
+    border-radius: 11px;
+    font-size: 13.5px;
+    font-weight: 700;
+    padding: 10px 14px;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    transition: transform 0.1s ease, opacity 0.15s;
+  }
+
+  .btn:active { transform: scale(0.95); }
+  .btn:disabled { opacity: 0.4; pointer-events: none; }
+
+  .btn-primary { background: var(--accent-cyan); color: #ffffff; }
+  .btn-secondary { background: var(--bg-elevated); color: var(--text-primary); border: 1px solid var(--border-color); }
+  .btn-amber { background: var(--accent-amber); color: #ffffff; }
+  .btn-danger { background: rgba(244, 63, 94, 0.15); color: var(--accent-rose); border: 1px solid rgba(244, 63, 94, 0.35); }
+  .btn-sm { padding: 5px 9px; font-size: 11.5px; border-radius: 8px; }
+
+  /* ==================== SHARED CARD TABLE UI (BIG 2 & HEARTS) ==================== */
+  .table-opponents {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 6px;
+    margin-bottom: 8px;
+  }
+
+  .opp-box {
+    background: var(--bg-card);
+    border: 1.5px solid var(--border-color);
+    border-radius: 11px;
+    padding: 6px 8px;
+    text-align: center;
+    font-size: 11px;
+    transition: border-color 0.2s, box-shadow 0.2s;
+  }
+
+  .opp-box.active-turn {
+    border-color: var(--accent-cyan);
+    box-shadow: 0 0 0 2px var(--accent-cyan-bg);
+  }
+
+  .opp-name { font-weight: 800; color: var(--text-primary); margin-bottom: 2px; }
+  .opp-info { color: var(--text-secondary); font-weight: 600; }
+
+  .table-center {
+    background: var(--bg-card);
+    border: 1px dashed var(--border-strong);
+    border-radius: 14px;
+    min-height: 110px;
+    padding: 10px;
+    margin-bottom: 10px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+  }
+
+  .table-label {
+    font-size: 11.5px;
+    color: var(--text-secondary);
+    font-weight: 700;
+    margin-bottom: 6px;
+  }
+
+  .played-cards-row {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 6px;
+    flex-wrap: wrap;
+  }
+
+  .mini-poker {
+    width: 46px;
+    height: 64px;
+    background: var(--card-face);
+    color: var(--card-text);
+    border-radius: 8px;
+    border: 1.5px solid rgba(0,0,0,0.18);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    font-weight: 900;
+    box-shadow: var(--shadow-sm);
+    position: relative;
+  }
+
+  .mini-poker.red { color: var(--card-red); }
+  .mini-poker .rk { font-size: 16px; line-height: 1; }
+  .mini-poker .st { font-size: 14px; line-height: 1.1; }
+  .mini-poker .seat-tag {
+    position: absolute;
+    bottom: -15px;
+    font-size: 9.5px;
+    color: var(--text-secondary);
+    white-space: nowrap;
+  }
+
+  .hand-rows {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    margin-bottom: 10px;
+    touch-action: pan-y;
+  }
+
+  .hand-row {
+    display: flex;
+    justify-content: center;
+    gap: 4px;
+  }
+
+  .hand-card {
+    flex: 1;
+    max-width: 56px;
+    height: 70px;
+    background: var(--card-face);
+    color: var(--card-text);
+    border-radius: 9px;
+    border: 2px solid rgba(15, 23, 42, 0.18);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    box-shadow: var(--shadow-sm);
+    transition: transform 0.12s ease, border-color 0.12s ease;
+  }
+
+  .hand-card.red { color: var(--card-red); }
+  .hand-card.selected {
+    transform: translateY(-9px);
+    border-color: var(--accent-cyan);
+    box-shadow: 0 4px 12px rgba(56, 189, 248, 0.45);
+  }
+  .hand-card.disabled {
+    opacity: 0.42;
+    cursor: not-allowed;
+  }
+  .hand-card .rk { font-size: 17px; font-weight: 900; line-height: 1; }
+  .hand-card .st { font-size: 16px; line-height: 1.15; }
+
+  /* ==================== GAME: KLONDIKE SOLITAIRE ==================== */
+  .sol-top {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 5px;
+    margin-bottom: 10px;
+  }
+
+  .sol-slot {
+    aspect-ratio: 3 / 4.2;
+    border-radius: 8px;
+    border: 1.5px dashed var(--border-strong);
+    background: var(--bg-subtle);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 15px;
+    font-weight: 800;
+    color: var(--text-muted);
+    position: relative;
+    cursor: pointer;
+  }
+
+  .sol-card {
+    width: 100%;
+    height: 100%;
+    border-radius: 7px;
+    background: var(--card-face);
+    color: var(--card-text);
+    border: 1.5px solid rgba(0,0,0,0.2);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    font-weight: 900;
+    box-shadow: var(--shadow-sm);
+  }
+
+  .sol-card.red { color: var(--card-red); }
+  .sol-card.back {
+    background: repeating-linear-gradient(45deg, #1e293b, #1e293b 5px, #334155 5px, #334155 10px);
+    border-color: var(--accent-cyan);
+  }
+  .sol-card.selected {
+    outline: 2.5px solid var(--accent-cyan);
+    box-shadow: 0 0 12px rgba(56, 189, 248, 0.6);
+  }
+
+  .sol-tableau {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 5px;
+    flex: 1;
+    min-height: 310px;
+    align-items: start;
+  }
+
+  .sol-col {
+    position: relative;
+    min-height: 290px;
+  }
+
+  .sol-tab-card {
+    position: absolute;
+    left: 0;
+    right: 0;
+    height: 60px;
+    border-radius: 7px;
+    background: var(--card-face);
+    color: var(--card-text);
+    border: 1.5px solid rgba(0,0,0,0.22);
+    padding: 3px 4px;
+    font-size: 13.5px;
+    font-weight: 900;
+    box-shadow: 0 -1px 4px rgba(0,0,0,0.18);
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+
+  .sol-tab-card.red { color: var(--card-red); }
+  .sol-tab-card.back {
+    background: repeating-linear-gradient(45deg, #1e293b, #1e293b 4px, #334155 4px, #334155 8px);
+    border-color: rgba(148,163,184,0.3);
+  }
+  .sol-tab-card.selected {
+    outline: 2.5px solid var(--accent-cyan);
+    z-index: 30 !important;
+  }
+
+  /* ==================== GAME: FISHING (MEMORY MATCH) ==================== */
+  .fish-grid {
+    display: grid;
+    gap: 6px;
+    margin-bottom: 12px;
+    flex: 1;
+    align-content: center;
+  }
+  .fish-grid.g16 { grid-template-columns: repeat(4, 1fr); }
+  .fish-grid.g24 { grid-template-columns: repeat(4, 1fr); }
+  .fish-grid.g52 { grid-template-columns: repeat(7, 1fr); gap: 4px; }
+
+  .fish-card {
+    aspect-ratio: 3 / 3.8;
+    border-radius: 9px;
+    background: var(--bg-elevated);
+    border: 1.5px solid var(--border-strong);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    font-weight: 900;
+    transition: transform 0.14s ease, background-color 0.15s;
+  }
+
+  .fish-card.flipped {
+    background: var(--card-face);
+    color: var(--card-text);
+    border-color: var(--accent-cyan);
+  }
+  .fish-card.flipped.red { color: var(--card-red); }
+  .fish-card.matched {
+    background: var(--accent-cyan-bg);
+    color: var(--accent-cyan);
+    border-color: var(--accent-cyan);
+    opacity: 0.65;
+    cursor: default;
+  }
+  .fish-card .rk { font-size: 16px; line-height: 1; }
+  .fish-card .st { font-size: 14px; line-height: 1.1; }
+  .fish-grid.g52 .fish-card .rk { font-size: 12px; }
+  .fish-grid.g52 .fish-card .st { font-size: 11px; }
+
+  /* ==================== GAME: MINESWEEPER ==================== */
+  .mine-grid {
+    display: grid;
+    gap: 3px;
+    background: var(--bg-card);
+    padding: 8px;
+    border-radius: 14px;
+    border: 1px solid var(--border-color);
+    aspect-ratio: 1 / 1;
+    margin-bottom: 12px;
+  }
+
+  .mine-cell {
+    background: var(--bg-elevated);
+    border: 1px solid var(--border-strong);
+    border-radius: 6px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 900;
+    font-size: 15px;
+    cursor: pointer;
+  }
+
+  .mine-cell.open {
+    background: var(--bg-subtle);
+    border-color: var(--border-color);
+  }
+  .mine-cell.boom {
+    background: var(--status-red);
+    color: #fff;
+  }
+  .m-c1 { color: #38bdf8; }
+  .m-c2 { color: #22c55e; }
+  .m-c3 { color: #f43f5e; }
+  .m-c4 { color: #a855f7; }
+  .m-c5 { color: #f59e0b; }
+
+  /* ==================== EXISTING 5 GAMES STYLES ==================== */
+  .expr-preview {
+    background: var(--bg-card);
+    border: 1px dashed var(--border-strong);
+    border-radius: 12px;
+    padding: 9px 12px;
+    text-align: center;
+    font-size: 14.5px;
+    font-weight: 700;
+    color: var(--accent-cyan);
+    margin-bottom: 10px;
+    min-height: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .cards-grid-24 {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+    margin-bottom: 12px;
+  }
+
+  .poker-card {
+    background: var(--card-face);
+    color: var(--card-text);
+    border-radius: 15px;
+    height: 104px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    box-shadow: var(--shadow-md);
+    border: 3px solid transparent;
+    cursor: pointer;
+    transition: transform 0.14s ease, border-color 0.14s ease;
+  }
+  .poker-card.red { color: var(--card-red); }
+  .poker-card.selected { border-color: var(--accent-cyan); transform: translateY(-3px); box-shadow: 0 0 0 3px var(--accent-cyan-bg), var(--shadow-md); }
+  .poker-card.merged { background: linear-gradient(135deg, var(--bg-card), var(--bg-elevated)); color: var(--text-primary); border: 2px solid var(--accent-purple); }
+  .poker-card.merged.selected { border-color: var(--accent-cyan); }
+  .card-corner { position: absolute; top: 7px; left: 10px; font-size: 13px; font-weight: 800; line-height: 1.1; }
+  .card-main-val { font-size: 32px; font-weight: 900; }
+  .card-sub-val { font-size: 11px; color: var(--text-secondary); margin-top: 2px; font-weight: 600; }
+
+  .ops-row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-bottom: 10px; }
+  .op-btn { height: 48px; border-radius: 12px; background: var(--bg-card); border: 2px solid var(--border-color); color: var(--text-primary); font-size: 22px; font-weight: 800; cursor: pointer; }
+  .op-btn.active { background: var(--accent-cyan); color: #fff; border-color: var(--accent-cyan); }
+  .actions-row-24 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 8px; }
+  .hint-box { background: var(--bg-subtle); border: 1px solid var(--border-color); border-radius: 10px; padding: 8px 10px; font-size: 12.5px; color: var(--accent-amber); text-align: center; font-weight: 600; display: none; }
+
+  #panel-gmm { justify-content: space-between; }
   .mm-meta-bar { display: flex; justify-content: space-between; align-items: center; background: var(--bg-subtle); border: 1px solid var(--border-color); border-radius: 10px; padding: 6px 10px; margin-bottom: 8px; font-size: 12px; font-weight: 700; color: var(--text-secondary); }
   .mm-meta-bar strong { color: var(--accent-cyan); }
   .mm-board { flex: 1; overflow-y: auto; display: flex; flex-direction: column; justify-content: flex-start; gap: 5px; margin-bottom: 8px; }
@@ -48,35 +856,408 @@ new_mm_css_block = """  #panel-gmm { justify-content: space-between; }
   .mm-key.note-maybe { background: #eab308 !important; border-color: #854d0e !important; color: #0f172a !important; }
   .mm-key.note-maybe::after { content: "?"; position: absolute; top: 2px; right: 4px; font-size: 9px; color: #0f172a; }
   .mm-key.note-lock { background: #16a34a !important; border-color: #065f46 !important; color: #ffffff !important; }
-  .mm-key.note-lock::after { content: "✓"; position: absolute; top: 2px; right: 4px; font-size: 9px; color: #ffffff; }"""
+  .mm-key.note-lock::after { content: "✓"; position: absolute; top: 2px; right: 4px; font-size: 9px; color: #ffffff; }
 
-assert old_mm_css_block in code, "old_mm_css_block not found"
-code = code.replace(old_mm_css_block, new_mm_css_block)
+  .sudoku-grid { display: grid; grid-template-columns: repeat(6, 1fr); background: var(--border-strong); border: 2.5px solid var(--text-primary); border-radius: 12px; overflow: hidden; aspect-ratio: 1 / 1; margin-bottom: 10px; }
+  .sdk-cell { background: var(--bg-card); border-right: 1px solid var(--border-color); border-bottom: 1px solid var(--border-color); display: flex; align-items: center; justify-content: center; font-size: 21px; font-weight: 800; cursor: pointer; color: var(--accent-cyan); }
+  .sdk-cell:nth-child(3n) { border-right: 2px solid var(--text-primary); }
+  .sdk-cell:nth-child(6n) { border-right: none; }
+  .sdk-cell:nth-child(n+7):nth-child(-n+12), .sdk-cell:nth-child(n+19):nth-child(-n+24) { border-bottom: 2px solid var(--text-primary); }
+  .sdk-cell.given { color: var(--text-primary); background: var(--bg-subtle); }
+  .sdk-cell.peer { background: var(--accent-cyan-bg); }
+  .sdk-cell.same-num { background: rgba(168, 85, 247, 0.25); }
+  .sdk-cell.selected { background: var(--accent-cyan) !important; color: #fff !important; }
+  .sdk-cell.conflict { color: var(--accent-rose) !important; background: rgba(244, 63, 94, 0.18); }
+  .sdk-notes { display: grid; grid-template-columns: repeat(3, 1fr); width: 100%; height: 100%; padding: 2px; font-size: 9px; font-weight: 700; color: var(--text-secondary); align-items: center; justify-items: center; }
+  .sdk-pad { display: grid; grid-template-columns: repeat(6, 1fr); gap: 7px; margin-bottom: 10px; }
+  .sdk-num-btn { height: 46px; border-radius: 11px; background: var(--bg-card); border: 1px solid var(--border-color); color: var(--text-primary); font-size: 19px; font-weight: 800; cursor: pointer; display: flex; flex-direction: column; align-items: center; justify-content: center; }
+  .sdk-num-btn span { font-size: 9px; color: var(--text-muted); }
 
-# 2. Update Mastermind HTML panel with difficulty selector (12 / 9 / 6, default 12), candidate counter, logic hint & +3 turns button
-old_mm_panel = """    <!-- 7. MASTERMIND -->
-    <div class="game-panel" id="panel-gmm">
+  .puzzle-board { display: grid; grid-template-columns: repeat(4, 1fr); gap: 7px; background: var(--bg-card); padding: 10px; border-radius: 16px; border: 1px solid var(--border-color); aspect-ratio: 1 / 1; margin-bottom: 12px; touch-action: none; }
+  .pz-tile { border-radius: 11px; background: var(--bg-elevated); border: 1px solid var(--border-strong); display: flex; align-items: center; justify-content: center; font-size: 25px; font-weight: 900; cursor: pointer; }
+  .pz-tile.correct { background: var(--accent-cyan-bg); border-color: var(--accent-cyan); color: var(--accent-cyan); }
+  .pz-tile.empty { background: transparent; border: 1px dashed var(--border-color); cursor: default; }
+
+  .gobblet-board { display: grid; grid-template-columns: repeat(3, 1fr); gap: 9px; background: var(--bg-card); padding: 11px; border-radius: 16px; border: 1px solid var(--border-color); aspect-ratio: 1 / 1; margin-bottom: 10px; }
+  .gb-cell { background: var(--bg-subtle); border: 1.5px solid var(--border-color); border-radius: 13px; display: flex; align-items: center; justify-content: center; cursor: pointer; }
+  .gb-piece { border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: 900; color: #fff; box-shadow: var(--shadow-sm); }
+  .gb-piece.p1 { background: var(--accent-cyan); }
+  .gb-piece.p2 { background: var(--accent-rose); }
+  .gb-size-1 { width: 34px; height: 34px; font-size: 12px; }
+  .gb-size-2 { width: 54px; height: 54px; font-size: 14px; }
+  .gb-size-3 { width: 74px; height: 74px; font-size: 16px; }
+  .gb-dock { display: flex; justify-content: space-around; align-items: center; background: var(--bg-card); border: 1px solid var(--border-color); border-radius: 13px; padding: 8px; margin-bottom: 8px; }
+  .gb-dock-item { display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 5px 10px; border-radius: 10px; border: 2px solid transparent; cursor: pointer; }
+  .gb-dock-item.selected { border-color: var(--accent-cyan); background: var(--accent-cyan-bg); }
+  .gb-dock-item.disabled { opacity: 0.25; pointer-events: none; }
+
+  /* ==================== MODALS & TOAST ==================== */
+  .modal-overlay {
+    position: fixed;
+    inset: 0;
+    background: var(--modal-backdrop);
+    backdrop-filter: blur(6px);
+    -webkit-backdrop-filter: blur(6px);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 18px;
+    z-index: 100;
+  }
+  .modal-overlay.show { display: flex; }
+
+  .modal-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border-strong);
+    border-radius: 20px;
+    width: 100%;
+    max-width: 400px;
+    padding: 20px 18px;
+    box-shadow: var(--shadow-md);
+    max-height: 85dvh;
+    overflow-y: auto;
+  }
+
+  .modal-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 12px;
+  }
+  .modal-header h3 { font-size: 17px; font-weight: 800; }
+
+  .rule-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+    font-size: 13.5px;
+    line-height: 1.48;
+    color: var(--text-secondary);
+    margin-bottom: 14px;
+  }
+  .rule-list li strong { color: var(--text-primary); }
+
+  .victory-stats {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 9px;
+    margin: 12px 0 16px;
+  }
+  .v-stat-box { background: var(--bg-subtle); border: 1px solid var(--border-color); border-radius: 11px; padding: 9px; text-align: center; }
+  .v-stat-val { font-size: 19px; font-weight: 900; color: var(--accent-cyan); }
+  .v-stat-lbl { font-size: 11px; color: var(--text-secondary); margin-top: 2px; }
+
+  .toast {
+    position: fixed;
+    bottom: 24px;
+    left: 50%;
+    transform: translateX(-50%) translateY(20px);
+    background: var(--text-primary);
+    color: var(--bg-main);
+    padding: 9px 16px;
+    border-radius: 99px;
+    font-size: 12.5px;
+    font-weight: 700;
+    opacity: 0;
+    pointer-events: none;
+    transition: all 0.2s ease;
+    z-index: 200;
+    box-shadow: var(--shadow-md);
+    white-space: nowrap;
+  }
+  .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+</style>
+</head>
+<body>
+<div class="app-container">
+  <!-- TOP BAR -->
+  <header class="top-bar">
+    <div class="brand-title" id="hubHeaderLeft">
+      <svg class="app-logo-mini" viewBox="0 0 64 64">
+        <defs>
+          <linearGradient id="miniBg" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#090d16"/>
+            <stop offset="100%" stop-color="#2e1065"/>
+          </linearGradient>
+        </defs>
+        <rect width="64" height="64" rx="16" fill="url(#miniBg)"/>
+        <rect x="3" y="3" width="58" height="58" rx="13" fill="none" stroke="#38bdf8" stroke-width="2"/>
+        <text x="20" y="26" font-family="sans-serif" font-weight="900" font-size="14" fill="#38bdf8" text-anchor="middle">24</text>
+        <text x="44" y="26" font-family="sans-serif" font-weight="900" font-size="14" fill="#f43f5e" text-anchor="middle">♦2</text>
+        <text x="20" y="49" font-family="sans-serif" font-weight="900" font-size="13" fill="#fbbf24" text-anchor="middle">6×6</text>
+        <text x="44" y="49" font-family="sans-serif" font-weight="900" font-size="14" fill="#34d399" text-anchor="middle">♠A</text>
+      </svg>
+      <h1>腦力霓虹館</h1>
+    </div>
+
+    <div class="brand-title" id="subHeaderLeft" style="display:none;">
+      <button class="icon-btn" onclick="goHome()">← 大廳</button>
+      <h1 id="currentSubTitle">鋤大D</h1>
+    </div>
+
+    <div class="top-actions">
+      <button class="icon-btn" id="helpBtn" style="display:none;" onclick="openRules()">❓ 玩法</button>
+      <button class="icon-btn" id="statsBtn" onclick="openStatsView()">🏆 戰績</button>
+      <button class="icon-btn" id="updateBtn" onclick="forceUpdateApp()" title="檢查並更新版本">🔄</button>
+      <button class="icon-btn" id="soundBtn" onclick="toggleSound()" aria-label="音效開關">🔊</button>
+      <button class="icon-btn" id="themeBtn" onclick="toggleTheme()" aria-label="切換深淺主題">🌙</button>
+    </div>
+  </header>
+
+  <!-- ==================== HUB VIEW (UNIFORM 2x5 GRID) ==================== -->
+  <main id="hubView">
+    <div class="filter-tabs">
+      <button class="filter-tab active" data-cat="all" onclick="filterHub('all')">全部 (10)</button>
+      <button class="filter-tab" data-cat="poker" onclick="filterHub('poker')">🃏 撲克牌桌 (5)</button>
+      <button class="filter-tab" data-cat="logic" onclick="filterHub('logic')">🧠 邏輯益智 (5)</button>
+    </div>
+
+    <div class="hub-grid" id="hubGrid">
+      <div class="hub-card" data-cat="poker" onclick="launchGame('gbig2')">
+        <div class="hub-card-head">
+          <div class="hub-icon" style="background:rgba(244,63,94,0.16); color:var(--accent-rose);">♦2</div>
+          <h2>鋤大D</h2>
+        </div>
+        <p>經典四人攀爬類撲克，壓制對手搶先出清手牌</p>
+      </div>
+
+      <div class="hub-card" data-cat="poker" onclick="launchGame('ghearts')">
+        <div class="hub-card-head">
+          <div class="hub-icon" style="background:rgba(236,72,153,0.16); color:#ec4899;">♥Q</div>
+          <h2>傷心小棧</h2>
+        </div>
+        <p>經典吃墩避分撲克，閃避紅心與黑桃皇后</p>
+      </div>
+
+      <div class="hub-card" data-cat="poker" onclick="launchGame('gsol')">
+        <div class="hub-card-head">
+          <div class="hub-icon" style="background:rgba(16,185,129,0.16); color:var(--accent-emerald);">♠K</div>
+          <h2>紙牌接龍</h2>
+        </div>
+        <p>傳統單人 Klondike 接龍，依序歸位四花色</p>
+      </div>
+
+      <div class="hub-card" data-cat="poker" onclick="launchGame('gfish')">
+        <div class="hub-card-head">
+          <div class="hub-icon" style="background:rgba(168,85,247,0.16); color:var(--accent-purple);">🎣</div>
+          <h2>撲克釣魚</h2>
+        </div>
+        <p>考驗瞬間記憶力，翻開並配對成雙撲克牌</p>
+      </div>
+
+      <div class="hub-card" data-cat="poker" onclick="launchGame('g24')">
+        <div class="hub-card-head">
+          <div class="hub-icon" style="background:rgba(56,189,248,0.16); color:var(--accent-cyan);">24</div>
+          <h2>撲克 24 點</h2>
+        </div>
+        <p>經典數學益智牌戲，運用四則運算湊出 24</p>
+      </div>
+
+      <div class="hub-card" data-cat="logic" onclick="launchGame('gmine')">
+        <div class="hub-card-head">
+          <div class="hub-icon" style="background:rgba(239,68,68,0.16); color:#ef4444;">💣</div>
+          <h2>經典踩地雷</h2>
+        </div>
+        <p>依周圍數字線索推理，標記並避開所有地雷</p>
+      </div>
+
+      <div class="hub-card" data-cat="logic" onclick="launchGame('gmm')">
+        <div class="hub-card-head">
+          <div class="hub-icon" style="background:rgba(139,92,246,0.16); color:#8b5cf6;">🔐</div>
+          <h2>四位密碼破譯</h2>
+        </div>
+        <p>經典 Mastermind 珠璣妙算，邏輯推演密碼</p>
+      </div>
+
+      <div class="hub-card" data-cat="logic" onclick="launchGame('gsdk')">
+        <div class="hub-card-head">
+          <div class="hub-icon" style="background:rgba(245,158,11,0.16); color:var(--accent-amber);">6×6</div>
+          <h2>迷你 6×6 數獨</h2>
+        </div>
+        <p>精簡六宮格邏輯填數，每行每列每區不重複</p>
+      </div>
+
+      <div class="hub-card" data-cat="logic" onclick="launchGame('gpz')">
+        <div class="hub-card-head">
+          <div class="hub-icon" style="background:rgba(20,184,166,0.16); color:#14b8a6;">15</div>
+          <h2>數字華容道</h2>
+        </div>
+        <p>經典 15-Puzzle 滑動拼圖，還原 1 至 15 順序</p>
+      </div>
+
+      <div class="hub-card" data-cat="logic" onclick="launchGame('ggb')">
+        <div class="hub-card-head">
+          <div class="hub-icon" style="background:rgba(249,115,22,0.16); color:#f97316;">⭕</div>
+          <h2>吞噬井字棋</h2>
+        </div>
+        <p>Gobblet 進階策略棋，大棋覆蓋小棋連成三線</p>
+      </div>
+    </div>
+  </main>
+
+  <!-- ==================== STATS & ACHIEVEMENTS VIEW (2 SUB-PAGES) ==================== -->
+  <section id="statsView">
+    <div class="filter-tabs" style="grid-template-columns: repeat(2, 1fr); margin-bottom: 4px;">
+      <button class="filter-tab active" id="subtab-ach-btn" onclick="switchStatsSubTab('ach')">🎖️ 成就徽章 (<span id="achTabCount">0/40</span>)</button>
+      <button class="filter-tab" id="subtab-data-btn" onclick="switchStatsSubTab('data')">📊 數據統計</button>
+    </div>
+
+    <div id="statsSubAch" style="display:flex; flex-direction:column; gap:10px;">
+      <div class="ach-grid" id="achGrid"></div>
+    </div>
+
+    <div id="statsSubData" style="display:none; flex-direction:column; gap:12px;">
+      <div class="stats-summary-grid" id="statsOverallGrid"></div>
+      <div class="sec-heading">
+        <span>各遊戲詳細數據</span>
+        <button class="btn btn-danger btn-sm" onclick="confirmResetStats()">清零所有紀錄</button>
+      </div>
+      <div class="game-stat-list" id="gameStatList"></div>
+    </div>
+  </section>
+
+  <!-- ==================== GAME VIEW ==================== -->
+  <section id="gameView">
+    <div class="quick-switcher" id="quickSwitcher">
+      <button class="qs-pill" data-game="gbig2" onclick="launchGame('gbig2')">♦️ 鋤大D</button>
+      <button class="qs-pill" data-game="ghearts" onclick="launchGame('ghearts')">♥️ 傷心小棧</button>
+      <button class="qs-pill" data-game="gsol" onclick="launchGame('gsol')">♠️ 接龍</button>
+      <button class="qs-pill" data-game="gfish" onclick="launchGame('gfish')">🎣 釣魚</button>
+      <button class="qs-pill" data-game="g24" onclick="launchGame('g24')">🃏 24點</button>
+      <button class="qs-pill" data-game="gmine" onclick="launchGame('gmine')">💣 踩地雷</button>
+      <button class="qs-pill" data-game="gmm" onclick="launchGame('gmm')">🔐 密碼破譯</button>
+      <button class="qs-pill" data-game="gsdk" onclick="launchGame('gsdk')">🔢 6×6數獨</button>
+      <button class="qs-pill" data-game="gpz" onclick="launchGame('gpz')">🧩 華容道</button>
+      <button class="qs-pill" data-game="ggb" onclick="launchGame('ggb')">⭕ 吞噬棋</button>
+    </div>
+
+    <!-- 1. BIG TWO (鋤大D) -->
+    <div class="game-panel" id="panel-gbig2">
       <div class="status-strip">
-        <span>仲有：<strong id="gmm-left" style="color:var(--accent-purple);">8</strong> 次機會</span>
-        <span>
-          <select id="gmm-mode" onchange="gmmNew()" style="background:transparent;color:var(--text-primary);border:none;font-weight:700;">
-            <option value="pure" selected>純推理（唔標位置）</option>
-            <option value="pos">顯示位置（入門版）</option>
+        <span id="big2-status" style="color:var(--accent-cyan);">準備開局</span>
+        <div style="display:flex; gap:5px;">
+          <button class="btn btn-amber btn-sm" id="big2-reshuffle-btn" style="display:none;" onclick="big2New()">🔄 雙公無A2·重洗</button>
+          <button class="btn btn-secondary btn-sm" onclick="big2SortToggle()">理牌</button>
+          <button class="btn btn-secondary btn-sm" onclick="big2New()">開新局</button>
+        </div>
+      </div>
+      <div class="table-opponents" id="big2-opps"></div>
+      <div class="table-center" onclick="if(b2Sel.size>0){b2Sel.clear();b2Render();}">
+        <div class="table-label" id="big2-last-label">桌面暫無出牌（首局必須包含 ♦3）</div>
+        <div class="played-cards-row" id="big2-table-cards"></div>
+      </div>
+      <div class="hand-rows" id="big2-hand"></div>
+      <div style="display:grid; grid-template-columns:1fr 1fr 1fr 1.3fr; gap:6px;">
+        <button class="btn btn-secondary" onclick="b2Sel.clear();b2Render();">✕ 重選</button>
+        <button class="btn btn-secondary" id="big2-pass-btn" onclick="big2Pass()">PASS</button>
+        <button class="btn btn-secondary" onclick="big2Hint()">💡 提示</button>
+        <button class="btn btn-primary" onclick="big2PlaySelected()">出牌</button>
+      </div>
+    </div>
+
+    <!-- 2. HEARTS (傷心小棧) -->
+    <div class="game-panel" id="panel-ghearts">
+      <div class="status-strip">
+        <span id="ht-status" style="color:var(--accent-cyan);">第 1 局</span>
+        <span id="ht-broken" style="font-size:11.5px; color:var(--text-secondary);">紅心未破冰</span>
+        <button class="btn btn-secondary btn-sm" onclick="htNewMatch()">重置總分</button>
+      </div>
+      <div class="table-opponents" id="ht-opps"></div>
+      <div class="table-center">
+        <div class="table-label" id="ht-table-label">請出牌</div>
+        <div class="played-cards-row" id="ht-table-cards" style="padding-bottom:12px;"></div>
+      </div>
+      <div class="hand-rows" id="ht-hand"></div>
+      <div id="ht-pass-bar" style="display:none;">
+        <button class="btn btn-primary" style="width:100%;" id="ht-pass-btn" onclick="htConfirmPass()">揀 3 張牌傳畀對手（0/3）</button>
+      </div>
+    </div>
+
+    <!-- 3. KLONDIKE SOLITAIRE (接龍) -->
+    <div class="game-panel" id="panel-gsol">
+      <div class="status-strip">
+        <span>模式：
+          <select id="sol-draw-mode" onchange="solNew()" style="background:transparent;color:var(--text-primary);border:none;font-weight:700;">
+            <option value="1" selected>翻 1 張</option>
+            <option value="3">翻 3 張</option>
           </select>
         </span>
-        <button class="btn btn-secondary btn-sm" onclick="gmmNew()">換新密碼</button>
-      </div>
-      <div class="mm-board" id="gmm-board"></div>
-      <div class="mm-bottom-dock">
-        <div class="mm-tools">
-          <span id="gmm-note-label">撳數字輸入（右邊淨係話你知幾多粒綠/黃/紅）</span>
-          <button class="btn btn-secondary btn-sm" id="gmm-note-toggle" onclick="gmmToggleNoteMode()">✏️ 記號筆：關</button>
+        <span>步數：<strong id="sol-moves">0</strong></span>
+        <div style="display:flex; gap:5px;">
+          <button class="btn btn-secondary btn-sm" onclick="solAutoCollect()">⚡ 自動收牌</button>
+          <button class="btn btn-secondary btn-sm" onclick="solNew()">新局</button>
         </div>
-        <div class="mm-keypad" id="gmm-keypad"></div>
       </div>
-    </div>"""
+      <div class="sol-top" id="sol-top"></div>
+      <div class="sol-tableau" id="sol-tableau"></div>
+    </div>
 
-new_mm_panel = """    <!-- 7. MASTERMIND -->
+    <!-- 4. FISHING (撲克釣魚) -->
+    <div class="game-panel" id="panel-gfish">
+      <div class="status-strip">
+        <span>牌數：
+          <select id="fish-count" onchange="fishNew()" style="background:transparent;color:var(--text-primary);border:none;font-weight:700;">
+            <option value="16" selected>16 張（8對）</option>
+            <option value="24">24 張（12對）</option>
+            <option value="52">52 張（全副）</option>
+          </select>
+        </span>
+        <span>配對：<strong id="fish-pairs">0/8</strong> · <strong id="fish-moves">0</strong>步</span>
+        <div style="display:flex; gap:4px;">
+          <button class="btn btn-secondary btn-sm" id="fish-peek-btn" onclick="fishPeek()">👁️ 偷瞄</button>
+          <button class="btn btn-secondary btn-sm" onclick="fishNew()">重開</button>
+        </div>
+      </div>
+      <div class="fish-grid g16" id="fish-grid"></div>
+    </div>
+
+    <!-- 5. 24 POINT -->
+    <div class="game-panel" id="panel-g24">
+      <div class="status-strip">
+        <span>連贏：<strong id="g24-streak" style="color:var(--accent-cyan);">0</strong> 局</span>
+        <span>A=1 · JQK=10</span>
+        <button class="btn btn-secondary btn-sm" onclick="g24New()">換過副牌</button>
+      </div>
+      <div class="expr-preview" id="g24-preview">撳第一張牌開始計</div>
+      <div class="cards-grid-24" id="g24-cards"></div>
+      <div class="ops-row">
+        <button class="op-btn" data-op="+" onclick="g24SelectOp('+')">+</button>
+        <button class="op-btn" data-op="-" onclick="g24SelectOp('-')">−</button>
+        <button class="op-btn" data-op="*" onclick="g24SelectOp('*')">×</button>
+        <button class="op-btn" data-op="/" onclick="g24SelectOp('/')">÷</button>
+      </div>
+      <div class="actions-row-24">
+        <button class="btn btn-secondary" onclick="g24Undo()">↩ 返轉頭一步</button>
+        <button class="btn btn-secondary" onclick="g24Reset()">🔄 由頭計過</button>
+        <button class="btn btn-secondary" onclick="g24Hint()">💡 睇下點計</button>
+        <button class="btn btn-danger" onclick="g24DeclareNoSol()">🚫 呢鋪無解</button>
+      </div>
+      <div class="hint-box" id="g24-hint"></div>
+    </div>
+
+    <!-- 6. MINESWEEPER (踩地雷) -->
+    <div class="game-panel" id="panel-gmine">
+      <div class="status-strip">
+        <span>難度：
+          <select id="mine-diff" onchange="mineNew()" style="background:transparent;color:var(--text-primary);border:none;font-weight:700;">
+            <option value="8,10" selected>初級 8×8 (10雷)</option>
+            <option value="10,16">中級 10×10 (16雷)</option>
+          </select>
+        </span>
+        <span>剩餘雷：<strong id="mine-left" style="color:var(--accent-rose);">10</strong></span>
+        <button class="btn btn-secondary btn-sm" onclick="mineNew()">重開</button>
+      </div>
+      <div class="mine-grid" id="mine-grid"></div>
+      <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px;">
+        <button class="btn btn-primary" id="mine-mode-btn" onclick="mineToggleMode()">⛏️ 目前模式：掘地</button>
+        <div style="display:flex; align-items:center; justify-content:center; font-size:12px; color:var(--text-secondary); background:var(--bg-card); border-radius:11px; border:1px solid var(--border-color); padding:0 8px; text-align:center;">
+          亦支援長按格仔直接插旗
+        </div>
+      </div>
+    </div>
+
+    <!-- 7. MASTERMIND -->
     <div class="game-panel" id="panel-gmm">
       <div class="status-strip">
         <span>仲有：<strong id="gmm-left" style="color:var(--accent-purple);">12</strong> 次</span>
@@ -111,31 +1292,176 @@ new_mm_panel = """    <!-- 7. MASTERMIND -->
         </div>
         <div class="mm-keypad" id="gmm-keypad"></div>
       </div>
-    </div>"""
+    </div>
 
-assert old_mm_panel in code, "old_mm_panel not found"
-code = code.replace(old_mm_panel, new_mm_panel)
+    <!-- 8. 6x6 SUDOKU -->
+    <div class="game-panel" id="panel-gsdk">
+      <div class="status-strip">
+        <span>難度：
+          <select id="gsdk-diff" onchange="gsdkNew()" style="background:transparent;color:var(--text-primary);border:none;font-weight:700;">
+            <option value="easy">輕鬆版</option>
+            <option value="hard">燒腦版</option>
+          </select>
+        </span>
+        <button class="btn btn-secondary btn-sm" id="gsdk-conflict-btn" onclick="gsdkToggleConflict()">撞數提醒：開</button>
+        <button class="btn btn-secondary btn-sm" onclick="gsdkNew()">開新局</button>
+      </div>
+      <div class="sudoku-grid" id="gsdk-grid"></div>
+      <div class="sdk-pad" id="gsdk-pad"></div>
+      <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px;">
+        <button class="btn btn-secondary" id="gsdk-note-btn" onclick="gsdkToggleNote()">📝 草稿筆記：關</button>
+        <button class="btn btn-secondary" onclick="gsdkErase()">⌫ 清空呢格</button>
+      </div>
+    </div>
 
-# 3. Update Stats & Achievements count label from 36 to 40
-code = code.replace("🎖️ 成就徽章 (<span id=\"achTabCount\">0/36</span>)", "🎖️ 成就徽章 (<span id=\"achTabCount\">0/40</span>)")
+    <!-- 9. 15 PUZZLE -->
+    <div class="game-panel" id="panel-gpz">
+      <div class="status-strip">
+        <span>行咗：<strong id="gpz-moves">0</strong> 步</span>
+        <span>時間：<strong id="gpz-time">0s</strong></span>
+        <button class="btn btn-secondary btn-sm" onclick="gpzNew()">重新洗牌</button>
+      </div>
+      <div class="puzzle-board" id="gpz-board"></div>
+      <p style="text-align:center;font-size:12px;color:var(--text-secondary);">可以上下左右撥動，或者直接撳方塊成排推過去</p>
+    </div>
 
-# 4. Expand createDefaultStats with per-difficulty tracking for Mastermind + extra flags
-old_def_stats = """function createDefaultStats() {
-  return {
-    gbig2:   { played: 0, wins: 0, streak: 0, maxStreak: 0, special5Wins: 0 },
-    ghearts: { played: 0, wins: 0, streak: 0, maxStreak: 0, totalScore: 0, bestScore: null, moonShots: 0, zeroRound: false },
-    gsol:    { played: 0, wins: 0, totalMoves: 0, bestMoves: null, draw3Wins: 0 },
-    gfish:   { played: 0, wins: 0, totalMoves: 0, bestMoves: null, win52: false, noPeekWin: false },
-    g24:     { played: 0, wins: 0, streak: 0, maxStreak: 0, noSolWins: 0 },
-    gmine:   { played: 0, wins: 0, streak: 0, maxStreak: 0, medWins: 0 },
-    gmm:     { played: 0, wins: 0, totalSteps: 0, bestSteps: null, pureWins: 0 },
-    gsdk:    { played: 0, wins: 0, hardWins: 0 },
-    gpz:     { played: 0, wins: 0, totalMoves: 0, bestMoves: null, bestSec: null },
-    ggb:     { played: 0, wins: 0, streak: 0, maxStreak: 0, hardWins: 0 }
-  };
-}"""
+    <!-- 10. GOBBLET TIC-TAC-TOE -->
+    <div class="game-panel" id="panel-ggb">
+      <div class="status-strip">
+        <span>對手：
+          <select id="ggb-ai" onchange="ggbNew()" style="background:transparent;color:var(--text-primary);border:none;font-weight:700;">
+            <option value="easy">普通 AI</option>
+            <option value="hard" selected>高手 AI</option>
+          </select>
+        </span>
+        <span id="ggb-turn" style="color:var(--accent-cyan);">到你行（藍方）</span>
+        <button class="btn btn-secondary btn-sm" onclick="ggbNew()">重玩</button>
+      </div>
+      <div class="gobblet-board" id="ggb-board"></div>
+      <div class="gb-dock" id="ggb-dock"></div>
+      <p style="text-align:center;font-size:12px;color:var(--text-secondary);">先揀下面隻棋嘅大細，再撳棋盤（大棋可以直接蓋住對手細棋）</p>
+    </div>
+  </section>
+</div>
 
-new_def_stats = """function createDefaultStats() {
+<!-- RULES MODAL -->
+<div class="modal-overlay" id="rulesModal" onclick="if(event.target===this) closeRules()">
+  <div class="modal-card">
+    <div class="modal-header">
+      <h3 id="rulesTitle">遊戲玩法說明</h3>
+      <button class="icon-btn" onclick="closeRules()">✕</button>
+    </div>
+    <div id="rulesBody"></div>
+    <button class="btn btn-primary" style="width:100%;" onclick="closeRules()">明晒，即刻開波！</button>
+  </div>
+</div>
+
+<!-- VICTORY / RESULT MODAL -->
+<div class="modal-overlay" id="victoryModal">
+  <div class="modal-card" style="text-align:center;">
+    <div style="font-size:40px; margin-bottom:6px;" id="vicEmoji">🎉</div>
+    <h3 style="font-size:19px; font-weight:900; margin-bottom:4px;" id="vicTitle">過關成功！</h3>
+    <p style="font-size:13px; color:var(--text-secondary);" id="vicSub">好嘢，繼續保持連勝！</p>
+    <div class="victory-stats" id="vicStats"></div>
+    <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px;">
+      <button class="btn btn-secondary" onclick="closeVictory(); goHome();">返去大廳</button>
+      <button class="btn btn-primary" id="vicNextBtn">玩下一局</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+/* ==================== HIGH-RES HOME SCREEN ICON GENERATOR ==================== */
+(function generateCrispAppIcon() {
+  try {
+    const size = 512;
+    const canvas = document.createElement('canvas');
+    canvas.width = size;
+    canvas.height = size;
+    const ctx = canvas.getContext('2d');
+
+    function roundRect(c, x, y, w, h, r) {
+      c.beginPath();
+      c.moveTo(x + r, y);
+      c.arcTo(x + w, y, x + w, y + h, r);
+      c.arcTo(x + w, y + h, x, y + h, r);
+      c.arcTo(x, y + h, x, y, r);
+      c.arcTo(x, y, x + w, y, r);
+      c.closePath();
+    }
+
+    const bgGrad = ctx.createLinearGradient(0, 0, size, size);
+    bgGrad.addColorStop(0, '#070b14');
+    bgGrad.addColorStop(0.5, '#131638');
+    bgGrad.addColorStop(1, '#261052');
+    ctx.fillStyle = bgGrad;
+    ctx.fillRect(0, 0, size, size);
+
+    roundRect(ctx, 22, 22, size - 44, size - 44, 88);
+    ctx.strokeStyle = 'rgba(56, 189, 248, 0.5)';
+    ctx.lineWidth = 6;
+    ctx.stroke();
+
+    function drawTile(x, y, w, h, glow) {
+      ctx.save();
+      ctx.shadowColor = glow;
+      ctx.shadowBlur = 22;
+      roundRect(ctx, x, y, w, h, 36);
+      ctx.fillStyle = '#162038';
+      ctx.fill();
+      ctx.shadowBlur = 0;
+      ctx.strokeStyle = glow;
+      ctx.lineWidth = 5;
+      ctx.stroke();
+      ctx.restore();
+    }
+
+    const gap = 30, pad = 62, box = (size - pad * 2 - gap) / 2;
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
+
+    drawTile(pad, pad, box, box, '#38bdf8');
+    ctx.fillStyle = '#38bdf8';
+    ctx.font = '900 84px -apple-system, sans-serif';
+    ctx.fillText('24', pad + box / 2, pad + box / 2 + 4);
+
+    const rx = pad + box + gap;
+    drawTile(rx, pad, box, box, '#f43f5e');
+    ctx.fillStyle = '#f43f5e';
+    ctx.font = '900 76px -apple-system, sans-serif';
+    ctx.fillText('♦2', rx + box / 2, pad + box / 2 + 4);
+
+    const by = pad + box + gap;
+    drawTile(pad, by, box, box, '#fbbf24');
+    ctx.fillStyle = '#fbbf24';
+    ctx.font = '900 68px -apple-system, sans-serif';
+    ctx.fillText('6×6', pad + box / 2, by + box / 2 + 4);
+
+    drawTile(rx, by, box, box, '#34d399');
+    ctx.fillStyle = '#34d399';
+    ctx.font = '900 72px -apple-system, sans-serif';
+    ctx.fillText('♠A', rx + box / 2, by + box / 2 + 4);
+
+    const pngUrl = canvas.toDataURL('image/png');
+    document.getElementById('appleTouchIcon').setAttribute('href', pngUrl);
+    document.getElementById('favIcon').setAttribute('href', pngUrl);
+  } catch (e) {}
+})();
+
+/* ==================== SAFE STORAGE & DEEP STATS ENGINE ==================== */
+const memStore = {};
+function safeGet(k, def) {
+  try { const v = localStorage.getItem(k); return v !== null ? JSON.parse(v) : def; }
+  catch (e) { return k in memStore ? memStore[k] : def; }
+}
+function safeSet(k, v) {
+  memStore[k] = v;
+  try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {}
+}
+
+function createDefaultStats() {
   return {
     gbig2:   { played: 0, wins: 0, streak: 0, maxStreak: 0, special5Wins: 0 },
     ghearts: { played: 0, wins: 0, streak: 0, maxStreak: 0, totalScore: 0, bestScore: null, moonShots: 0, zeroRound: false },
@@ -148,18 +1474,102 @@ new_def_stats = """function createDefaultStats() {
     gpz:     { played: 0, wins: 0, totalMoves: 0, bestMoves: null, bestSec: null },
     ggb:     { played: 0, wins: 0, streak: 0, maxStreak: 0, hardWins: 0 }
   };
-}"""
+}
 
-assert old_def_stats in code, "old_def_stats not found"
-code = code.replace(old_def_stats, new_def_stats)
+let stats = safeGet('nba_stats_hk_v4', createDefaultStats());
+// Ensure all keys exist if upgrading
+const defS = createDefaultStats();
+Object.keys(defS).forEach(k => { stats[k] = { ...defS[k], ...(stats[k] || {}) }; });
 
-# 5. Expand ACHIEVEMENTS from 36 to 40 (keeping all 36 existing achievements untouched!)
-old_ach_36_end = """  { id: 'mm_pure5', icon: '🕵️', title: '純推理神探', desc: '純推理模式下累計破譯 5 次密碼', check: s => s.gmm.pureWins >= 5 },
-  { id: 'sdk_15wins', icon: '📐', title: '六宮格宗師', desc: '迷你 6×6 數獨累計完成 15 局', check: s => s.gsdk.wins >= 15 },
-  { id: 'ggb_streak5', icon: '🌀', title: '吞噬無敵手', desc: '吞噬井字棋達成 5 連勝', check: s => s.ggb.maxStreak >= 5 }
-];"""
+function saveStats() {
+  safeSet('nba_stats_hk_v4', stats);
+}
 
-new_ach_40_end = """  { id: 'mm_pure5', icon: '🕵️', title: '純推理神探', desc: '純推理模式下累計破譯 5 次密碼', check: s => s.gmm.pureWins >= 5 },
+function recordResult(gameId, won, extra = {}) {
+  const s = stats[gameId];
+  s.played++;
+  if (won) {
+    s.wins++;
+    if ('streak' in s) {
+      s.streak++;
+      if (s.streak > s.maxStreak) s.maxStreak = s.streak;
+    }
+    if (extra.moves !== undefined) {
+      s.totalMoves = (s.totalMoves || 0) + extra.moves;
+      if (!s.bestMoves || extra.moves < s.bestMoves) s.bestMoves = extra.moves;
+    }
+    if (extra.steps !== undefined) {
+      s.totalSteps = (s.totalSteps || 0) + extra.steps;
+      if (!s.bestSteps || extra.steps < s.bestSteps) s.bestSteps = extra.steps;
+    }
+    if (extra.sec !== undefined) {
+      if (!s.bestSec || extra.sec < s.bestSec) s.bestSec = extra.sec;
+    }
+    if (extra.noSol) s.noSolWins++;
+    if (extra.draw3) s.draw3Wins++;
+    if (extra.win52) s.win52 = true;
+    if (extra.medMine) s.medWins++;
+    if (extra.hardSdk) s.hardWins++;
+    if (extra.hardGgb) s.hardWins++;
+    if (extra.zeroRound) s.zeroRound = true;
+  } else {
+    if ('streak' in s) s.streak = 0;
+  }
+  if (extra.heartScore !== undefined) {
+    s.totalScore += extra.heartScore;
+    if (s.bestScore === null || extra.heartScore < s.bestScore) s.bestScore = extra.heartScore;
+  }
+  if (extra.moon) s.moonShots++;
+  saveStats();
+}
+
+function confirmResetStats() {
+  if (confirm('確定要清零晒所有 10 款遊戲嘅統計數據同成就徽章？')) {
+    stats = createDefaultStats();
+    saveStats();
+    renderStatsView();
+    showToast('已經清零晒所有戰績同成就');
+  }
+}
+
+/* ==================== ACHIEVEMENTS & STATS RENDERER ==================== */
+const ACHIEVEMENTS = [
+  // Original 20 (unchanged)
+  { id: 'first_win', icon: '🌱', title: '初試啼聲', desc: '贏出任意 1 局遊戲', check: s => Object.values(s).some(g => g.wins >= 1) },
+  { id: 'all_rounder', icon: '👑', title: '全能玩家', desc: '10 款遊戲全部至少贏過 1 次', check: s => Object.values(s).every(g => g.wins >= 1) },
+  { id: 'veteran_50', icon: '🔥', title: '身經百戰', desc: '全館累計遊玩滿 50 局', check: s => Object.values(s).reduce((a, g) => a + g.played, 0) >= 50 },
+  { id: 'big2_master', icon: '♦️', title: '鋤大D 雀聖', desc: '鋤大D 累計贏出 5 局', check: s => s.gbig2.wins >= 5 },
+  { id: 'hearts_clean', icon: '🌙', title: '傷心小棧高手', desc: '贏出傷心小棧或成功豬羊變色', check: s => s.ghearts.wins >= 1 || s.ghearts.moonShots >= 1 },
+  { id: 'sol_draw3', icon: '♠️', title: '接龍大師', desc: '完成「翻 3 張」模式紙牌接龍', check: s => s.gsol.draw3Wins >= 1 },
+  { id: 'fish_52', icon: '🐋', title: '超強記憶王', desc: '完成 52 張全副撲克釣魚', check: s => s.gfish.win52 },
+  { id: 'g24_streak5', icon: '⚡', title: '24 點神算子', desc: '撲克 24 點達成 5 連勝', check: s => s.g24.maxStreak >= 5 },
+  { id: 'g24_nosol3', icon: '🦅', title: '火眼金睛', desc: '成功識破 3 鋪「無解」24 點', check: s => s.g24.noSolWins >= 3 },
+  { id: 'mine_med', icon: '💣', title: '拆彈專家', desc: '完成中級 10×10 踩地雷', check: s => s.gmine.medWins >= 1 },
+  { id: 'mm_4steps', icon: '🔐', title: '密碼破譯者', desc: '4 步或以內估中四位密碼', check: s => s.gmm.bestSteps !== null && s.gmm.bestSteps <= 4 },
+  { id: 'pz_fast', icon: '🚀', title: '神速華容道', desc: '70 步內還原數字華容道', check: s => s.gpz.bestMoves !== null && s.gpz.bestMoves <= 70 },
+  { id: 'big2_bomb', icon: '🧨', title: '大牌轟炸機', desc: '喺鋤大D 打出過四條或同花順', check: s => s.gbig2.special5Wins >= 1 },
+  { id: 'hearts_zero', icon: '🕊️', title: '片葉不沾身', desc: '傷心小棧單局 0 分完美過關', check: s => s.ghearts.zeroRound },
+  { id: 'sol_5wins', icon: '🃏', title: '接龍老手', desc: '紙牌接龍累計過關 5 次', check: s => s.gsol.wins >= 5 },
+  { id: 'g24_streak10', icon: '🧠', title: '人間計算機', desc: '撲克 24 點達成 10 連勝', check: s => s.g24.maxStreak >= 10 },
+  { id: 'sdk_hard3', icon: '🔢', title: '數獨達人', desc: '完成 3 局「燒腦版」6×6 數獨', check: s => s.gsdk.hardWins >= 3 },
+  { id: 'ggb_hard3', icon: '⭕', title: '吞噬棋宗師', desc: '擊敗「高手 AI」累計 3 次', check: s => s.ggb.hardWins >= 3 },
+  { id: 'pz_30s', icon: '⏱️', title: '閃電摩打手', desc: '30 秒內還原數字華容道', check: s => s.gpz.bestSec !== null && s.gpz.bestSec <= 30 },
+  { id: 'legend_150', icon: '🏆', title: '霓虹館傳奇', desc: '全館累計遊玩滿 150 局', check: s => Object.values(s).reduce((a, g) => a + g.played, 0) >= 150 },
+  // 16 New Achievements (Total 36)
+  { id: 'poker_all', icon: '🎰', title: '撲克全滿貫', desc: '5 款撲克牌桌遊戲全部贏過至少 1 次', check: s => s.gbig2.wins >= 1 && s.ghearts.wins >= 1 && s.gsol.wins >= 1 && s.gfish.wins >= 1 && s.g24.wins >= 1 },
+  { id: 'logic_all', icon: '🧩', title: '邏輯全滿貫', desc: '5 款邏輯益智遊戲全部贏過至少 1 次', check: s => s.gmine.wins >= 1 && s.gmm.wins >= 1 && s.gsdk.wins >= 1 && s.gpz.wins >= 1 && s.ggb.wins >= 1 },
+  { id: 'wins_25', icon: '🥉', title: '銅牌常勝軍', desc: '全館累計總勝場達 25 場', check: s => Object.values(s).reduce((a, g) => a + g.wins, 0) >= 25 },
+  { id: 'wins_100', icon: '🥇', title: '金牌大滿貫', desc: '全館累計總勝場達 100 場', check: s => Object.values(s).reduce((a, g) => a + g.wins, 0) >= 100 },
+  { id: 'big2_streak3', icon: '🔥', title: '鋤大D 三連霸', desc: '鋤大D 達成 3 連勝', check: s => s.gbig2.maxStreak >= 3 },
+  { id: 'big2_20wins', icon: '👑', title: '牌桌霸主', desc: '鋤大D 累計贏出 20 局', check: s => s.gbig2.wins >= 20 },
+  { id: 'hearts_moon', icon: '🌕', title: '豬羊變色傳說', desc: '喺傷心小棧成功達成豬羊變色', check: s => s.ghearts.moonShots >= 1 },
+  { id: 'hearts_5wins', icon: '💖', title: '避分大師', desc: '傷心小棧累計贏出 5 場總冠軍', check: s => s.ghearts.wins >= 5 },
+  { id: 'sol_fast', icon: '⚡', title: '極速接龍', desc: '110 步內完成一局紙牌接龍', check: s => s.gsol.bestMoves !== null && s.gsol.bestMoves <= 110 },
+  { id: 'fish_nopeek', icon: '👁️', title: '過目不忘', desc: '唔用偷瞄功能完成一局撲克釣魚', check: s => s.gfish.noPeekWin },
+  { id: 'fish_10wins', icon: '🎣', title: '深海釣魚王', desc: '撲克釣魚累計過關 10 次', check: s => s.gfish.wins >= 10 },
+  { id: 'g24_nosol10', icon: '🔮', title: '無解先知', desc: '成功識破 10 鋪「無解」24 點', check: s => s.g24.noSolWins >= 10 },
+  { id: 'mine_streak5', icon: '🛡️', title: '零失誤工兵', desc: '踩地雷達成 5 連勝', check: s => s.gmine.maxStreak >= 5 },
+  { id: 'mm_pure5', icon: '🕵️', title: '純推理神探', desc: '純推理模式下累計破譯 5 次密碼', check: s => s.gmm.pureWins >= 5 },
   { id: 'sdk_15wins', icon: '📐', title: '六宮格宗師', desc: '迷你 6×6 數獨累計完成 15 局', check: s => s.gsdk.wins >= 15 },
   { id: 'ggb_streak5', icon: '🌀', title: '吞噬無敵手', desc: '吞噬井字棋達成 5 連勝', check: s => s.ggb.maxStreak >= 5 },
   // 4 New Mastermind Achievements (Total 40)
@@ -167,104 +1577,1013 @@ new_ach_40_end = """  { id: 'mm_pure5', icon: '🕵️', title: '純推理神探
   { id: 'mm_hell1', icon: '😈', title: '地獄生還者', desc: '「地獄 (6次)」難度成功破譯 1 次', check: s => s.gmm.hellWins >= 1 },
   { id: 'mm_hell_noadd', icon: '💎', title: '零續命地獄神', desc: '「地獄 (6次)」唔用多3步直接破譯', check: s => s.gmm.noAdd3HellWin },
   { id: 'mm_10wins', icon: '🔑', title: '萬能解碼師', desc: '四位密碼破譯累計成功 10 次', check: s => s.gmm.wins >= 10 }
-];"""
+];
 
-assert old_ach_36_end in code, "old_ach_36_end not found"
-code = code.replace(old_ach_36_end, new_ach_40_end)
+function renderStatsView() {
+  let totalPlayed = 0, totalWins = 0;
+  Object.values(stats).forEach(g => { totalPlayed += g.played; totalWins += g.wins; });
+  const winRate = totalPlayed > 0 ? Math.round((totalWins / totalPlayed) * 100) : 0;
+  const unlockedCount = ACHIEVEMENTS.filter(a => a.check(stats)).length;
 
-# Split Mastermind stats row into difficulty breakdown in renderStatsView()
-old_mm_stat_row = """    { name: '🔐 四位密碼破譯', m: [[stats.gmm.played, '局數'], [stats.gmm.wins, '破譯成功'], [avg(stats.gmm.totalSteps, stats.gmm.wins, '步'), '平均步數'], [stats.gmm.bestSteps !== null ? stats.gmm.bestSteps + '步' : '--', '最快破譯']] },"""
+  document.getElementById('statsOverallGrid').innerHTML = `
+    <div class="sum-box"><div class="sum-val">${totalPlayed}</div><div class="sum-lbl">總遊玩局數</div></div>
+    <div class="sum-box"><div class="sum-val" style="color:var(--accent-emerald);">${totalWins}</div><div class="sum-lbl">總勝場 / 過關</div></div>
+    <div class="sum-box"><div class="sum-val" style="color:var(--accent-purple);">${winRate}%</div><div class="sum-lbl">全館綜合勝率</div></div>
+    <div class="sum-box"><div class="sum-val" style="color:var(--accent-amber);">${unlockedCount} / ${ACHIEVEMENTS.length}</div><div class="sum-lbl">已解鎖成就</div></div>
+  `;
 
-new_mm_stat_row = """    { name: '🔐 密碼破譯（總覽）', m: [[stats.gmm.played, '局數'], [stats.gmm.wins, '破譯成功'], [avg(stats.gmm.totalSteps, stats.gmm.wins, '步'), '平均步數'], [stats.gmm.bestSteps !== null ? stats.gmm.bestSteps + '步' : '--', '最快破譯']] },
-    { name: '🔐 密碼破譯（檔位分項）', m: [[stats.gmm.easyWins, '輕鬆勝'], [stats.gmm.normWins, '標準勝'], [stats.gmm.hellWins, '地獄勝'], [stats.gmm.pureWins, '純推理勝']] },"""
+  document.getElementById('achTabCount').textContent = `${unlockedCount}/${ACHIEVEMENTS.length}`;
+  document.getElementById('achGrid').innerHTML = ACHIEVEMENTS.map(a => {
+    const ok = a.check(stats);
+    return `
+      <div class="ach-card ${ok ? 'unlocked' : ''}">
+        <div class="ach-top">
+          <span class="ach-icon">${a.icon}</span>
+          <span class="ach-status">${ok ? '已解鎖' : '未解鎖'}</span>
+        </div>
+        <div class="ach-title">${a.title}</div>
+        <div class="ach-desc">${a.desc}</div>
+      </div>
+    `;
+  }).join('');
 
-assert old_mm_stat_row in code, "old_mm_stat_row not found"
-code = code.replace(old_mm_stat_row, new_mm_stat_row)
+  const pct = g => g.played > 0 ? Math.round((g.wins / g.played) * 100) + '%' : '--';
+  const avg = (sum, cnt, unit = '') => cnt > 0 ? (sum / cnt).toFixed(1) + unit : '--';
 
-# 6. Replace Mastermind engine with exact candidate counter, 4th-guess duplicate alert, logic hint, and +3 turns button
-old_gmm_engine = """/* ==================== 7. MASTERMIND ENGINE ==================== */
-let gmmSecret = [], gmmGuesses = [], gmmCurrent = [], gmmMax = 8, gmmOver = false, gmmNoteStatus = {}, gmmNoteMode = false;
+  const rows = [
+    { name: '♦️ 鋤大D', m: [[stats.gbig2.played, '局數'], [stats.gbig2.wins, '勝場'], [pct(stats.gbig2), '勝率'], [stats.gbig2.maxStreak, '最長連勝']] },
+    { name: '♥️ 傷心小棧', m: [[stats.ghearts.played, '場數'], [stats.ghearts.wins, '冠軍數'], [avg(stats.ghearts.totalScore, stats.ghearts.played, '分'), '平均分'], [stats.ghearts.bestScore !== null ? stats.ghearts.bestScore + '分' : '--', '最低分紀錄']] },
+    { name: '♠️ 紙牌接龍', m: [[stats.gsol.played, '開局數'], [stats.gsol.wins, '過關數'], [avg(stats.gsol.totalMoves, stats.gsol.wins, '步'), '平均步數'], [stats.gsol.bestMoves !== null ? stats.gsol.bestMoves + '步' : '--', '最少步數']] },
+    { name: '🎣 撲克釣魚', m: [[stats.gfish.played, '開局數'], [stats.gfish.wins, '過關數'], [avg(stats.gfish.totalMoves, stats.gfish.wins, '步'), '平均步數'], [stats.gfish.bestMoves !== null ? stats.gfish.bestMoves + '步' : '--', '最少步數']] },
+    { name: '🃏 撲克 24 點', m: [[stats.g24.played, '題數'], [stats.g24.wins, '答中'], [pct(stats.g24), '答中率'], [stats.g24.maxStreak, '最長連勝']] },
+    { name: '💣 經典踩地雷', m: [[stats.gmine.played, '局數'], [stats.gmine.wins, '拆彈成功'], [pct(stats.gmine), '勝率'], [stats.gmine.maxStreak, '最長連勝']] },
+    { name: '🔐 密碼破譯（總覽）', m: [[stats.gmm.played, '局數'], [stats.gmm.wins, '破譯成功'], [avg(stats.gmm.totalSteps, stats.gmm.wins, '步'), '平均步數'], [stats.gmm.bestSteps !== null ? stats.gmm.bestSteps + '步' : '--', '最快破譯']] },
+    { name: '🔐 密碼破譯（檔位分項）', m: [[stats.gmm.easyWins, '輕鬆勝'], [stats.gmm.normWins, '標準勝'], [stats.gmm.hellWins, '地獄勝'], [stats.gmm.pureWins, '純推理勝']] },
+    { name: '🔢 迷你 6×6 數獨', m: [[stats.gsdk.played, '開局數'], [stats.gsdk.wins, '完成數'], [stats.gsdk.hardWins, '燒腦版勝'], [pct(stats.gsdk), '完成率']] },
+    { name: '🧩 數字華容道', m: [[stats.gpz.wins, '還原次數'], [avg(stats.gpz.totalMoves, stats.gpz.wins, '步'), '平均步數'], [stats.gpz.bestMoves !== null ? stats.gpz.bestMoves + '步' : '--', '最少步數'], [stats.gpz.bestSec !== null ? stats.gpz.bestSec + 's' : '--', '最快時間']] },
+    { name: '⭕ 吞噬井字棋', m: [[stats.ggb.played, '對戰局數'], [stats.ggb.wins, '勝場'], [pct(stats.ggb), '勝率'], [stats.ggb.maxStreak, '最長連勝']] }
+  ];
 
-function gmmNew() {
-  gmmSecret = Array.from({ length: 4 }, () => Math.floor(Math.random() * 10));
-  gmmGuesses = []; gmmCurrent = []; gmmOver = false; gmmNoteStatus = {}; gmmRender();
+  document.getElementById('gameStatList').innerHTML = rows.map(r => `
+    <div class="gs-row-card">
+      <div class="gs-row-head"><span>${r.name}</span></div>
+      <div class="gs-metrics">
+        ${r.m.map(x => `<div class="gs-m-item"><div class="gs-m-val">${x[0]}</div><div class="gs-m-lbl">${x[1]}</div></div>`).join('')}
+      </div>
+    </div>
+  `).join('');
 }
-function gmmToggleNoteMode() {
-  gmmNoteMode = !gmmNoteMode;
-  const btn = document.getElementById('gmm-note-toggle');
-  btn.textContent = gmmNoteMode ? '✏️ 記號筆：開' : '✏️ 記號筆：關';
-  btn.style.borderColor = gmmNoteMode ? 'var(--accent-cyan)' : 'var(--border-color)';
-  document.getElementById('gmm-note-label').textContent = gmmNoteMode ? '撳數字輪流標記：正常 → 排除✕ → 懷疑? → 鎖定✓' : '撳數字輸入（右邊淨係話你知幾多粒綠/黃/紅）';
+
+/* ==================== THEME & AUDIO ==================== */
+let currentTheme = safeGet('nba_theme', window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark');
+let soundOn = safeGet('nba_sound', true);
+
+function applyTheme() {
+  document.documentElement.setAttribute('data-theme', currentTheme);
+  const bg = currentTheme === 'dark' ? '#0b1120' : '#f1f5f9';
+  document.documentElement.style.backgroundColor = bg;
+  document.getElementById('themeBtn').textContent = currentTheme === 'dark' ? '🌙' : '☀️';
+  document.getElementById('metaThemeColor').setAttribute('content', bg);
+  const sb = document.getElementById('appleStatusBar');
+  if (sb) sb.setAttribute('content', currentTheme === 'dark' ? 'black' : 'default');
 }
-function gmmPressKey(d) {
-  if (gmmOver) return;
-  if (gmmNoteMode) {
-    const order = ['none', 'elim', 'maybe', 'lock'];
-    gmmNoteStatus[d] = order[(order.indexOf(gmmNoteStatus[d] || 'none') + 1) % order.length];
-    playTone(480, 0.04); gmmRenderKeypad(); return;
+function toggleTheme() {
+  currentTheme = currentTheme === 'dark' ? 'light' : 'dark';
+  safeSet('nba_theme', currentTheme);
+  applyTheme();
+  playTone(520, 0.06);
+}
+function toggleSound() {
+  soundOn = !soundOn;
+  safeSet('nba_sound', soundOn);
+  document.getElementById('soundBtn').textContent = soundOn ? '🔊' : '🔇';
+  if (soundOn) playTone(600, 0.06);
+}
+
+let audioCtx = null;
+function playTone(freq = 440, dur = 0.06, type = 'sine') {
+  if (!soundOn) return;
+  try {
+    if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+    if (audioCtx.state === 'suspended') audioCtx.resume();
+    const osc = audioCtx.createOscillator();
+    const gain = audioCtx.createGain();
+    osc.type = type;
+    osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
+    gain.gain.setValueAtTime(0.075, audioCtx.currentTime);
+    gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + dur);
+    osc.connect(gain);
+    gain.connect(audioCtx.destination);
+    osc.start();
+    osc.stop(audioCtx.currentTime + dur);
+  } catch (e) {}
+  if (navigator.vibrate) { try { navigator.vibrate(10); } catch (e) {} }
+}
+function playWinSound() {
+  [523, 659, 784, 1046].forEach((f, i) => setTimeout(() => playTone(f, 0.12, 'triangle'), i * 80));
+}
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  clearTimeout(t._timer);
+  t._timer = setTimeout(() => t.classList.remove('show'), 2300);
+}
+
+/* ==================== NAVIGATION & MODALS ==================== */
+const GAME_META = {
+  gbig2: {
+    title: '鋤大D',
+    rules: `<ul class="rule-list">
+      <li><strong>獲勝目標：</strong>四人對戰，鬥快將手上 13 張牌全部打出即勝。</li>
+      <li><strong>點數與花色大細：</strong>點數 <code>2 > A > K > Q > J > 10 > 9 > 8 > 7 > 6 > 5 > 4 > 3</code>；花色 <code>♠ > ♥ > ♣ > ♦</code>（點數相同先比花色）。</li>
+      <li><strong>合法牌型：</strong>支援 <strong>1 隻、2 隻（一對）、3 隻（三條）</strong>同 <strong>5 隻牌</strong>（<code>同花順 > 四條+1 > 夫佬 > 同花 > 蛇</code>）。三家均 PASS 時，最後出牌者可隨意領出新牌型。</li>
+      <li><strong>開局與重洗：</strong>揸 <strong>♦3</strong> 者先出，第一手必須包含 ♦3。若開局無 A、無 2 且 J/Q/K 最多兩隻（「雙公無 A、2」），頂部會出現重洗制可自選重派。</li>
+      <li><strong>單手操作：</strong>可逐隻點選，亦可用手指喺手牌上橫向掃過連續選牌；點桌面空白處可一鍵取消已選。</li>
+    </ul>`
+  },
+  ghearts: {
+    title: '傷心小棧',
+    rules: `<ul class="rule-list">
+      <li><strong>基本流程（吃墩避分）：</strong>每圈四家各出 1 隻牌，<strong>跟出首家花色且點數最大者（A 最大，2 最小）會「食墩」拿走呢 4 張牌</strong>，並由佢領出下一圈。</li>
+      <li><strong>扣分規則（愈低分愈好）：</strong>拿走嘅牌入面，每隻紅心 ♥ 計 <strong>1 分</strong>，<strong>♠Q（豬王）計 13 分</strong>，其餘牌 0 分。有玩家累計滿 100 分時結束，<strong>總分最低者勝</strong>。</li>
+      <li><strong>跟牌與破冰限制：</strong>首圈由揸 <strong>♣2</strong> 者先出（首圈唔可以墊紅心或 ♠Q）；每圈必須跟出第一隻牌嘅花色，無該花色先可以墊其他牌。紅心未有人墊出（破冰）前，唔可以主動領出紅心。</li>
+      <li><strong>傳牌與豬羊變色：</strong>每 4 局循環「傳下家 → 傳上家 → 傳對家 → 唔傳」各 3 張牌。若單局一人食晒全部 13 隻紅心同 ♠Q（共 26 分），該玩家變 0 分，其餘三家各加 26 分！</li>
+    </ul>`
+  },
+  gsol: {
+    title: '紙牌接龍',
+    rules: `<ul class="rule-list">
+      <li><strong>過關目標：</strong>將全部 52 張牌按花色由 <strong>A → 2 → ... → K</strong> 依序疊入右上角 4 個基礎花色區。</li>
+      <li><strong>下方牌疊規則：</strong>7 棟牌必須<strong>紅黑花色梅花間竹、點數由大到小（K 到 A）</strong>向下疊放；空棟只可以放 <strong>K</strong>（或以 K 為首嘅整疊牌）。</li>
+      <li><strong>快捷操作：</strong>點選牌張高亮後再點目標位置移動；<strong>連續點兩下已翻開嘅單張牌</strong>會自動飛上右上花色區，亦可用「⚡ 自動收牌」一鍵整理。</li>
+    </ul>`
+  },
+  gfish: {
+    title: '撲克釣魚',
+    rules: `<ul class="rule-list">
+      <li><strong>過關目標：</strong>翻開蓋住嘅撲克牌，用最少步數搵出所有成對組合並清空牌桌。</li>
+      <li><strong>配對規則：</strong>每回合翻開兩張牌，只要<strong>點數相同</strong>（例如 ♠7 配 ♥7，唔計花色）即算釣到一對並鎖定；點數唔同則會蓋返埋。</li>
+      <li><strong>輔助功能：</strong>提供 16 張（8 對）、24 張（12 對）同 52 張全副撲克（26 對），每局有一次「👁️ 偷瞄」機會可暫時偷睇 2 秒。</li>
+    </ul>`
+  },
+  g24: {
+    title: '撲克 24 點',
+    rules: `<ul class="rule-list">
+      <li><strong>過關目標：</strong>運用加減乘除（<code>+ − × ÷</code>）將 4 張撲克牌合併計算，最終得出 <strong>24</strong> 即勝。</li>
+      <li><strong>點數規定：</strong>A 當 1，2～10 按牌面計，<strong>J、Q、K 全部當 10</strong>，支援分數運算（例如 <code>8 ÷ (3 − 8 ÷ 3) = 24</code>）。</li>
+      <li><strong>連續操作與無解：</strong>合併兩張牌後會自動選中新結果牌，直接撳運算符即可繼續；約兩成牌局無解，若確認計唔到 24，直接撳「🚫 呢鋪無解」同樣算贏！</li>
+    </ul>`
+  },
+  gmine: {
+    title: '經典踩地雷',
+    rules: `<ul class="rule-list">
+      <li><strong>過關目標：</strong>在不引爆任何地雷嘅前提下，打開棋盤上所有安全格。</li>
+      <li><strong>數字線索：</strong>打開安全格後顯示嘅數字，代表佢<strong>上下左右及斜角共 8 格</strong>入面藏有幾多粒地雷；若周圍無雷則會自動連鎖展開大片安全區。</li>
+      <li><strong>單手操控技巧：</strong>可切換底部「⛏️ 掘地 / 🚩 插旗」模式，亦可以直接<strong>長按格仔 0.3 秒插旗</strong>。點選已打開嘅數字格，若周圍旗仔數量已等於該數字，會自動幫你開晒其餘未插旗嘅安全格。</li>
+    </ul>`
+  },
+  gmm: {
+    title: '四位密碼破譯',
+    rules: `<ul class="rule-list">
+      <li><strong>過關目標：</strong>系統隨機設定一組 4 位數字密碼（0–9，<strong>允許重複數字</strong>，例如 <code>1128</code>），你要喺 <strong>8 次機會內</strong>完全估中。</li>
+      <li><strong>不對位燈號規則（純推理）：</strong>右側 4 粒指示燈<strong>唔會對應具體格子位置</strong>，只按「綠 → 黃 → 紅」順序告知個數：<br>
+      🟢 <strong>綠燈</strong>：數字同位置完全正確嘅個數<br>
+      🟡 <strong>黃燈</strong>：密碼包含該數字但位置擺錯嘅個數<br>
+      🔴 <strong>紅燈</strong>：密碼中不存在（或多出）嘅數字個數</li>
+      <li><strong>記號筆推理：</strong>開啟「✏️ 記號筆」後點擊下方鍵盤，可循環標記 <code>排除✕ / 懷疑? / 鎖定✓</code> 協助推演。</li>
+    </ul>`
+  },
+  gsdk: {
+    title: '迷你 6×6 數獨',
+    rules: `<ul class="rule-list">
+      <li><strong>過關目標：</strong>喺 6×6 棋盤所有空格填入數字 <strong>1 至 6</strong>。</li>
+      <li><strong>三大不重複原則：</strong>每一橫行（6 格）、每一直棟（6 格）、以及每個粗黑線圍住嘅 <strong>2×3 宮格</strong>（6 格）內，數字 1 至 6 均不可重複。</li>
+      <li><strong>輔助工具：</strong>點選任一數字會自動高亮同行/棟/宮格及所有相同數字；開啟「📝 草稿筆記」可喺同格記低多個候選數字。</li>
+    </ul>`
+  },
+  gpz: {
+    title: '數字華容道',
+    rules: `<ul class="rule-list">
+      <li><strong>過關目標：</strong>將打亂嘅 1 至 15 數字方塊由左至右、由上至下順序排好，並將空格留喺最右下角。</li>
+      <li><strong>單手操作：</strong>可喺棋盤上<strong>上下左右撥動</strong>將相鄰方塊推入空格，亦可直接<strong>點擊與空格同行或同棟嘅方塊</strong>一次過推動成排。</li>
+    </ul>`
+  },
+  ggb: {
+    title: '吞噬井字棋',
+    rules: `<ul class="rule-list">
+      <li><strong>過關目標：</strong>率先將己方 3 枚棋子連成橫線、直線或斜線即勝。</li>
+      <li><strong>大食細覆蓋規則：</strong>雙方各有大(3)、中(2)、細(1) 各 2 枚棋子。<strong>大棋可以直接蓋住（吞噬）對手嘅中/細棋</strong>，中棋可蓋住細棋；同尺寸或更細嘅棋唔可以蓋上去。</li>
+      <li><strong>場上移位戰術：</strong>每回合可選擇從下方棋庫放新棋，或者點擊棋盤上己方最頂層棋子搬去另一格（注意：搬開後原本被蓋住喺下面嘅棋子會重新顯現！）。</li>
+    </ul>`
   }
-  if (gmmCurrent.length < 4) { gmmCurrent.push(d); playTone(540, 0.04); gmmRenderBoard(); }
+};
+
+let activeGame = null;
+
+function filterHub(cat) {
+  document.querySelectorAll('.filter-tab').forEach(t => t.classList.toggle('active', t.dataset.cat === cat));
+  document.querySelectorAll('.hub-card').forEach(c => {
+    c.classList.toggle('hidden', cat !== 'all' && c.dataset.cat !== cat);
+  });
+  playTone(460, 0.04);
 }
-function gmmBackspace() { if (gmmOver || gmmCurrent.length === 0) return; gmmCurrent.pop(); playTone(380, 0.04); gmmRenderBoard(); }
-function gmmSubmit() {
-  if (gmmOver) return;
-  if (gmmCurrent.length < 4) return showToast('要入滿 4 個數字先得喎');
-  const guess = [...gmmCurrent], res = Array(4).fill('red'), secUsed = Array(4).fill(false), gusUsed = Array(4).fill(false);
-  for (let i = 0; i < 4; i++) if (guess[i] === gmmSecret[i]) { res[i] = 'green'; secUsed[i] = true; gusUsed[i] = true; }
-  for (let i = 0; i < 4; i++) {
-    if (gusUsed[i]) continue;
-    for (let j = 0; j < 4; j++) if (!secUsed[j] && guess[i] === gmmSecret[j]) { res[i] = 'yellow'; secUsed[j] = true; break; }
-  }
-  const w = { green: 0, yellow: 1, red: 2 };
-  gmmGuesses.push({ digits: guess, exactColors: res, pegs: [...res].sort((a, b) => w[a] - w[b]) });
-  gmmCurrent = []; playTone(620, 0.06); gmmRender();
-  // Keep current guess row visible without jumping to row 8
-  if (res.every(c => c === 'green')) {
-    gmmOver = true;
-    if (document.getElementById('gmm-mode').value === 'pure') { stats.gmm.pureWins++; } recordResult('gmm', true, { steps: gmmGuesses.length });
-    showVictory('🔐', '密碼破解成功！', `正確密碼係：${gmmSecret.join('')}`, [[`${gmmGuesses.length} 次`, '今鋪用咗'], [`${stats.gmm.wins} 次`, '累計破譯']], gmmNew);
-  } else if (gmmGuesses.length >= gmmMax) {
-    gmmOver = true; recordResult('gmm', false);
-    showToast(`用晒機會啦！正確密碼係 ${gmmSecret.join('')}`); playTone(200, 0.25, 'sawtooth');
-  }
+
+function goHome() {
+  activeGame = null;
+  document.getElementById('hubView').style.display = 'flex';
+  document.getElementById('statsView').style.display = 'none';
+  document.getElementById('gameView').style.display = 'none';
+  document.getElementById('hubHeaderLeft').style.display = 'flex';
+  document.getElementById('subHeaderLeft').style.display = 'none';
+  document.getElementById('helpBtn').style.display = 'none';
+  document.getElementById('statsBtn').style.display = 'inline-flex';
+  document.getElementById('updateBtn').style.display = 'inline-flex';
+  playTone(380, 0.05);
 }
-function gmmRenderBoard() {
-  const showPos = document.getElementById('gmm-mode').value === 'pos';
-  let html = '';
-  for (let r = 0; r < gmmMax; r++) {
-    html += `<div class="mm-row"><div class="mm-idx">#${r + 1}</div>`;
-    if (r < gmmGuesses.length) {
-      const g = gmmGuesses[r];
-      for (let c = 0; c < 4; c++) {
-        const st = showPos ? `background:var(--status-${g.exactColors[c]});border-color:var(--status-${g.exactColors[c]});color:${g.exactColors[c]==='yellow'?'#0f172a':'#fff'};` : '';
-        html += `<div class="mm-cell submitted" style="${st}">${g.digits[c]}</div>`;
-      }
-      html += `<div class="mm-pegs">` + g.pegs.map(p => `<div class="mm-peg ${p}"></div>`).join('') + `</div>`;
-    } else if (r === gmmGuesses.length && !gmmOver) {
-      for (let c = 0; c < 4; c++) { const val = gmmCurrent[c] !== undefined ? gmmCurrent[c] : ''; html += `<div class="mm-cell ${val !== '' ? 'active-input' : ''}">${val}</div>`; }
-      html += `<div class="mm-pegs"><div class="mm-peg"></div><div class="mm-peg"></div><div class="mm-peg"></div><div class="mm-peg"></div></div>`;
-    } else {
-      for (let c = 0; c < 4; c++) html += `<div class="mm-cell"></div>`;
-      html += `<div class="mm-pegs"><div class="mm-peg"></div><div class="mm-peg"></div><div class="mm-peg"></div><div class="mm-peg"></div></div>`;
+
+function switchStatsSubTab(tab) {
+  const isAch = tab === 'ach';
+  document.getElementById('subtab-ach-btn').classList.toggle('active', isAch);
+  document.getElementById('subtab-data-btn').classList.toggle('active', !isAch);
+  document.getElementById('statsSubAch').style.display = isAch ? 'flex' : 'none';
+  document.getElementById('statsSubData').style.display = isAch ? 'none' : 'flex';
+  playTone(460, 0.04);
+}
+
+function openStatsView() {
+  activeGame = null;
+  renderStatsView();
+  document.getElementById('hubView').style.display = 'none';
+  document.getElementById('gameView').style.display = 'none';
+  document.getElementById('statsView').style.display = 'flex';
+  document.getElementById('hubHeaderLeft').style.display = 'none';
+  document.getElementById('subHeaderLeft').style.display = 'flex';
+  document.getElementById('currentSubTitle').textContent = '🏆 成就與統計';
+  document.getElementById('helpBtn').style.display = 'none';
+  document.getElementById('statsBtn').style.display = 'none';
+  document.getElementById('updateBtn').style.display = 'none';
+  playTone(520, 0.05);
+}
+
+function launchGame(id) {
+  activeGame = id;
+  document.getElementById('hubView').style.display = 'none';
+  document.getElementById('statsView').style.display = 'none';
+  document.getElementById('gameView').style.display = 'flex';
+  document.getElementById('hubHeaderLeft').style.display = 'none';
+  document.getElementById('subHeaderLeft').style.display = 'flex';
+  document.getElementById('currentSubTitle').textContent = GAME_META[id].title;
+  document.getElementById('helpBtn').style.display = 'inline-flex';
+  document.getElementById('statsBtn').style.display = 'inline-flex';
+  document.getElementById('updateBtn').style.display = 'none';
+
+  document.querySelectorAll('.qs-pill').forEach(p => {
+    p.classList.toggle('active', p.dataset.game === id);
+    if (p.dataset.game === id) p.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
+  });
+  document.querySelectorAll('.game-panel').forEach(panel => {
+    panel.classList.toggle('active', panel.id === 'panel-' + id);
+  });
+  playTone(500, 0.05);
+}
+
+function openRules() {
+  if (!activeGame) return;
+  document.getElementById('rulesTitle').textContent = GAME_META[activeGame].title + ' · 玩法說明';
+  document.getElementById('rulesBody').innerHTML = GAME_META[activeGame].rules;
+  document.getElementById('rulesModal').classList.add('show');
+}
+function closeRules() { document.getElementById('rulesModal').classList.remove('show'); }
+
+function showVictory(emoji, title, sub, statPairs, nextCallback) {
+  playWinSound();
+  document.getElementById('vicEmoji').textContent = emoji;
+  document.getElementById('vicTitle').textContent = title;
+  document.getElementById('vicSub').textContent = sub;
+  document.getElementById('vicStats').innerHTML = statPairs.map(s => `
+    <div class="v-stat-box"><div class="v-stat-val">${s[0]}</div><div class="v-stat-lbl">${s[1]}</div></div>
+  `).join('');
+  document.getElementById('vicNextBtn').onclick = () => { closeVictory(); nextCallback(); };
+  document.getElementById('victoryModal').classList.add('show');
+}
+function closeVictory() { document.getElementById('victoryModal').classList.remove('show'); }
+
+/* ==================== SHARED DECK HELPERS ==================== */
+const CARD_SUITS = ['♦', '♣', '♥', '♠'];
+const BIG2_RANKS = ['3','4','5','6','7','8','9','10','J','Q','K','A','2'];
+const STD_RANKS = ['A','2','3','4','5','6','7','8','9','10','J','Q','K'];
+
+function makeShuffledDeck() {
+  const d = [];
+  for (let s = 0; s < 4; s++) {
+    for (let r = 0; r < 13; r++) d.push({ suit: s, rank: r, red: (s === 0 || s === 2) });
+  }
+  for (let i = d.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [d[i], d[j]] = [d[j], d[i]];
+  }
+  return d;
+}
+
+/* ==================== 1. BIG TWO (鋤大D) ==================== */
+let b2Hands = [[], [], [], []], b2Turn = 0, b2LastPlay = null, b2LastPlayer = -1, b2Sel = new Set(), b2SortMode = 'rank', b2FirstTurn = true, b2Over = false;
+const SEAT_NAMES = ['你', '下家 (電腦B)', '對家 (電腦C)', '上家 (電腦D)'];
+
+function b2CardVal(c) { return c.rank * 4 + c.suit; }
+function b2SortHand(h) {
+  h.sort((a, b) => b2SortMode === 'rank' ? (b.rank - a.rank || b.suit - a.suit) : (b.suit - a.suit || b.rank - a.rank));
+}
+function big2SortToggle() {
+  b2SortMode = b2SortMode === 'rank' ? 'suit' : 'rank';
+  b2SortHand(b2Hands[0]); b2Sel.clear(); playTone(460, 0.04); b2Render();
+}
+function b2CanReshuffle(hand) {
+  let acesOrTwos = 0, faceCards = 0;
+  hand.forEach(c => {
+    if (c.rank === 11 || c.rank === 12) acesOrTwos++;
+    if (c.rank >= 8 && c.rank <= 10) faceCards++;
+  });
+  return acesOrTwos === 0 && faceCards <= 2;
+}
+function b2EvalCombo(cards) {
+  const n = cards.length;
+  if (![1, 2, 3, 5].includes(n)) return null;
+  const s = [...cards].sort((a, b) => b2CardVal(a) - b2CardVal(b));
+  if (n === 1) return { type: 'single', len: 1, key: b2CardVal(s[0]), name: '單隻' };
+  if (n === 2) return s[0].rank === s[1].rank ? { type: 'pair', len: 2, key: b2CardVal(s[0]), name: '一對' } : null;
+  if (n === 3) return (s[0].rank === s[1].rank && s[1].rank === s[2].rank) ? { type: 'triple', len: 3, key: b2CardVal(s[0]), name: '三條' } : null;
+
+  const counts = {};
+  s.forEach(c => counts[c.rank] = (counts[c.rank] || 0) + 1);
+  const groups = Object.entries(counts).map(([rk, cnt]) => ({ rk: +rk, cnt })).sort((a, b) => b.cnt - a.cnt || b.rk - a.rk);
+  const isFlush = s.every(c => c.suit === s[0].suit);
+  const rks = s.map(c => c.rank).sort((a, b) => a - b);
+  let isStraight = false, straightKey = b2CardVal(s[0]);
+  if (new Set(rks).size === 5) {
+    if (rks[4] - rks[0] === 4 && rks[4] < 12) isStraight = true;
+    else if (rks.join(',') === '0,1,2,11,12' || rks.join(',') === '0,1,2,3,12') {
+      isStraight = true; straightKey = b2CardVal(s.find(c => c.rank === 12));
     }
-    html += `</div>`;
   }
-  document.getElementById('gmm-board').innerHTML = html;
-  document.getElementById('gmm-left').textContent = Math.max(0, gmmMax - gmmGuesses.length);
+  if (isStraight && isFlush) return { type: '5card', rank5: 5, len: 5, key: straightKey, name: '同花順' };
+  if (groups[0].cnt === 4) return { type: '5card', rank5: 4, len: 5, key: groups[0].rk, name: '四條' };
+  if (groups[0].cnt === 3 && groups[1].cnt === 2) return { type: '5card', rank5: 3, len: 5, key: groups[0].rk, name: '夫佬' };
+  if (isFlush) return { type: '5card', rank5: 2, len: 5, key: b2CardVal(s[0]), name: '同花' };
+  if (isStraight) return { type: '5card', rank5: 1, len: 5, key: straightKey, name: '蛇' };
+  return null;
 }
-function gmmRenderKeypad() {
-  let html = '';
-  for (let d = 0; d <= 9; d++) {
-    const note = gmmNoteStatus[d] && gmmNoteStatus[d] !== 'none' ? `note-${gmmNoteStatus[d]}` : '';
-    html += `<button class="mm-key ${note}" onclick="gmmPressKey(${d})">${d}</button>`;
+function b2CanBeat(combo, target) {
+  if (!combo) return false;
+  if (!target) return true;
+  if (combo.len !== target.len) return false;
+  if (combo.len < 5) return combo.key > target.key;
+  if (combo.rank5 !== target.rank5) return combo.rank5 > target.rank5;
+  return combo.key > target.key;
+}
+function big2New() {
+  const deck = makeShuffledDeck();
+  b2Hands = [deck.slice(0, 13), deck.slice(13, 26), deck.slice(26, 39), deck.slice(39, 52)];
+  b2Hands.forEach(h => b2SortHand(h));
+  b2LastPlay = null; b2LastPlayer = -1; b2Sel.clear(); b2FirstTurn = true; b2Over = false;
+  const canReshuffle = b2CanReshuffle(b2Hands[0]);
+  document.getElementById('big2-reshuffle-btn').style.display = canReshuffle ? 'inline-flex' : 'none';
+  if (canReshuffle) showToast('手牌「雙公無 A、2」，可按右上角重洗！');
+  b2Turn = b2Hands.findIndex(h => h.some(c => c.suit === 0 && c.rank === 0));
+  if (b2Turn === -1) b2Turn = 0;
+  b2Render();
+  if (b2Turn !== 0) setTimeout(b2AiStep, 650);
+}
+function b2FindValidPlays(hand, target, mustIncludeD3) {
+  const results = [], byRank = {};
+  hand.forEach((c, idx) => { (byRank[c.rank] = byRank[c.rank] || []).push(idx); });
+  if (!target || target.len === 1) hand.forEach((c, i) => { const ev = b2EvalCombo([c]); if (b2CanBeat(ev, target)) results.push({ indices: [i], ev }); });
+  if (!target || target.len === 2) Object.values(byRank).forEach(idxs => { if (idxs.length >= 2) { const pair = [idxs[idxs.length - 1], idxs[idxs.length - 2]]; const ev = b2EvalCombo(pair.map(i => hand[i])); if (b2CanBeat(ev, target)) results.push({ indices: pair, ev }); } });
+  if (!target || target.len === 3) Object.values(byRank).forEach(idxs => { if (idxs.length >= 3) { const tri = idxs.slice(-3); const ev = b2EvalCombo(tri.map(i => hand[i])); if (b2CanBeat(ev, target)) results.push({ indices: tri, ev }); } });
+  if (!target || target.len === 5) {
+    const straightPatterns = [
+      [0,1,2,3,4],[1,2,3,4,5],[2,3,4,5,6],[3,4,5,6,7],[4,5,6,7,8],[5,6,7,8,9],[6,7,8,9,10],[7,8,9,10,11],
+      [11,12,0,1,2],[12,0,1,2,3]
+    ];
+    for (const pat of straightPatterns) {
+      const seq = [];
+      for (const r of pat) if (byRank[r] && byRank[r].length) seq.push(byRank[r][byRank[r].length - 1]);
+      if (seq.length === 5) { const ev = b2EvalCombo(seq.map(i => hand[i])); if (b2CanBeat(ev, target)) results.push({ indices: seq, ev }); }
+    }
+    const bySuit = {}; hand.forEach((c, i) => { (bySuit[c.suit] = bySuit[c.suit] || []).push(i); });
+    Object.values(bySuit).forEach(idxs => { if (idxs.length >= 5) { const fl = idxs.slice(-5); const ev = b2EvalCombo(fl.map(i => hand[i])); if (b2CanBeat(ev, target)) results.push({ indices: fl, ev }); } });
+    const triples = Object.values(byRank).filter(a => a.length >= 3), pairs = Object.values(byRank).filter(a => a.length >= 2);
+    triples.forEach(t => pairs.forEach(p => { if (hand[t[0]].rank !== hand[p[0]].rank) { const combo = [...t.slice(-3), ...p.slice(-2)]; const ev = b2EvalCombo(combo.map(i => hand[i])); if (b2CanBeat(ev, target)) results.push({ indices: combo, ev }); } }));
+    Object.values(byRank).filter(a => a.length === 4).forEach(q => { const k = hand.findIndex((_, idx) => !q.includes(idx)); if (k !== -1) { const combo = [...q, k]; const ev = b2EvalCombo(combo.map(i => hand[i])); if (b2CanBeat(ev, target)) results.push({ indices: combo, ev }); } });
   }
-  html += `<button class="mm-key" onclick="gmmBackspace()">⌫</button>`;
-  html += `<button class="mm-key" style="background:var(--accent-cyan);color:#fff;border-color:var(--accent-cyan);" onclick="gmmSubmit()">確定</button>`;
-  document.getElementById('gmm-keypad').innerHTML = html;
+  return mustIncludeD3 ? results.filter(r => r.indices.some(i => hand[i].suit === 0 && hand[i].rank === 0)) : results;
 }
-function gmmRender() { gmmRenderBoard(); gmmRenderKeypad(); }"""
+function big2Hint() {
+  if (b2Turn !== 0 || b2Over) return;
+  const target = (b2LastPlayer === 0 || b2LastPlayer === -1) ? null : b2LastPlay;
+  const valid = b2FindValidPlays(b2Hands[0], target, b2FirstTurn);
+  if (!valid.length) return showToast('無牌大得過，請撳 PASS');
+  b2Sel = new Set(valid[0].indices); playTone(540, 0.05); b2Render();
+}
+function big2PlaySelected() {
+  if (b2Turn !== 0 || b2Over) return;
+  const idxs = [...b2Sel];
+  if (!idxs.length) return showToast('請先揀要出嘅牌');
+  const cards = idxs.map(i => b2Hands[0][i]);
+  if (b2FirstTurn && !cards.some(c => c.suit === 0 && c.rank === 0)) return showToast('首局第一手牌必須包含 ♦3！');
+  const ev = b2EvalCombo(cards);
+  if (!ev) return showToast('唔係合法牌型（支援1/2/3/5隻）');
+  const target = (b2LastPlayer === 0 || b2LastPlayer === -1) ? null : b2LastPlay;
+  if (!b2CanBeat(ev, target)) return showToast('你揀嘅牌細過上家，出唔到！');
+  document.getElementById('big2-reshuffle-btn').style.display = 'none';
+  b2CommitPlay(0, idxs, cards, ev);
+}
+function big2Pass() {
+  if (b2Turn !== 0 || b2Over) return;
+  if (b2FirstTurn || b2LastPlayer === 0 || b2LastPlayer === -1) return showToast('到你話事領出，唔可以 PASS！');
+  b2Sel.clear(); playTone(340, 0.05); showToast('你選擇 PASS'); b2NextTurn();
+}
+function b2CommitPlay(player, idxs, cards, ev) {
+  const removeSet = new Set(idxs);
+  b2Hands[player] = b2Hands[player].filter((_, i) => !removeSet.has(i));
+  b2LastPlay = { ...ev, cards }; b2LastPlayer = player; b2FirstTurn = false; if (player === 0 && ev.rank5 >= 4) { stats.gbig2.special5Wins++; saveStats(); }
+  if (player === 0) b2Sel.clear();
+  playTone(620, 0.06); b2Render();
 
-new_gmm_engine = """/* ==================== 7. MASTERMIND ENGINE ==================== */
+  if (b2Hands[player].length === 0) {
+    b2Over = true;
+    const youWon = player === 0;
+    recordResult('gbig2', youWon);
+    if (youWon) {
+      showVictory('♦️', '鋤大D 贏咗！', '清晒手牌，漂亮勝出！', [[`${stats.gbig2.wins} 局`, '鋤大D勝場'], [`${stats.gbig2.streak} 連勝`, '目前連勝']], big2New);
+    } else {
+      showToast(`${SEAT_NAMES[player]} 出晒牌贏咗！撳「開新局」再戰`);
+      playTone(220, 0.25, 'sawtooth');
+    }
+    return;
+  }
+  b2NextTurn();
+}
+function b2NextTurn() {
+  b2Turn = (b2Turn + 1) % 4; b2Render();
+  if (b2Turn !== 0) setTimeout(b2AiStep, 550);
+}
+function b2AiStep() {
+  if (b2Over || b2Turn === 0) return;
+  const p = b2Turn, target = (b2LastPlayer === p || b2LastPlayer === -1) ? null : b2LastPlay;
+  const valid = b2FindValidPlays(b2Hands[p], target, b2FirstTurn);
+  if (!valid.length) { document.getElementById('big2-status').textContent = `${SEAT_NAMES[p]}：PASS`; b2NextTurn(); return; }
+  if (!target) valid.sort((a, b) => b.ev.len - a.ev.len || a.ev.key - b.ev.key);
+  const pick = valid[0];
+  b2CommitPlay(p, pick.indices, pick.indices.map(i => b2Hands[p][i]), pick.ev);
+}
+let b2SwipeMode = null, b2SwipedIdxs = new Set();
+function b2ToggleCard(idx) { if (b2Sel.has(idx)) b2Sel.delete(idx); else b2Sel.add(idx); playTone(480, 0.03); b2Render(); }
+function b2Render() {
+  const passBtn = document.getElementById('big2-pass-btn'); if (passBtn) passBtn.disabled = (b2Turn !== 0 || b2Over || b2FirstTurn || b2LastPlayer === 0 || b2LastPlayer === -1);
+  document.getElementById('big2-status').textContent = b2Over ? '本局結束' : (b2Turn === 0 ? (b2FirstTurn ? '你揸♦3先出' : (b2LastPlayer === 0 ? '三家PASS，你話事' : '到你出牌')) : `${SEAT_NAMES[b2Turn]} 思考中...`);
+  document.getElementById('big2-opps').innerHTML = [1, 2, 3].map(p => `<div class="opp-box ${b2Turn === p ? 'active-turn' : ''}"><div class="opp-name">${SEAT_NAMES[p]}</div><div class="opp-info">剩 ${b2Hands[p].length} 張</div></div>`).join('');
+  if (b2LastPlay) {
+    document.getElementById('big2-last-label').textContent = `${SEAT_NAMES[b2LastPlayer]} 出咗【${b2LastPlay.name}】`;
+    document.getElementById('big2-table-cards').innerHTML = b2LastPlay.cards.map(c => `<div class="mini-poker ${c.red ? 'red' : ''}"><div class="rk">${BIG2_RANKS[c.rank]}</div><div class="st">${CARD_SUITS[c.suit]}</div></div>`).join('');
+  } else {
+    document.getElementById('big2-last-label').textContent = '桌面暫無出牌（首局必須包含 ♦3）';
+    document.getElementById('big2-table-cards').innerHTML = '';
+  }
+  const h = b2Hands[0], row1 = h.slice(0, 6), row2 = h.slice(6);
+  const renderCard = (c, idx) => `<div class="hand-card ${c.red ? 'red' : ''} ${b2Sel.has(idx) ? 'selected' : ''}" data-b2idx="${idx}" onclick="b2ToggleCard(${idx})"><div class="rk">${BIG2_RANKS[c.rank]}</div><div class="st">${CARD_SUITS[c.suit]}</div></div>`;
+  document.getElementById('big2-hand').innerHTML = `<div class="hand-row">${row1.map((c, i) => renderCard(c, i)).join('')}</div><div class="hand-row">${row2.map((c, i) => renderCard(c, i + 6)).join('')}</div>`;
+}
+const b2HandEl = document.getElementById('big2-hand');
+b2HandEl.addEventListener('touchstart', e => { const c = e.target.closest('[data-b2idx]'); if (!c) return; const idx = +c.dataset.b2idx; b2SwipeMode = b2Sel.has(idx) ? 'remove' : 'add'; b2SwipedIdxs = new Set([idx]); }, { passive: true });
+b2HandEl.addEventListener('touchmove', e => { if (!b2SwipeMode) return; const t = e.touches[0], el = document.elementFromPoint(t.clientX, t.clientY), c = el && el.closest('[data-b2idx]'); if (c) { const idx = +c.dataset.b2idx; if (!b2SwipedIdxs.has(idx)) { b2SwipedIdxs.add(idx); if (b2SwipeMode === 'add') b2Sel.add(idx); else b2Sel.delete(idx); playTone(500, 0.02); b2Render(); } } }, { passive: true });
+b2HandEl.addEventListener('touchend', () => { b2SwipeMode = null; b2SwipedIdxs.clear(); }, { passive: true });
+
+/* ==================== 2. HEARTS (傷心小棧) ==================== */
+let htTotalScores = [0, 0, 0, 0], htRoundScores = [0, 0, 0, 0], htRoundNum = 1;
+let htHands = [[], [], [], []], htTrick = [], htTurn = 0, htLeadSuit = -1, htBroken = false, htPhase = 'pass', htPassSel = new Set();
+
+function htNewMatch() { htTotalScores = [0, 0, 0, 0]; htRoundNum = 1; htStartRound(); }
+function htStartRound() {
+  const deck = makeShuffledDeck();
+  htHands = [deck.slice(0, 13), deck.slice(13, 26), deck.slice(26, 39), deck.slice(39, 52)];
+  htHands.forEach(h => h.sort((a, b) => a.suit - b.suit || a.rank - b.rank));
+  htRoundScores = [0, 0, 0, 0]; htTrick = []; htLeadSuit = -1; htBroken = false; htPassSel.clear();
+  const passDir = (htRoundNum - 1) % 4;
+  if (passDir === 3) { htPhase = 'play'; htBeginPlay(); }
+  else {
+    htPhase = 'pass';
+    const dirNames = ['傳畀下家', '傳畀上家', '傳畀對家'];
+    document.getElementById('ht-pass-bar').style.display = 'block';
+    document.getElementById('ht-pass-btn').textContent = `揀 3 張牌${dirNames[passDir]}（0/3）`;
+    document.getElementById('ht-table-label').textContent = `請先揀 3 張唔想要嘅牌${dirNames[passDir]}`;
+    htRender();
+  }
+}
+function htConfirmPass() {
+  if (htPassSel.size !== 3) return showToast('要揀足 3 張牌先可以傳！');
+  const passDir = (htRoundNum - 1) % 4, offset = [1, 3, 2][passDir], passedCards = [[], [], [], []];
+  [...htPassSel].sort((a, b) => b - a).forEach(i => passedCards[0].push(htHands[0].splice(i, 1)[0]));
+  const dangerScore = c => (c.suit === 3 && c.rank === 11) ? 99 : (c.rank === 0 ? 14 : c.rank);
+  for (let p = 1; p < 4; p++) { htHands[p].sort((a, b) => dangerScore(b) - dangerScore(a)); passedCards[p] = htHands[p].splice(0, 3); }
+  for (let p = 0; p < 4; p++) { const dest = (p + offset) % 4; htHands[dest].push(...passedCards[p]); htHands[dest].sort((a, b) => a.suit - b.suit || a.rank - b.rank); }
+  htPassSel.clear(); document.getElementById('ht-pass-bar').style.display = 'none'; htPhase = 'play'; playTone(560, 0.06); htBeginPlay();
+}
+function htBeginPlay() {
+  htTurn = htHands.findIndex(h => h.some(c => c.suit === 1 && c.rank === 1));
+  if (htTurn === -1) htTurn = 0;
+  htRender();
+  if (htTurn !== 0) setTimeout(htAiPlay, 550);
+}
+function htIsLegal(hand, card, isFirst) {
+  if (htTrick.length === 0) {
+    if (isFirst) return card.suit === 1 && card.rank === 1;
+    if (card.suit === 2 && !htBroken && hand.some(c => c.suit !== 2)) return false;
+    return true;
+  }
+  if (hand.some(c => c.suit === htLeadSuit)) return card.suit === htLeadSuit;
+  if (isFirst) {
+    const nonPoint = hand.filter(c => c.suit !== 2 && !(c.suit === 3 && c.rank === 11));
+    if (nonPoint.length > 0 && (card.suit === 2 || (card.suit === 3 && card.rank === 11))) return false;
+  }
+  return true;
+}
+function htClickHand(idx) {
+  if (htPhase === 'pass') {
+    if (htPassSel.has(idx)) htPassSel.delete(idx); else if (htPassSel.size < 3) htPassSel.add(idx);
+    const dirNames = ['傳畀下家', '傳畀上家', '傳畀對家'];
+    document.getElementById('ht-pass-btn').textContent = `揀 3 張牌${dirNames[(htRoundNum - 1) % 4]}（${htPassSel.size}/3）`;
+    playTone(480, 0.03); htRender(); return;
+  }
+  if (htTurn !== 0 || htTrick.length >= 4) return;
+  const isFirst = htHands[0].length === 13, card = htHands[0][idx];
+  if (!htIsLegal(htHands[0], card, isFirst)) return showToast(isFirst && htTrick.length === 0 ? '首圈必須出 ♣2！' : '必須跟出同花色（或紅心未破冰）！');
+  htPlayCard(0, idx);
+}
+function htPlayCard(p, idx) {
+  const card = htHands[p].splice(idx, 1)[0];
+  if (htTrick.length === 0) htLeadSuit = card.suit;
+  if (card.suit === 2) htBroken = true;
+  htTrick.push({ player: p, card }); playTone(540, 0.05); htRender();
+  if (htTrick.length === 4) setTimeout(htResolveTrick, 850);
+  else { htTurn = (htTurn + 1) % 4; htRender(); if (htTurn !== 0) setTimeout(htAiPlay, 480); }
+}
+function htAiPlay() {
+  if (htTurn === 0 || htTrick.length >= 4) return;
+  const p = htTurn, isFirst = htHands[p].length === 13;
+  const legal = htHands[p].map((c, i) => ({ c, i })).filter(x => htIsLegal(htHands[p], x.c, isFirst));
+  const pwr = c => c.rank === 0 ? 13 : c.rank;
+  legal.sort((a, b) => pwr(a.c) - pwr(b.c));
+  let pick = legal[0].i;
+  if (htTrick.length > 0 && legal[0].c.suit !== htLeadSuit) {
+    const sq = legal.find(x => x.c.suit === 3 && x.c.rank === 11), hearts = legal.filter(x => x.c.suit === 2);
+    if (sq) pick = sq.i; else if (hearts.length) pick = hearts[hearts.length - 1].i; else pick = legal[legal.length - 1].i;
+  }
+  htPlayCard(p, pick);
+}
+function htResolveTrick() {
+  const pwr = c => c.rank === 0 ? 13 : c.rank;
+  let winEntry = htTrick[0];
+  htTrick.forEach(t => { if (t.card.suit === htLeadSuit && pwr(t.card) > pwr(winEntry.card)) winEntry = t; });
+  let pts = 0;
+  htTrick.forEach(t => { if (t.card.suit === 2) pts += 1; if (t.card.suit === 3 && t.card.rank === 11) pts += 13; });
+  htRoundScores[winEntry.player] += pts;
+  htTrick = []; htLeadSuit = -1; htTurn = winEntry.player;
+
+  if (htHands[0].length === 0) {
+    const moonPlayer = htRoundScores.indexOf(26);
+    if (moonPlayer !== -1) {
+      showToast(`🌙 ${SEAT_NAMES[moonPlayer]} 豬羊變色！其餘三家各 +26 分！`);
+      for (let i = 0; i < 4; i++) if (i !== moonPlayer) htTotalScores[i] += 26;
+    } else {
+      for (let i = 0; i < 4; i++) htTotalScores[i] += htRoundScores[i];
+    }
+    htRender();
+    if (Math.max(...htTotalScores) >= 100) {
+      const minScore = Math.min(...htTotalScores), youWon = htTotalScores[0] === minScore;
+      recordResult('ghearts', youWon, { heartScore: htTotalScores[0], moon: moonPlayer === 0 });
+      showVictory(youWon ? '♥️' : '💔', youWon ? '傷心小棧總冠軍！' : '今場分數過百啦！', `最終分數：你 ${htTotalScores[0]} 分（最低分勝）`, [[`${htTotalScores[0]} 分`, '你嘅總分'], [`${minScore} 分`, '全場最低分']], htNewMatch);
+    } else {
+      if (moonPlayer === 0) { stats.ghearts.moonShots++; saveStats(); } if (htRoundScores[0] === 0) { stats.ghearts.zeroRound = true; saveStats(); }
+      showToast(`第 ${htRoundNum} 局完！本局你得 ${htRoundScores[0]} 分，進入下一局`);
+      htRoundNum++; setTimeout(htStartRound, 1200);
+    }
+    return;
+  }
+  htRender();
+  if (htTurn !== 0) setTimeout(htAiPlay, 500);
+}
+function htRender() {
+  document.getElementById('ht-status').textContent = `第 ${htRoundNum} 局 · 你總分 ${htTotalScores[0]}`;
+  document.getElementById('ht-broken').textContent = htBroken ? '💔 紅心已破冰' : '🤍 紅心未破冰';
+  document.getElementById('ht-opps').innerHTML = [1, 2, 3].map(p => `<div class="opp-box ${htPhase === 'play' && htTurn === p ? 'active-turn' : ''}"><div class="opp-name">${SEAT_NAMES[p]}</div><div class="opp-info">本局 +${htRoundScores[p]} · 總 ${htTotalScores[p]}</div></div>`).join('');
+  if (htPhase === 'play') document.getElementById('ht-table-label').textContent = htTurn === 0 ? `輪到你出牌（本局你暫得 ${htRoundScores[0]} 分）` : `${SEAT_NAMES[htTurn]} 出牌中...`;
+  document.getElementById('ht-table-cards').innerHTML = htTrick.map(t => `<div class="mini-poker ${t.card.red ? 'red' : ''}"><div class="rk">${STD_RANKS[t.card.rank]}</div><div class="st">${CARD_SUITS[t.card.suit]}</div><div class="seat-tag">${SEAT_NAMES[t.player].slice(0,2)}</div></div>`).join('');
+  const h = htHands[0], isFirst = h.length === 13, row1 = h.slice(0, 6), row2 = h.slice(6);
+  const renderCard = (c, idx) => {
+    const sel = htPhase === 'pass' && htPassSel.has(idx), legal = htPhase === 'pass' || (htTurn === 0 && htIsLegal(h, c, isFirst));
+    return `<div class="hand-card ${c.red ? 'red' : ''} ${sel ? 'selected' : ''} ${!legal && htTurn === 0 ? 'disabled' : ''}" onclick="htClickHand(${idx})"><div class="rk">${STD_RANKS[c.rank]}</div><div class="st">${CARD_SUITS[c.suit]}</div></div>`;
+  };
+  document.getElementById('ht-hand').innerHTML = `<div class="hand-row">${row1.map((c, i) => renderCard(c, i)).join('')}</div><div class="hand-row">${row2.map((c, i) => renderCard(c, i + 6)).join('')}</div>`;
+}
+
+/* ==================== 3. KLONDIKE SOLITAIRE (接龍) ==================== */
+let solStock = [], solWaste = [], solFound = [[], [], [], []], solTab = [[], [], [], [], [], [], []], solSel = null, solMoves = 0, solCounted = false;
+
+function solNew() {
+  const deck = makeShuffledDeck();
+  solFound = [[], [], [], []]; solTab = [[], [], [], [], [], [], []]; solWaste = []; solSel = null; solMoves = 0; solCounted = false;
+  let ptr = 0;
+  for (let c = 0; c < 7; c++) for (let r = 0; r <= c; r++) { const card = deck[ptr++]; card.up = (r === c); solTab[c].push(card); }
+  solStock = deck.slice(ptr).map(c => ({ ...c, up: false }));
+  solRender();
+}
+function solMarkStarted() { if (!solCounted) { solCounted = true; stats.gsol.played++; saveStats(); } }
+function solDrawStock() {
+  solMarkStarted(); solSel = null;
+  const count = parseInt(document.getElementById('sol-draw-mode').value, 10);
+  if (solStock.length === 0) {
+    if (solWaste.length === 0) return;
+    solStock = solWaste.reverse().map(c => ({ ...c, up: false })); solWaste = [];
+  } else {
+    for (let i = 0; i < count && solStock.length > 0; i++) { const c = solStock.pop(); c.up = true; solWaste.push(c); }
+  }
+  solMoves++; playTone(440, 0.04); solRender();
+}
+function solTrySendToFoundation(card) {
+  const f = solFound[card.suit];
+  if ((f.length === 0 && card.rank === 0) || (f.length > 0 && card.rank === f[f.length - 1].rank + 1)) { f.push(card); return true; }
+  return false;
+}
+function solClickWaste() {
+  if (!solWaste.length) return;
+  solMarkStarted();
+  if (solSel && solSel.zone === 'waste') {
+    if (solTrySendToFoundation(solWaste[solWaste.length - 1])) {
+      solWaste.pop(); solMoves++; playTone(640, 0.05); solSel = null; solRender(); solCheckAutoFinish(); return;
+    }
+    solSel = null;
+  } else { solSel = { zone: 'waste' }; playTone(500, 0.04); }
+  solRender();
+}
+function solClickFound(fIdx) {
+  if (!solSel) return;
+  const moving = solGetSelectedCards();
+  if (!moving || moving.length !== 1) { solSel = null; solRender(); return; }
+  const card = moving[0], pile = solFound[fIdx];
+  const canPlace = pile.length === 0 ? (card.rank === 0 && card.suit === fIdx) : (card.suit === fIdx && card.rank === pile[pile.length - 1].rank + 1);
+  if (canPlace) { solMarkStarted();
+    solRemoveSelected(); pile.push(card); solMoves++; playTone(640, 0.05); solSel = null; solRender(); solCheckAutoFinish(); return;
+  } else showToast('只可以按同花色由 A 到 K 順序放上去！');
+  solSel = null; solRender();
+}
+function solClickTab(colIdx, cardIdx) {
+  solMarkStarted();
+  const col = solTab[colIdx];
+  if (col.length === 0) {
+    if (!solSel) return;
+    const moving = solGetSelectedCards();
+    if (moving && moving[0].rank === 12) { solRemoveSelected(); col.push(...moving); solMoves++; playTone(580, 0.05); }
+    else showToast('空位只可以放 K！');
+    solSel = null; solRender(); return;
+  }
+  const targetCard = col[cardIdx];
+  if (!targetCard.up) return;
+  if (solSel) {
+    if (solSel.zone === 'tab' && solSel.col === colIdx && solSel.idx === cardIdx) {
+      if (cardIdx === col.length - 1 && solTrySendToFoundation(targetCard)) {
+        col.pop(); if (col.length > 0 && !col[col.length - 1].up) col[col.length - 1].up = true;
+        solMoves++; playTone(640, 0.05); solSel = null; solRender(); solCheckAutoFinish(); return;
+      }
+      solSel = null; solRender(); return;
+    }
+    const moving = solGetSelectedCards(), destTop = col[col.length - 1];
+    if (moving && destTop.red !== moving[0].red && destTop.rank === moving[0].rank + 1) {
+      solRemoveSelected(); col.push(...moving); solMoves++; playTone(580, 0.05); solSel = null; solRender(); solCheckAutoFinish(); return;
+    }
+  }
+  solSel = { zone: 'tab', col: colIdx, idx: cardIdx }; playTone(500, 0.04); solRender();
+}
+function solGetSelectedCards() {
+  if (!solSel) return null;
+  if (solSel.zone === 'waste') return solWaste.length ? [solWaste[solWaste.length - 1]] : null;
+  if (solSel.zone === 'tab') return solTab[solSel.col].slice(solSel.idx);
+  return null;
+}
+function solRemoveSelected() {
+  if (!solSel) return;
+  if (solSel.zone === 'waste') solWaste.pop();
+  else if (solSel.zone === 'tab') { const col = solTab[solSel.col]; col.splice(solSel.idx); if (col.length > 0 && !col[col.length - 1].up) col[col.length - 1].up = true; }
+}
+function solAutoCollect(silent = false) {
+  let moved = false, loop = true;
+  while (loop) {
+    loop = false;
+    if (solWaste.length > 0 && solTrySendToFoundation(solWaste[solWaste.length - 1])) { solWaste.pop(); moved = true; loop = true; solMoves++; }
+    for (let col of solTab) {
+      if (col.length > 0 && col[col.length - 1].up && solTrySendToFoundation(col[col.length - 1])) {
+        col.pop(); if (col.length > 0) col[col.length - 1].up = true; moved = true; loop = true; solMoves++;
+      }
+    }
+  }
+  solSel = null;
+  if (moved) { playTone(680, 0.06); solRender(); solCheckWin(); }
+  else if (!silent) showToast('暫時無牌可以直接飛上去');
+}
+function solCheckAutoFinish() {
+  solCheckWin();
+  const allRevealed = solStock.length === 0 && solWaste.length === 0 && solTab.every(col => col.every(c => c.up));
+  if (allRevealed && !solFound.every(f => f.length === 13)) setTimeout(() => solAutoCollect(true), 220);
+}
+function solCheckWin() {
+  if (solFound.every(f => f.length === 13)) {
+    if (!solCounted) { solCounted = true; stats.gsol.played++; }
+    const isDraw3 = document.getElementById('sol-draw-mode').value === '3';
+    // Adjust played counter since recordResult increments played
+    stats.gsol.played--;
+    recordResult('gsol', true, { moves: solMoves, draw3: isDraw3 });
+    showVictory('♠️', '紙牌接龍大功告成！', '四個花色全部由 A 疊到 K！', [[`${solMoves} 步`, '本局步數'], [`${stats.gsol.wins} 局`, '接龍過關數']], solNew);
+  }
+}
+function solRender() {
+  document.getElementById('sol-moves').textContent = solMoves;
+  let topHtml = `<div class="sol-slot" onclick="solDrawStock()">${solStock.length ? `<div class="sol-card back"></div>` : '↻'}</div>`;
+  if (solWaste.length) {
+    const w = solWaste[solWaste.length - 1], isSel = solSel && solSel.zone === 'waste';
+    topHtml += `<div class="sol-slot" onclick="solClickWaste()"><div class="sol-card ${w.red?'red':''} ${isSel?'selected':''}"><div>${STD_RANKS[w.rank]}</div><div>${CARD_SUITS[w.suit]}</div></div></div>`;
+  } else topHtml += `<div class="sol-slot"></div>`;
+  topHtml += `<div></div>`;
+  for (let f = 0; f < 4; f++) {
+    const pile = solFound[f];
+    if (pile.length) { const c = pile[pile.length - 1]; topHtml += `<div class="sol-slot" onclick="solClickFound(${f})"><div class="sol-card ${c.red?'red':''}"><div>${STD_RANKS[c.rank]}</div><div>${CARD_SUITS[c.suit]}</div></div></div>`; }
+    else topHtml += `<div class="sol-slot" onclick="solClickFound(${f})" style="color:${(f===0||f===2)?'var(--card-red)':'var(--text-muted)'}">${CARD_SUITS[f]}</div>`;
+  }
+  document.getElementById('sol-top').innerHTML = topHtml;
+  document.getElementById('sol-tableau').innerHTML = solTab.map((col, cIdx) => {
+    if (col.length === 0) return `<div class="sol-col" onclick="solClickTab(${cIdx}, 0)"><div class="sol-slot" style="height:60px;">K</div></div>`;
+    let offset = 0; const stepUp = col.length > 9 ? 19 : 23;
+    return `<div class="sol-col">${col.map((c, idx) => {
+      const topPx = offset; offset += c.up ? stepUp : 10;
+      const isSel = solSel && solSel.zone === 'tab' && solSel.col === cIdx && idx >= solSel.idx;
+      if (!c.up) return `<div class="sol-tab-card back" style="top:${topPx}px;z-index:${idx+1};"></div>`;
+      return `<div class="sol-tab-card ${c.red?'red':''} ${isSel?'selected':''}" style="top:${topPx}px;z-index:${idx+1};" onclick="event.stopPropagation();solClickTab(${cIdx},${idx})"><div>${STD_RANKS[c.rank]}${CARD_SUITS[c.suit]}</div></div>`;
+    }).join('')}</div>`;
+  }).join('');
+}
+
+/* ==================== 4. FISHING (撲克釣魚) ==================== */
+let fishCards = [], fishFlipped = [], fishMatchedCount = 0, fishMoves = 0, fishLock = false, fishPeekUsed = false, fishCounted = false;
+
+function fishNew() {
+  const total = parseInt(document.getElementById('fish-count').value, 10);
+  const grid = document.getElementById('fish-grid');
+  grid.className = `fish-grid g${total}`;
+  let pool = [];
+  if (total === 52) pool = makeShuffledDeck();
+  else {
+    const pairsNeeded = total / 2;
+    const ranks = [0,1,2,3,4,5,6,7,8,9,10,11,12].sort(() => Math.random() - 0.5).slice(0, pairsNeeded);
+    ranks.forEach(r => {
+      const suits = [0,1,2,3].sort(() => Math.random() - 0.5);
+      pool.push({ suit: suits[0], rank: r, red: (suits[0]===0||suits[0]===2) }, { suit: suits[1], rank: r, red: (suits[1]===0||suits[1]===2) });
+    });
+    pool.sort(() => Math.random() - 0.5);
+  }
+  fishCards = pool.map(c => ({ ...c, flipped: false, matched: false }));
+  fishFlipped = []; fishMatchedCount = 0; fishMoves = 0; fishLock = false; fishPeekUsed = false; fishCounted = false;
+  document.getElementById('fish-peek-btn').disabled = false;
+  fishRender();
+}
+function fishPeek() {
+  if (fishLock || fishPeekUsed) return;
+  fishPeekUsed = true; document.getElementById('fish-peek-btn').disabled = true; fishLock = true; fishFlipped = [];
+  fishCards.forEach(c => { if (!c.matched) c.flipped = true; });
+  playTone(600, 0.08); fishRender(); showToast('👀 偷瞄 2 秒記住牌位！');
+  setTimeout(() => { fishCards.forEach(c => { if (!c.matched) c.flipped = false; }); fishLock = false; fishRender(); }, 2000);
+}
+function fishClick(idx) {
+  if (fishLock) return;
+  const c = fishCards[idx];
+  if (c.flipped || c.matched) return;
+  if (!fishCounted) { fishCounted = true; stats.gfish.played++; saveStats(); }
+  c.flipped = true; fishFlipped.push(idx); playTone(520, 0.04); fishRender();
+  if (fishFlipped.length === 2) {
+    fishMoves++;
+    const [i1, i2] = fishFlipped;
+    if (fishCards[i1].rank === fishCards[i2].rank) {
+      fishCards[i1].matched = true; fishCards[i2].matched = true; fishFlipped = []; fishMatchedCount++; playTone(680, 0.07); fishRender();
+      const totalPairs = fishCards.length / 2;
+      if (fishMatchedCount === totalPairs) {
+        stats.gfish.played--;
+        if (!fishPeekUsed) { stats.gfish.noPeekWin = true; } recordResult('gfish', true, { moves: fishMoves, win52: fishCards.length === 52 });
+        showVictory('🎣', '全部撲克釣晒上嚟！', `成功配對 ${totalPairs} 對撲克牌！`, [[`${fishMoves} 步`, '總翻牌次數'], [`${stats.gfish.wins} 局`, '釣魚過關數']], fishNew);
+      }
+    } else {
+      fishLock = true;
+      setTimeout(() => { fishCards[i1].flipped = false; fishCards[i2].flipped = false; fishFlipped = []; fishLock = false; fishRender(); }, 680);
+    }
+  }
+}
+function fishRender() {
+  const totalPairs = fishCards.length / 2;
+  document.getElementById('fish-pairs').textContent = `${fishMatchedCount}/${totalPairs}`;
+  document.getElementById('fish-moves').textContent = fishMoves;
+  document.getElementById('fish-grid').innerHTML = fishCards.map((c, i) => {
+    if (c.matched) return `<div class="fish-card matched"><div class="rk">${STD_RANKS[c.rank]}</div><div class="st">${CARD_SUITS[c.suit]}</div></div>`;
+    if (c.flipped) return `<div class="fish-card flipped ${c.red?'red':''}"><div class="rk">${STD_RANKS[c.rank]}</div><div class="st">${CARD_SUITS[c.suit]}</div></div>`;
+    return `<div class="fish-card" onclick="fishClick(${i})"></div>`;
+  }).join('');
+}
+
+/* ==================== 5. 24 POINT ENGINE ==================== */
+function gcd(a, b) { return b === 0 ? Math.abs(a) : gcd(b, a % b); }
+class Frac {
+  constructor(n, d = 1) { if (d < 0) { n = -n; d = -d; } const g = gcd(n, d); this.n = n / g; this.d = d / g; }
+  add(o) { return new Frac(this.n * o.d + o.n * this.d, this.d * o.d); }
+  sub(o) { return new Frac(this.n * o.d - o.n * this.d, this.d * o.d); }
+  mul(o) { return new Frac(this.n * o.n, this.d * o.d); }
+  div(o) { return o.n === 0 ? null : new Frac(this.n * o.d, this.d * o.n); }
+  eq(val) { return this.d === 1 && this.n === val; }
+  str() { return this.d === 1 ? `${this.n}` : `${this.n}/${this.d}`; }
+}
+function solve24(nums) {
+  const items = nums.map(v => ({ f: new Frac(v), expr: `${v}` }));
+  function dfs(arr) {
+    if (arr.length === 1) return arr[0].f.eq(24) ? arr[0].expr : null;
+    for (let i = 0; i < arr.length; i++) for (let j = 0; j < arr.length; j++) {
+      if (i === j) continue;
+      const rest = arr.filter((_, idx) => idx !== i && idx !== j), a = arr[i], b = arr[j];
+      const ops = [{ f: a.f.add(b.f), e: `(${a.expr} + ${b.expr})` }, { f: a.f.sub(b.f), e: `(${a.expr} − ${b.expr})` }, { f: a.f.mul(b.f), e: `(${a.expr} × ${b.expr})` }, { f: a.f.div(b.f), e: `(${a.expr} ÷ ${b.expr})` }];
+      for (const op of ops) if (op.f) { const res = dfs([...rest, { f: op.f, expr: op.e }]); if (res) return res; }
+    }
+    return null;
+  }
+  return dfs(items);
+}
+const RANKS24 = [{ label: 'A', val: 1 }, { label: '2', val: 2 }, { label: '3', val: 3 }, { label: '4', val: 4 }, { label: '5', val: 5 }, { label: '6', val: 6 }, { label: '7', val: 7 }, { label: '8', val: 8 }, { label: '9', val: 9 }, { label: '10', val: 10 }, { label: 'J', val: 10 }, { label: 'Q', val: 10 }, { label: 'K', val: 10 }];
+let g24Initial = [], g24History = [], g24SelIdx = null, g24SelOp = null, g24Solution = null;
+
+function g24New() {
+  const deck = [];
+  CARD_SUITS.forEach((s, si) => RANKS24.forEach(r => deck.push({ ...r, suit: s, red: (si===0||si===2) })));
+  deck.sort(() => Math.random() - 0.5);
+  const picked = deck.slice(0, 4);
+  g24Initial = picked.map((c, idx) => ({ id: idx, f: new Frac(c.val), label: c.label, suit: c.suit, red: c.red, merged: false, expr: c.label }));
+  g24Solution = solve24(picked.map(c => c.val));
+  g24Reset(true);
+}
+function g24Reset(silent = false) {
+  g24History = [g24Initial.map(c => ({ ...c }))]; g24SelIdx = null; g24SelOp = null;
+  document.getElementById('g24-hint').style.display = 'none';
+  if (!silent) playTone(400, 0.05);
+  g24Render();
+}
+function g24Undo() {
+  if (g24History.length <= 1) return showToast('已經係最開頭嗰副牌');
+  g24History.pop(); g24SelIdx = null; g24SelOp = null; playTone(360, 0.05); g24Render();
+}
+function g24SelectCard(idx) {
+  const curr = g24History[g24History.length - 1];
+  if (g24SelIdx === null) { g24SelIdx = idx; playTone(520, 0.04); }
+  else if (g24SelIdx === idx) { g24SelIdx = null; g24SelOp = null; playTone(380, 0.04); }
+  else if (g24SelOp === null) { g24SelIdx = idx; playTone(520, 0.04); }
+  else {
+    const a = curr[g24SelIdx], b = curr[idx];
+    let resF = null;
+    const opSym = { '+': '+', '-': '−', '*': '×', '/': '÷' }[g24SelOp];
+    if (g24SelOp === '+') resF = a.f.add(b.f);
+    if (g24SelOp === '-') resF = a.f.sub(b.f);
+    if (g24SelOp === '*') resF = a.f.mul(b.f);
+    if (g24SelOp === '/') resF = a.f.div(b.f);
+    if (!resF) return showToast('唔可以除以 0 喎！');
+    const next = []; let newMergedIdx = 0;
+    curr.forEach((c, i) => {
+      if (i === g24SelIdx) { newMergedIdx = next.length; next.push({ id: Date.now(), f: resF, label: resF.str(), suit: '', red: false, merged: true, expr: `(${a.expr}${opSym}${b.expr})` }); }
+      else if (i !== idx) next.push(c);
+    });
+    g24History.push(next); g24SelIdx = next.length > 1 ? newMergedIdx : null; g24SelOp = null; playTone(660, 0.06); g24Render();
+    if (next.length === 1) {
+      if (next[0].f.eq(24)) {
+        recordResult('g24', true);
+        showVictory('🃏', '搞掂！成功計出 24！', `算式：${next[0].expr}`, [[`${stats.g24.streak} 局`, '目前連贏'], [`${stats.g24.wins} 局`, '總過關數']], g24New);
+      } else showToast(`計出嚟係 ${next[0].f.str()}，唔係 24，撳「返轉頭一步」再試！`);
+    }
+    return;
+  }
+  g24Render();
+}
+function g24SelectOp(op) { if (g24SelIdx === null) return showToast('請先撳第一張牌'); g24SelOp = g24SelOp === op ? null : op; playTone(580, 0.04); g24Render(); }
+function g24Hint() {
+  const box = document.getElementById('g24-hint'); box.style.display = 'block';
+  box.textContent = !g24Solution ? '💡 貼士：呢副牌點計都唔似湊到 24，會唔會係無解呢？' : `💡 參考計法：${g24Solution.slice(1, -1)} = 24`;
+}
+function g24DeclareNoSol() {
+  if (!g24Solution) {
+    recordResult('g24', true, { noSol: true });
+    showVictory('🎯', '好眼力！呢鋪真係無解！', '呢 4 張牌點組合都計唔到 24 點', [[`${stats.g24.streak} 局`, '目前連贏'], [`${stats.g24.wins} 局`, '總過關數']], g24New);
+  } else {
+    recordResult('g24', false);
+    document.getElementById('g24-streak').textContent = '0';
+    showToast(`睇漏眼啦！其實有解：${g24Solution.slice(1, -1)} = 24`);
+    playTone(200, 0.2, 'sawtooth');
+  }
+}
+function g24Render() {
+  document.getElementById('g24-streak').textContent = stats.g24.streak;
+  const curr = g24History[g24History.length - 1], preview = document.getElementById('g24-preview');
+  if (g24SelIdx === null) preview.textContent = '撳第一張牌開始計';
+  else preview.textContent = `已揀：${curr[g24SelIdx].f.str()}  ${g24SelOp ? { '+': '+', '-': '−', '*': '×', '/': '÷' }[g24SelOp] : '[直接撳加減乘除]'}  ${g24SelOp ? '[請揀第二張牌]' : ''}`;
+  document.querySelectorAll('.op-btn').forEach(b => b.classList.toggle('active', b.dataset.op === g24SelOp));
+  document.getElementById('g24-cards').innerHTML = curr.map((c, idx) => `<div class="poker-card ${c.red ? 'red' : ''} ${c.merged ? 'merged' : ''} ${g24SelIdx === idx ? 'selected' : ''}" onclick="g24SelectCard(${idx})">${!c.merged ? `<div class="card-corner">${c.label}<br>${c.suit}</div>` : ''}<div class="card-main-val">${c.f.str()}</div><div class="card-sub-val">${c.merged ? c.expr : `點數 ${c.f.n}`}</div></div>`).join('');
+}
+
+/* ==================== 6. MINESWEEPER (踩地雷) ==================== */
+let mineSize = 8, mineTotal = 10, mineGrid = [], mineFirstClick = true, mineOver = false, mineFlagMode = false, minePressTimer = null;
+
+function mineNew() {
+  const [sz, cnt] = document.getElementById('mine-diff').value.split(',').map(Number);
+  mineSize = sz; mineTotal = cnt; mineFirstClick = true; mineOver = false;
+  mineGrid = Array.from({ length: sz }, () => Array.from({ length: sz }, () => ({ mine: false, open: false, flag: false, count: 0 })));
+  mineRender();
+}
+function mineToggleMode() {
+  mineFlagMode = !mineFlagMode;
+  const btn = document.getElementById('mine-mode-btn');
+  btn.textContent = mineFlagMode ? '🚩 目前模式：插旗' : '⛏️ 目前模式：掘地';
+  btn.style.background = mineFlagMode ? 'var(--accent-amber)' : 'var(--accent-cyan)';
+}
+function minePlaceMines(safeR, safeC) {
+  let placed = 0;
+  while (placed < mineTotal) {
+    const r = Math.floor(Math.random() * mineSize), c = Math.floor(Math.random() * mineSize);
+    if (!mineGrid[r][c].mine && (Math.abs(r - safeR) > 1 || Math.abs(c - safeC) > 1)) { mineGrid[r][c].mine = true; placed++; }
+  }
+  for (let r = 0; r < mineSize; r++) for (let c = 0; c < mineSize; c++) {
+    let cnt = 0;
+    for (let dr = -1; dr <= 1; dr++) for (let dc = -1; dc <= 1; dc++) { const nr = r + dr, nc = c + dc; if (nr >= 0 && nr < mineSize && nc >= 0 && nc < mineSize && mineGrid[nr][nc].mine) cnt++; }
+    mineGrid[r][c].count = cnt;
+  }
+}
+function mineToggleFlag(r, c) {
+  if (mineOver || mineGrid[r][c].open) return;
+  mineGrid[r][c].flag = !mineGrid[r][c].flag; playTone(460, 0.04); mineRender();
+}
+function mineOpen(r, c) {
+  if (mineOver) return;
+  const cell = mineGrid[r][c];
+  if (mineFlagMode && !cell.open) { mineToggleFlag(r, c); return; }
+  if (cell.flag) return;
+  if (mineFirstClick) { mineFirstClick = false; minePlaceMines(r, c); }
+  if (cell.open && cell.count > 0) {
+    let flags = 0;
+    for (let dr = -1; dr <= 1; dr++) for (let dc = -1; dc <= 1; dc++) { const nr = r + dr, nc = c + dc; if (nr >= 0 && nr < mineSize && nc >= 0 && nc < mineSize && mineGrid[nr][nc].flag) flags++; }
+    if (flags === cell.count) {
+      for (let dr = -1; dr <= 1; dr++) for (let dc = -1; dc <= 1; dc++) { const nr = r + dr, nc = c + dc; if (nr >= 0 && nr < mineSize && nc >= 0 && nc < mineSize && !mineGrid[nr][nc].open && !mineGrid[nr][nc].flag) mineRevealFlood(nr, nc); }
+      mineRender(); mineCheckWin();
+    }
+    return;
+  }
+  mineRevealFlood(r, c); mineRender(); mineCheckWin();
+}
+function mineRevealFlood(r, c) {
+  if (r < 0 || r >= mineSize || c < 0 || c >= mineSize) return;
+  const cell = mineGrid[r][c];
+  if (cell.open || cell.flag) return;
+  cell.open = true;
+  if (cell.mine) {
+    mineOver = true; cell.boom = true;
+    mineGrid.forEach(row => row.forEach(x => { if (x.mine) x.open = true; }));
+    recordResult('gmine', false);
+    playTone(180, 0.25, 'sawtooth'); showToast('💥 踩中地雷啦！撳「重開」再挑戰'); return;
+  }
+  playTone(580, 0.03);
+  if (cell.count === 0) for (let dr = -1; dr <= 1; dr++) for (let dc = -1; dc <= 1; dc++) if (dr !== 0 || dc !== 0) mineRevealFlood(r + dr, c + dc);
+}
+function mineCheckWin() {
+  if (mineOver) return;
+  let unopenSafe = 0;
+  mineGrid.forEach(row => row.forEach(c => { if (!c.mine && !c.open) unopenSafe++; }));
+  if (unopenSafe === 0) {
+    mineOver = true;
+    recordResult('gmine', true, { medMine: mineSize === 10 });
+    showVictory('💣', '掃雷任務完成！', '成功避開所有地雷！', [[`${mineTotal} 粒`, '成功拆彈'], [`${stats.gmine.wins} 局`, '掃雷過關數']], mineNew);
+  }
+}
+function mineRender() {
+  let flags = 0; mineGrid.forEach(row => row.forEach(c => { if (c.flag) flags++; }));
+  document.getElementById('mine-left').textContent = mineTotal - flags;
+  const gridEl = document.getElementById('mine-grid'); gridEl.style.gridTemplateColumns = `repeat(${mineSize}, 1fr)`;
+  let html = '';
+  for (let r = 0; r < mineSize; r++) for (let c = 0; c < mineSize; c++) {
+    const cell = mineGrid[r][c]; let cls = 'mine-cell', txt = '';
+    if (cell.open) { cls += cell.boom ? ' boom' : ' open'; if (cell.mine) txt = '💣'; else if (cell.count > 0) { txt = cell.count; cls += ` m-c${Math.min(cell.count, 5)}`; } }
+    else if (cell.flag) txt = '🚩';
+    html += `<div class="${cls}" oncontextmenu="event.preventDefault();mineToggleFlag(${r},${c});" onclick="mineOpen(${r},${c})" ontouchstart="minePressTimer=setTimeout(()=>mineToggleFlag(${r},${c}),320)" ontouchend="clearTimeout(minePressTimer)" ontouchmove="clearTimeout(minePressTimer)">${txt}</div>`;
+  }
+  gridEl.innerHTML = html;
+}
+
+/* ==================== 7. MASTERMIND ENGINE ==================== */
 let gmmSecret = [], gmmGuesses = [], gmmCurrent = [], gmmMax = 12, gmmBaseMax = 12, gmmOver = false, gmmUsedAdd3 = false, gmmHintUsed = false, gmmNoteStatus = {}, gmmNoteMode = false;
 
 function gmmScore(guess, secret) {
@@ -488,40 +2807,312 @@ function gmmRenderKeypad() {
   document.getElementById('gmm-keypad').innerHTML = html;
 }
 
-function gmmRender() { gmmRenderBoard(); gmmRenderKeypad(); }"""
+function gmmRender() { gmmRenderBoard(); gmmRenderKeypad(); }
 
-assert old_gmm_engine in code, "old_gmm_engine not found"
-code = code.replace(old_gmm_engine, new_gmm_engine)
+/* ==================== 8. 6x6 SUDOKU ENGINE ==================== */
+let gsdkSol = [], gsdkBoard = [], gsdkGiven = [], gsdkNotes = [], gsdkSel = null, gsdkNoteMode = false, gsdkCheckConflict = true, gsdkCounted = false;
+function gsdkGenerate() {
+  const base = [[1,2,3,4,5,6],[4,5,6,1,2,3],[2,3,1,5,6,4],[5,6,4,2,3,1],[3,1,2,6,4,5],[6,4,5,3,1,2]];
+  const map = [1,2,3,4,5,6].sort(() => Math.random() - 0.5);
+  let grid = base.map(r => r.map(v => map[v - 1]));
+  const bands = [[0,1], [2,3], [4,5]];
+  bands.forEach(([r1, r2]) => { if (Math.random() > 0.5) [grid[r1], grid[r2]] = [grid[r2], grid[r1]]; });
+  bands.sort(() => Math.random() - 0.5);
+  grid = bands.flat().map(r => grid[r]);
+  const s1 = [0,1,2].sort(() => Math.random() - 0.5), s2 = [3,4,5].sort(() => Math.random() - 0.5);
+  const colOrder = Math.random() > 0.5 ? [...s1, ...s2] : [...s2, ...s1];
+  return grid.map(r => colOrder.map(c => r[c]));
+}
+function gsdkNew() {
+  gsdkSol = gsdkGenerate();
+  const blanks = document.getElementById('gsdk-diff').value === 'easy' ? 16 : 21;
+  gsdkBoard = gsdkSol.map(r => [...r]); gsdkGiven = Array.from({ length: 6 }, () => Array(6).fill(true));
+  gsdkNotes = Array.from({ length: 6 }, () => Array.from({ length: 6 }, () => new Set()));
+  const coords = [];
+  for (let r = 0; r < 6; r++) for (let c = 0; c < 6; c++) coords.push([r, c]);
+  coords.sort(() => Math.random() - 0.5);
+  for (let i = 0; i < blanks; i++) { const [r, c] = coords[i]; gsdkBoard[r][c] = 0; gsdkGiven[r][c] = false; }
+  gsdkSel = null; gsdkCounted = false; gsdkRender();
+}
+function gsdkToggleNote() {
+  gsdkNoteMode = !gsdkNoteMode;
+  const btn = document.getElementById('gsdk-note-btn');
+  btn.textContent = gsdkNoteMode ? '📝 草稿筆記：開' : '📝 草稿筆記：關';
+  btn.style.borderColor = gsdkNoteMode ? 'var(--accent-cyan)' : 'var(--border-color)';
+}
+function gsdkToggleConflict() {
+  gsdkCheckConflict = !gsdkCheckConflict;
+  document.getElementById('gsdk-conflict-btn').textContent = gsdkCheckConflict ? '撞數提醒：開' : '撞數提醒：關';
+  gsdkRender();
+}
+function gsdkInput(num) {
+  if (!gsdkSel) return showToast('請先撳一格空白位');
+  const [r, c] = gsdkSel;
+  if (gsdkGiven[r][c]) return showToast('題目原本嘅數字唔改得㗎');
+  if (!gsdkCounted) { gsdkCounted = true; stats.gsdk.played++; saveStats(); }
+  if (gsdkNoteMode) {
+    gsdkBoard[r][c] = 0;
+    if (gsdkNotes[r][c].has(num)) gsdkNotes[r][c].delete(num); else gsdkNotes[r][c].add(num);
+    playTone(460, 0.04);
+  } else {
+    gsdkNotes[r][c].clear();
+    gsdkBoard[r][c] = gsdkBoard[r][c] === num ? 0 : num;
+    playTone(560, 0.05);
+  }
+  gsdkRender();
+  let full = true, valid = true;
+  for (let i = 0; i < 6; i++) for (let j = 0; j < 6; j++) { if (gsdkBoard[i][j] === 0) full = false; else if (gsdkHasConflict(i, j)) valid = false; }
+  if (full && valid) {
+    stats.gsdk.played--;
+    const isHard = document.getElementById('gsdk-diff').value === 'hard';
+    recordResult('gsdk', true, { hardSdk: isHard });
+    showVictory('🔢', '6×6 數獨搞掂！', '頭腦清晰，全部數字填啱晒！', [[`${stats.gsdk.wins} 局`, '數獨過關數'], [isHard ? '燒腦版' : '輕鬆版', '今局難度']], gsdkNew);
+  }
+}
+function gsdkErase() {
+  if (!gsdkSel) return;
+  const [r, c] = gsdkSel;
+  if (gsdkGiven[r][c]) return;
+  gsdkBoard[r][c] = 0; gsdkNotes[r][c].clear(); playTone(360, 0.04); gsdkRender();
+}
+function gsdkHasConflict(r, c) {
+  const v = gsdkBoard[r][c]; if (!v) return false;
+  for (let i = 0; i < 6; i++) { if (i !== c && gsdkBoard[r][i] === v) return true; if (i !== r && gsdkBoard[i][c] === v) return true; }
+  const br = Math.floor(r / 2) * 2, bc = Math.floor(c / 3) * 3;
+  for (let i = br; i < br + 2; i++) for (let j = bc; j < bc + 3; j++) if ((i !== r || j !== c) && gsdkBoard[i][j] === v) return true;
+  return false;
+}
+function gsdkRender() {
+  const selVal = gsdkSel ? gsdkBoard[gsdkSel[0]][gsdkSel[1]] : 0;
+  let html = '';
+  for (let r = 0; r < 6; r++) for (let c = 0; c < 6; c++) {
+    const v = gsdkBoard[r][c];
+    const isSel = gsdkSel && gsdkSel[0] === r && gsdkSel[1] === c;
+    const isPeer = gsdkSel && !isSel && (gsdkSel[0] === r || gsdkSel[1] === c || (Math.floor(gsdkSel[0] / 2) === Math.floor(r / 2) && Math.floor(gsdkSel[1] / 3) === Math.floor(c / 3)));
+    const isSame = selVal > 0 && v === selVal && !isSel;
+    const isConf = gsdkCheckConflict && !gsdkGiven[r][c] && gsdkHasConflict(r, c);
+    let cls = 'sdk-cell';
+    if (gsdkGiven[r][c]) cls += ' given'; if (isPeer) cls += ' peer'; if (isSame) cls += ' same-num'; if (isSel) cls += ' selected'; if (isConf) cls += ' conflict';
+    let inner = v > 0 ? v : (gsdkNotes[r][c].size > 0 ? '<div class="sdk-notes">' + [1,2,3,4,5,6].map(n => `<span>${gsdkNotes[r][c].has(n) ? n : ''}</span>`).join('') + '</div>' : '');
+    html += `<div class="${cls}" onclick="gsdkSel=[${r},${c}];playTone(440,0.03);gsdkRender();">${inner}</div>`;
+  }
+  document.getElementById('gsdk-grid').innerHTML = html;
+  const counts = Array(7).fill(0);
+  gsdkBoard.forEach(r => r.forEach(v => { if (v > 0) counts[v]++; }));
+  document.getElementById('gsdk-pad').innerHTML = [1,2,3,4,5,6].map(n => `<button class="sdk-num-btn" onclick="gsdkInput(${n})">${n}<span>淨 ${Math.max(0, 6 - counts[n])}</span></button>`).join('');
+}
 
-with open("index.html", "w", encoding="utf-8") as f:
-    f.write(code)
+/* ==================== 9. 15 PUZZLE ENGINE ==================== */
+let gpzTiles = [], gpzMoves = 0, gpzSec = 0, gpzTimer = null, gpzWon = false;
+function gpzNew() {
+  clearInterval(gpzTimer); gpzMoves = 0; gpzSec = 0; gpzWon = false;
+  document.getElementById('gpz-moves').textContent = '0'; document.getElementById('gpz-time').textContent = '0s';
+  gpzTiles = [1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,0];
+  let emptyIdx = 15, lastIdx = -1;
+  for (let step = 0; step < 160; step++) {
+    const r = Math.floor(emptyIdx / 4), c = emptyIdx % 4, nb = [];
+    if (r > 0) nb.push(emptyIdx - 4); if (r < 3) nb.push(emptyIdx + 4);
+    if (c > 0) nb.push(emptyIdx - 1); if (c < 3) nb.push(emptyIdx + 1);
+    const ch = nb.filter(n => n !== lastIdx), pick = ch[Math.floor(Math.random() * ch.length)];
+    [gpzTiles[emptyIdx], gpzTiles[pick]] = [gpzTiles[pick], gpzTiles[emptyIdx]];
+    lastIdx = emptyIdx; emptyIdx = pick;
+  }
+  gpzTimer = setInterval(() => { if (activeGame === 'gpz' && !gpzWon && !document.hidden) { gpzSec++; document.getElementById('gpz-time').textContent = `${gpzSec}s`; } }, 1000);
+  gpzRender();
+}
+function gpzClickTile(idx) {
+  if (gpzWon) return;
+  const emptyIdx = gpzTiles.indexOf(0);
+  const r1 = Math.floor(idx / 4), c1 = idx % 4, r2 = Math.floor(emptyIdx / 4), c2 = emptyIdx % 4;
+  if (r1 !== r2 && c1 !== c2) return;
+  if (r1 === r2) {
+    const step = c1 < c2 ? -1 : 1;
+    for (let c = c2; c !== c1; c += step) gpzTiles[r1 * 4 + c] = gpzTiles[r1 * 4 + c + step];
+    gpzTiles[idx] = 0;
+  } else {
+    const step = r1 < r2 ? -1 : 1;
+    for (let r = r2; r !== r1; r += step) gpzTiles[r * 4 + c1] = gpzTiles[(r + step) * 4 + c1];
+    gpzTiles[idx] = 0;
+  }
+  gpzMoves++; document.getElementById('gpz-moves').textContent = gpzMoves; playTone(540, 0.04); gpzRender();
+  for (let i = 0; i < 15; i++) if (gpzTiles[i] !== i + 1) return;
+  gpzWon = true; clearInterval(gpzTimer);
+  recordResult('gpz', true, { moves: gpzMoves, sec: gpzSec });
+  showVictory('🧩', '華容道還原晒！', '手速同空間感都好勁！', [[`${gpzMoves} 步`, '今鋪步數'], [`${gpzSec} 秒`, '用咗時間']], gpzNew);
+}
+function gpzSwipe(dir) {
+  if (gpzWon) return;
+  const emptyIdx = gpzTiles.indexOf(0), r = Math.floor(emptyIdx / 4), c = emptyIdx % 4;
+  let target = -1;
+  if (dir === 'up' && r < 3) target = emptyIdx + 4;
+  if (dir === 'down' && r > 0) target = emptyIdx - 4;
+  if (dir === 'left' && c < 3) target = emptyIdx + 1;
+  if (dir === 'right' && c > 0) target = emptyIdx - 1;
+  if (target !== -1) gpzClickTile(target);
+}
+function gpzRender() {
+  document.getElementById('gpz-board').innerHTML = gpzTiles.map((v, idx) => v === 0 ? `<div class="pz-tile empty"></div>` : `<div class="pz-tile ${v === idx + 1 ? 'correct' : ''}" onclick="gpzClickTile(${idx})">${v}</div>`).join('');
+}
+let touchStartX = 0, touchStartY = 0;
+const pzBoardEl = document.getElementById('gpz-board');
+pzBoardEl.addEventListener('touchstart', e => { touchStartX = e.touches[0].clientX; touchStartY = e.touches[0].clientY; }, { passive: true });
+pzBoardEl.addEventListener('touchend', e => {
+  const dx = e.changedTouches[0].clientX - touchStartX, dy = e.changedTouches[0].clientY - touchStartY;
+  if (Math.max(Math.abs(dx), Math.abs(dy)) < 24) return;
+  if (Math.abs(dx) > Math.abs(dy)) gpzSwipe(dx > 0 ? 'right' : 'left'); else gpzSwipe(dy > 0 ? 'down' : 'up');
+}, { passive: true });
 
-sw_v9 = """const CACHE_NAME = 'neon-arcade-v9';
-const ASSETS = ['./', './index.html'];
+/* ==================== 10. GOBBLET TIC-TAC-TOE ==================== */
+let ggbCells = [], ggbReserves = {}, ggbTurn = 1, ggbSelDock = null, ggbSelCell = null, ggbOver = false;
+function ggbNew() {
+  ggbCells = Array.from({ length: 9 }, () => []); ggbReserves = { 1: [2, 2, 2], 2: [2, 2, 2] };
+  ggbTurn = 1; ggbSelDock = null; ggbSelCell = null; ggbOver = false;
+  document.getElementById('ggb-turn').textContent = '到你行（藍方）';
+  document.getElementById('ggb-turn').style.color = 'var(--accent-cyan)';
+  ggbRender();
+}
+function ggbTop(cell) { return cell.length ? cell[cell.length - 1] : null; }
+function ggbCheckWinner(cells) {
+  const lines = [[0,1,2],[3,4,5],[6,7,8],[0,3,6],[1,4,7],[2,5,8],[0,4,8],[2,4,6]];
+  let p1 = false, p2 = false;
+  for (const [a, b, c] of lines) {
+    const ta = ggbTop(cells[a]), tb = ggbTop(cells[b]), tc = ggbTop(cells[c]);
+    if (ta && tb && tc && ta.p === tb.p && tb.p === tc.p) { if (ta.p === 1) p1 = true; if (ta.p === 2) p2 = true; }
+  }
+  return p1 ? 1 : (p2 ? 2 : 0);
+}
+function ggbSelectDock(size) {
+  if (ggbTurn !== 1 || ggbOver || ggbReserves[1][size - 1] <= 0) return;
+  ggbSelCell = null; ggbSelDock = ggbSelDock === size ? null : size; playTone(500, 0.04); ggbRender();
+}
+function ggbClickCell(idx) {
+  if (ggbTurn !== 1 || ggbOver) return;
+  const top = ggbTop(ggbCells[idx]);
+  if (ggbSelDock !== null) {
+    if (!top || ggbSelDock > top.s) {
+      ggbCells[idx].push({ p: 1, s: ggbSelDock }); ggbReserves[1][ggbSelDock - 1]--; ggbSelDock = null; playTone(620, 0.06); ggbAfterMove();
+    } else showToast('只可以擺空位或者蓋住比佢細隻嘅棋！');
+    return;
+  }
+  if (ggbSelCell !== null) {
+    if (ggbSelCell === idx) { ggbSelCell = null; ggbRender(); return; }
+    const mv = ggbTop(ggbCells[ggbSelCell]);
+    if (!top || mv.s > top.s) {
+      ggbCells[ggbSelCell].pop(); ggbCells[idx].push(mv); ggbSelCell = null; playTone(620, 0.06); ggbAfterMove();
+    } else showToast('嗰格隻棋太大啦，蓋唔住！');
+    return;
+  }
+  if (top && top.p === 1) { ggbSelCell = idx; playTone(480, 0.04); ggbRender(); }
+  else showToast('請先揀下面隻棋嘅大細，或者撳自己場上隻棋移位');
+}
+function ggbAfterMove() {
+  ggbRender();
+  const w = ggbCheckWinner(ggbCells);
+  if (w) return ggbFinish(w);
+  ggbTurn = 2; document.getElementById('ggb-turn').textContent = 'AI 諗緊點行...'; document.getElementById('ggb-turn').style.color = 'var(--accent-rose)';
+  setTimeout(ggbAiMove, 240);
+}
+function ggbGetMoves(cells, reserves, player) {
+  const moves = [];
+  for (let s = 3; s >= 1; s--) if (reserves[player][s - 1] > 0) for (let i = 0; i < 9; i++) { const t = ggbTop(cells[i]); if (!t || s > t.s) moves.push({ type: 'dock', size: s, to: i }); }
+  for (let f = 0; f < 9; f++) {
+    const tf = ggbTop(cells[f]);
+    if (tf && tf.p === player) for (let to = 0; to < 9; to++) if (f !== to) { const tt = ggbTop(cells[to]); if (!tt || tf.s > tt.s) moves.push({ type: 'move', from: f, to }); }
+  }
+  return moves;
+}
+function ggbApplySim(cells, reserves, player, m) {
+  const nc = cells.map(st => st.map(x => ({ ...x }))), nr = { 1: [...reserves[1]], 2: [...reserves[2]] };
+  if (m.type === 'dock') { nc[m.to].push({ p: player, s: m.size }); nr[player][m.size - 1]--; }
+  else nc[m.to].push(nc[m.from].pop());
+  return { nc, nr };
+}
+function ggbEval(cells) {
+  const w = ggbCheckWinner(cells); if (w === 2) return 1000; if (w === 1) return -1000;
+  let sc = 0; const wt = [3, 2, 3, 2, 5, 2, 3, 2, 3];
+  for (let i = 0; i < 9; i++) { const t = ggbTop(cells[i]); if (t) sc += (t.p === 2 ? 1 : -1) * t.s * wt[i]; }
+  return sc;
+}
+function ggbMinimax(cells, reserves, depth, isMax, alpha, beta) {
+  const w = ggbCheckWinner(cells);
+  if (w === 2) return 1000 + depth * 10; if (w === 1) return -1000 - depth * 10; if (depth === 0) return ggbEval(cells);
+  const moves = ggbGetMoves(cells, reserves, isMax ? 2 : 1);
+  if (!moves.length) return 0;
+  if (isMax) {
+    let best = -Infinity;
+    for (const m of moves) { const { nc, nr } = ggbApplySim(cells, reserves, 2, m); best = Math.max(best, ggbMinimax(nc, nr, depth - 1, false, alpha, beta)); alpha = Math.max(alpha, best); if (beta <= alpha) break; }
+    return best;
+  } else {
+    let best = Infinity;
+    for (const m of moves) { const { nc, nr } = ggbApplySim(cells, reserves, 1, m); best = Math.min(best, ggbMinimax(nc, nr, depth - 1, true, alpha, beta)); beta = Math.min(beta, best); if (beta <= alpha) break; }
+    return best;
+  }
+}
+function ggbAiMove() {
+  if (ggbOver) return;
+  const moves = ggbGetMoves(ggbCells, ggbReserves, 2);
+  if (!moves.length) return ggbFinish(1);
+  let chosen = moves[Math.floor(Math.random() * moves.length)];
+  if (document.getElementById('ggb-ai').value === 'hard') {
+    let bestVal = -Infinity; moves.sort(() => Math.random() - 0.5);
+    for (const m of moves) { const { nc, nr } = ggbApplySim(ggbCells, ggbReserves, 2, m); const val = ggbMinimax(nc, nr, 2, false, -Infinity, Infinity); if (val > bestVal) { bestVal = val; chosen = m; } }
+  }
+  if (chosen.type === 'dock') { ggbCells[chosen.to].push({ p: 2, s: chosen.size }); ggbReserves[2][chosen.size - 1]--; }
+  else ggbCells[chosen.to].push(ggbCells[chosen.from].pop());
+  playTone(420, 0.06); ggbRender();
+  const w = ggbCheckWinner(ggbCells); if (w) return ggbFinish(w);
+  ggbTurn = 1; document.getElementById('ggb-turn').textContent = '到你行（藍方）'; document.getElementById('ggb-turn').style.color = 'var(--accent-cyan)';
+}
+function ggbFinish(w) {
+  ggbOver = true;
+  const youWon = w === 1;
+  recordResult('ggb', youWon, { hardGgb: document.getElementById('ggb-ai').value === 'hard' });
+  if (youWon) {
+    showVictory('⭕', '贏咗電腦 AI！', '大食細戰術用得相當漂亮！', [[`${stats.ggb.wins} 場`, '吞噬棋勝場'], [`${stats.ggb.streak} 連勝`, '目前連勝']], ggbNew);
+  } else {
+    document.getElementById('ggb-turn').textContent = 'AI 贏咗！'; showToast('AI 連成一線啦！撳「重玩」再砌過'); playTone(220, 0.25, 'sawtooth');
+  }
+}
+function ggbRender() {
+  document.getElementById('ggb-board').innerHTML = ggbCells.map((stack, idx) => {
+    const top = ggbTop(stack), isSel = ggbSelCell === idx;
+    let pieceHtml = top ? `<div class="gb-piece p${top.p} gb-size-${top.s}" style="${isSel ? 'outline:3px solid #facc15;transform:scale(1.08);' : ''}">${top.s === 3 ? '大' : (top.s === 2 ? '中' : '細')}</div>` : '';
+    return `<div class="gb-cell" onclick="ggbClickCell(${idx})">${pieceHtml}</div>`;
+  }).join('');
+  const names = ['細棋', '中棋', '大棋'];
+  document.getElementById('ggb-dock').innerHTML = [1, 2, 3].map(s => {
+    const cnt = ggbReserves[1][s - 1];
+    return `<div class="gb-dock-item ${ggbSelDock === s ? 'selected' : ''} ${cnt === 0 ? 'disabled' : ''}" onclick="ggbSelectDock(${s})"><div class="gb-piece p1 gb-size-${s}" style="width:${22 + s * 10}px;height:${22 + s * 10}px;font-size:11px;">${s === 3 ? '大' : (s === 2 ? '中' : '細')}</div><span style="font-size:12px;font-weight:700;">${names[s - 1]} ×${cnt}</span></div>`;
+  }).join('');
+}
 
-self.addEventListener('install', (e) => {
-  self.skipWaiting();
-  e.waitUntil(
-    caches.open(CACHE_NAME).then((cache) => cache.addAll(ASSETS))
-  );
-});
+/* ==================== INITIALIZATION & SERVICE WORKER ==================== */
+applyTheme();
+document.getElementById('soundBtn').textContent = soundOn ? '🔊' : '🔇';
+big2New();
+htNewMatch();
+solNew();
+fishNew();
+g24New();
+mineNew();
+gmmNew();
+gsdkNew();
+gpzNew();
+ggbNew();
 
-self.addEventListener('activate', (e) => {
-  e.waitUntil(
-    caches.keys().then((keys) =>
-      Promise.all(keys.filter((k) => k !== CACHE_NAME).map((k) => caches.delete(k)))
-    ).then(() => self.clients.claim())
-  );
-});
+if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost' || location.hostname === '127.0.0.1')) {
+  window.addEventListener('load', () => { navigator.serviceWorker.register('./sw.js').catch(() => {}); });
+}
 
-self.addEventListener('fetch', (e) => {
-  e.respondWith(
-    caches.match(e.request).then((cached) => cached || fetch(e.request))
-  );
-});
-"""
-
-with open("sw.js", "w", encoding="utf-8") as f:
-    f.write(sw_v9)
-
-print("Generated v9 index.html and sw.js successfully.")
+async function forceUpdateApp() {
+  if (!navigator.onLine) { showToast('目前無網絡，正使用本機離線版本'); return; }
+  showToast('正在檢查並更新至最新版本...');
+  try {
+    if ('caches' in window) { const keys = await caches.keys(); await Promise.all(keys.map(k => caches.delete(k))); }
+    if ('serviceWorker' in navigator) { const regs = await navigator.serviceWorker.getRegistrations(); for (const reg of regs) await reg.update(); }
+    setTimeout(() => location.reload(true), 400);
+  } catch (e) { location.reload(); }
+}
+</script>
+</body>
+</html>
