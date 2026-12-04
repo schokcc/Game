@@ -1,0 +1,20 @@
+{
+  "name": "腦力霓虹館 Neon Brain Arcade",
+  "short_name": "腦力霓虹館",
+  "description": "16 款離線單機撲克牌桌、邏輯益智與棋藝街機合集，支援每日挑戰、成就系統與自動存檔。",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#0b1120",
+  "theme_color": "#0b1120",
+  "lang": "zh-HK",
+  "icons": [
+    {
+      "src": "./icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
